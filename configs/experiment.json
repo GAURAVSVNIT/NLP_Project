@@ -1,8 +1,8 @@
 {
-  "name": "baseline_hin",
+  "name": "tag_san",
   "model": "indictrans2-indic-en-1B",
   "data_dir": "data/cv019",
-  "src_tag": "hin_Deva",
+  "src_tag": "san_Deva",
   "tgt_tag": "eng_Latn",
   "aux_subsets": ["templated", "agama"],
   "folds": [0, 1, 2, 3, 4],
