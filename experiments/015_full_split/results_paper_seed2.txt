@@ -1,0 +1,152 @@
+zero-shot [ALL n=145] BLEU=1.30 chrF++=12.42
+zero-shot [maharashtri n=113] BLEU=1.23 chrF++=12.52
+zero-shot [saman_suttam n=32] BLEU=1.45 chrF++=12.00
+full-FT paper (train=all) [ALL n=145] BLEU=8.87 chrF++=22.74
+full-FT paper (train=all) [maharashtri n=113] BLEU=10.32 chrF++=24.58
+full-FT paper (train=all) [saman_suttam n=32] BLEU=1.01 chrF++=15.08
+
+maharashtri	His other wives shed large tears As they see smears of red grease From the youngest wife's face On the husband's shoulder.	With tears streaming down her cheeks, The girl's breasts tremble As she looks up at her husband's face.
+maharashtri	After every quarrel, it's true, The pleasures of love taste new. But, proud woman, Too much of this pride And his love will be destroyed.	True quarrels, true quarrels and quarrels Are the beginning of new beginnings, But when a man's wife gives birth to a daughter, Love is woven between them.
+maharashtri	Seeing his wife's face grow pale As he bade her farewell The husband could not bring himself to leave, His feet fettered by affection.	I want to go home, I want my face cleaned, I don't want to be stuck in a rut, Like sleeping on a wheelbarrow.
+maharashtri	Because even on this dark night she intends to meet her lover, The girl paces up and down indoors With her eyes tightly shut.	Today, When I'm at my destination, Even in the thick of the sun, My sweet little friend Wishes me well At home With all my heart.
+maharashtri	Non-violence is known through the five vows.,	He knows non-violence through the five vows.,
+maharashtri	The one who observes the five great vows knows all.	The follower of the five great vows knows everything.,
+maharashtri	With great difficulty Birds find a place to rest In the treetops, Fluttering their wings And shifting their feet At the tips of the dark branches That bend beneath their weight.	When the bridegroom's wife asked him What he thought of her, He said, "She is so full of jasmine flowers That she refuses to budge."
+maharashtri	Everything is impermanent, but knowledge is eternal; this is the supreme principle.,	Everything is impermanent, but knowledge is permanent; this is the supreme principle.,
+maharashtri	He knows all non-violence.,	He knows all non-violence.,
+saman_suttam	Pamcumvarasahiyaim, satta vi visa	) One who observes the fivefold path is called a sammatthavisuddhamai, one who renounces sin. (
+saman_suttam	am ca viussaggo, eso abbhimtaro tao.	) One who observes austerities (i.e. abhivatthara) is called a renunciate devotee. (
+maharashtri	Non-violence is the supreme religion.	Non-violence is the highest dharma.,
+maharashtri	She walks about quite smoothly So why pull a face at every step? It must be her girdle Chafing against the nail marks on her hip.	Why do you look at me with such bewildered expression As if you had never touched a woman Whose face has been smeared with nectar?
+maharashtri	Be off! Stop wiping away my tears! Crying is what my stupid eyes were made for. For when they tried looking they got distracted And failed to see your true nature.	When I see you crying, I want to wipe my tears from my eyes. I can't believe I'm the only one who doesn't see you.
+maharashtri	Words which come from the heart Sound different. Get away with you! I've no time for words That pay mere lip service.	As the wind blows, So does the wind blow, So why don't you try to stop it?
+maharashtri	He's not coming," Teased the go-between. But look: Despite her feigning, A thrill of excitement Steals over her face.	You fool, Don't make a joke of it. The poor watchman is always on the wrong side of the fence.
+maharashtri	Sacrifice yourself.,	Familiarize yourself.
+maharashtri	Non-violence is the supreme gain, violence is the supreme loss.	Non-violence is the highest gain, violence is the greatest loss.,
+maharashtri	Thinking that you would come, The wakeful first part of the night went by in a minute. The remainder of the night, Filled with disappointment, Seemed to last a year.	This is how you live your life, Your husband, Your wife, Your children, Your relatives, Your friends, Your brothers, Your wives, Your sons, Your grandchildren, Your great-grandchildren, And all the people of the world.
+saman_suttam	yanam anasanam ca. So savo ceva tavo, visesao muddhaloyam	) A person who is devoid of karmic qualities, who is free from attachment to the objects of his senses, and who is not dependent on others, attains to the highest state of consciousness, is called a Karmic being. (
+maharashtri	Traveler, If you ever want to see your wife again, You'd better take another road. For here in this wretched village The landowner's daughter In her desperation, Is fishing with a very wide net.	Looking down at her husband's face, The girl's breasts twitching, The bridegroom's head hangs from the door of the house In the middle of the night.
+maharashtri	Everything ends in death.	Death is everything.
+maharashtri	It takes two feet to support the woman's broad hips. So how can her waist on its own Support her heavy breasts?	How can I bear the weight of my husband's arrows When he walks with me? And how can I carry my own weight When I walk with him?
+saman_suttam	Jo dhammiesu bhatto, anucaranam kunadi paramasaddh	) One who observes dhammiyesu bhatto, anuccharanam kuṇḍi paramasaddhaye. Piyavayanam jampato, vacchallam tassa bhavvassa.
+maharashtri	Because my pen keeps slipping In my clammy fingers I can't even finish the word "Dear." Friend, tell me, How can I write the rest of my letter?	Why don't you write a letter to your lover Who, like a lot of other women, Hasn't had enough of you?
+maharashtri	That the bee wants to drink the nectar Of one flower after another Is the fault of the flowers running out of nectar, Not the bee's.	If you want to enjoy the fragrance of kusumara, give it to the bee, For it is the poison of neer-sarasa That destroys the kusuma of the bhamarassa.
+maharashtri	Wrapped in her feelings of resentment She turned her lovely face away And fell fast asleep on our bed. But continuing the tiff in dream She turned away again And so came face to face with me.	One moment the lover's wife turned her back on him, And the other on her husband's shoulder, As if in a dream.
+saman_suttam	am, vividhassa ya vuttiparisamkha.	) A person who is free from attachment to the objects of attachment and attachment should be free from all attachment to those objects which are attached to him or her. (
+maharashtri	He knows life, non-violence, and the five vows.,	He knows life and non-violence through the five vows.,
+maharashtri	Proud woman, Here on earth two ways are open To people who are proud and haughty: Either they find a treasure Or they are pilgrims of love For the rest of their lives.	She is the wife of a rich man, The wife of an affluent man, And the husband of a poor woman.
+maharashtri	As the faithless wife puts the auspicious mark on the plowshare On the first day of plowing the cotton field She is already so full of desire that her hands tremble	The bearer of fruit, The plowman's wife, Lying limp on his back, Struggling with the tremors of her husband's hand.
+maharashtri	Hey there, daughter— Keep on whitewashing that wall. Don't stop because you think the job's already done. Can't you see? It's the moonlight of your face That makes it look so white.	You fool, you fool, You foolish woman, Who, for lack of knowledge, Doesn't know what to do With her husband's clothes? It's just a bunch of mangoes.
+saman_suttam	o pamca samio, caranassa ya pavattane. Gutti niyatta	ayao pañca samio, charanassa ya pavattane. Guttti niyattane vrtta, asuvbhathesu savvaso.
+saman_suttam	i nassamti, mohanijje khayam gae.	) A person who is free from attachment to his / her own self and does not commit any sin is said to be free from karmic attachment. (
+maharashtri	May all people be happy.,	May all be happy.,
+maharashtri	She shares my tears, Counts off each day, And grows as thin as I do While my husband is away. Aunt, the concern my neighbor shows Is quite extraordinary.	When my husband cried, My heart skipped a beat, I could not stop crying, And when my husband's wife wept, I gave in to his jealousy.
+saman_suttam	.PRECEPTS ON THE PATH OF LIBERATION (	Love conquers all.
+maharashtri	He who follows the five vows conquers all.	The follower of five vows conquers all.,
+maharashtri	Because she put up with it all The clumsy youth went on making love to her So that her limbs now look like wilting acacia flowers.	When her husband's wife, Suraduviaddena, returned to Sirisai with the body she had just given birth to, She was so touched that she gave birth to a son-in-law.
+maharashtri	My boy, I've so often described how nice you are To those sly hussies That it's my fault you're now beyond my reach. Whom else can I blame?	You're the only one who knows how to make love, My darling, Who's your lover? What's the matter with you?
+maharashtri	Life is extremely uncertain.,	Life is full of uncertainties.
+maharashtri	The tear in the eye of the wretched girl, Betraying thoughts of her beloved, Wells up, brims over and flows out Like a flood of grief.	When the wind is blowing, The traveler's wife, Whom he has kissed on the cheek, Turns her back on him And carries him away with her bare hands.
+maharashtri	He knows all greatness of knowledge.,	He knows all the importance of knowledge.,
+saman_suttam	na tti nam bimti. TIIEORY OF RELATIVITY	Vihyam, tamohimana ttinam binti.
+maharashtri	In winter one can recognize a poor man By his tattered, threadbare clothes Reeking of cow-dung fires and brown with smoke.	Foolish young woman, Whose face is clouded by the scent of nectar, Looks like a lotus blossom.
+maharashtri	Maybe my talents are slight, Maybe for him talents mean nothing, Maybe I have no talents And he knows someone who has.	Ahava guna, lahua, ahava, guna-nanuo, na so loo. Ahava, maha-nigguna, vahugunavamto jano tassa.
+maharashtri	May all people be happy, may all be free from illness.,	May all be happy, may all be content.,
+saman_suttam	hasohanayam. Nimdanagarahanajutto, manavayak	davve khete kale, bhavae ya kayavarahasohanayam. Jindanagarahanajutto, manavayakayena padikkamana.
+maharashtri	Dearest, I know you are not really asleep, Just keeping your eyes closed. I can see goose pimples rising as I kiss your cheek. I won't be late again.	How sweet it is to see the lotus blossom in front of me, Like a bunch of rhinoceros fluttering around In a forest, Never to be seen again.
+maharashtri	Non-violence is the way of life.,	Life is non-violence.
+maharashtri	Listen much, speak little, think deeply; this is the characteristic of a wise person.,	Listen much, speak little, think little, this is the mark of a wise person.,
+saman_suttam	ati mokkham. Jo tavasamjamamaie, joge na caei vodhum je.	) One who is free from attachment, who does not desire attachment, is a jiva. (
+maharashtri	Let her play bunny hops. Don't stop her. She needs the training So that later When she sits on top of her husband She does not collapse Under the weight of her own thighs.	You fool, Don't play with me, You foolish girl, But don't be so hard on yourself That you hurt the feelings of others.
+maharashtri	You live in my heart With your wife locked in your own For tell me how else could she know exactly what I want?	My dear, my dear, How dare you say such a thing to me When I'm alone And you're not with me? It's as if I've had enough of you.
+maharashtri	May the happiness of all increase, may sorrows be destroyed.,	May the happiness of all increase, may the sorrow of all become unbearable.,
+maharashtri	As the mind, so the speech; as the speech, so the action.,	As the mind so the speech, as the speech so the action.,
+maharashtri	I take refuge in the enlightened one.	I worship the Buddha.,
+maharashtri	The waning moon veiled by the red sky at dawn Looks like the nail mark on the young bride's bosom Showing through her crimson gauze.	When the rain was pouring down The moon was still shining, And the tears were trickling down Her cheeks As if they had been squeezed out of her body.
+saman_suttam	) I bow down my head with devotion to the vast ocean of scriptural knowledge preached by the Worthy souls and properly composed in the form of scriptures by the Venerable Ga	Take a stroll on footpaths
+maharashtri	This wretched body is the ruin of me: In daily humiliation It totters from door to door On other people's business Yet refuses to die.	Though my heart is full of sorrow, My heart is filled with joy, And though my heart fails me, I will live forever.
+saman_suttam	Atthi tti natthi do vi ya, Avvattavvam sie	atthi ti nattyi do ya avvattavam siena samjuttam. Avvattava te taha, pamanabhangi sunayamba.
+maharashtri	Don't think winter is content Merely to wither the summer jasmine. It also has to produce a mass Of worthless winter jasmine.	Mother-in-law, don't touch the lotus with your hands. Please, my dear, do not touch it with your fingers. It is a sign of good fortune.
+maharashtri	People are not captivated by true qualities But by what takes their fancy. The Pulindas brush pearls aside But seize upon the guñja seeds The jeweler uses as weights.	A man who is not worthy of respect is a man who, like any other man in the future, is bound to be struck by the blows of a thunderbolt.
+maharashtri	The follower of five vows knows all.	The follower of five vows knows everything.,
+maharashtri	In the world, human life is everything.,	In the world, everything is human.,
+maharashtri	Cheer up! Don't cry for the paddy turning white. There's the field of hemp in bloom Like a dancer with her face painted yellow!	Why are you weeping? Your face is white, And your cheeks are like the lotuses of a lotus. The nectar of the lush green jasmine Has gone to the fairground.
+maharashtri	Already at her wedding Paravati's friends knew she would be happy When Siva tossed aside The snake bracelet that frightened her.	The water is flowing, The flowers are blooming, The cowgirls are far away, And the monkeys are hiding in the bushes.
+saman_suttam	. PRECEPTS ON SPIRITUAL REALIZATION (	nate vijja tigicchanti appanam te tigiccchaga. PATII OF LIBERATION
+saman_suttam	Savve samayanti sammam, cegavas	Vasavatti
+maharashtri	Merchant, How are we to supply elephant tusks And tiger skins While my daughter-in-law walks about the house Waggling her bottom And with her hair hanging loose around her face?	How much do we owe to our hands And how much to our breasts? The house in front of us Looks like a pot of gold.
+saman_suttam	) Always speak words which are dear (to others), even those wicked men who use harsh words ought to be forgiven; one must take the best from all people - these are illustrative of persons possessed of subdued passions. (	) One who is free from attachment to one's own self, attaches oneself to one who is not attached to the other. (
+maharashtri	Every time the moon is full The Creator takes it apart again To refashion it in such a way That it might match your face.	Don't touch me with your mouth, My heart is full of tears, And I'll never forget how you made me smile Again.
+maharashtri	Non-violence is pure.	Non-violence is the ultimate happiness.,
+maharashtri	Due to these cursed villagers Who brandish a cudgel at a mere pinprick I dare not set eyes on my lover Though we live in the same village.	The bee swallows the scorpion's tail, But even with its mother in one eye, It does not see well.
+saman_suttam	yao bhave saccam. Tam taha samayaramto, tam saphalam hoi savvam pi.	) One who is aware of his own nature, devotes oneself to the attainment of knowledge, attains real attainment and attains eternal bliss, is called an ascetic. (
+saman_suttam	) One who holds religious discourse, one who narrates religious stories, one who holds discussions with rivals, one who reads omens, one who performs penance, one who is learmed, one who is possessed of miraculous powers, one who is a poet-these eight types of person undertake propagation of religion.	Sui jaha sasutta, na nassai kayavarammi paddiya vi. Jiva vi taha sassutto, na nasai gao vi samsare.
+maharashtri	Friend, tell me honestly, I beg of you, Is it the case with all women That the bracelets grow larger on their wrists When their husband is away	How dare you, my brave girl, ask me why I am so stubborn. Let me be the one to tell you what to do.
+maharashtri	For half the year the nights are long, For the other half the days. Separation confuses everything As both its days and nights are long.	Once upon a time, When the sun was shining And the moon was still shining, They both looked at each other As though they were grown-ups.
+maharashtri	Service to nature is service to humanity.,	Service to nature is service to humanity.,
+maharashtri	In front of her parents She showed no emotion When you passed by, But a tear that clung to her lashes Fell when she closed her eyes.	How patiently you have been, And how patiently your teacher has been, To carry you on his back, Like a sling through thick mud.
+maharashtri	From her face to your face And from your face to my feet, Going from one to the other, The dot painted on her forehead Has performed a real miracle.	Your face is like a lotus in my mouth. Go away with a clenched fist, You idiot.
+maharashtri	My son, Don't try to climb this trumpetflower tree: It has no branches to hold on to. Name me a man who did not fall When trying to climb this wretched tree.	Son of a bitch, Don't make a fool of yourself. The women of the village don't seem to mind.
+saman_suttam	So tammi ceva samaye, loyagge uddhagama	) A person who is free from attachment and attachment to his own self attains liberation by renunciation, renunciation and renunciation. (
+saman_suttam	asampannam, samjame ya tave raya	) A person who observes austerities (samjhe ya tave rayam), is aware of his or her own nature, is conscious of what he or she perceives to be the state of affairs (sahumalave). (
+saman_suttam	) A monk hears much through his ears and sees much with his eyes; but everything that he has seen and heard does not deserve to be narrated. (	anissio iha loae parloae anirissao. Vasimcandanakappo ya, hovana anassane taha.
+maharashtri	Full of desire, the passers-by halt And stare at the plowman's daughter Who is powdered with flour, Without blinking their eyes, As if they were the gods And she the goddess Laksm≥ ê Rising up from the Ocean of Milk.	She looks at him with a frown, Looks at him as if he's on his back, Smells like smoke, Sweats like milk, Stirring like a lotus in his mouth.
+maharashtri	Seeing clouds piling up in the west The traveler's wife, Who had despaired of her life, Began to decorate her body While tears streamed down her face.	The woman behind the wheel stares at her husband's face As if he were about to kiss her On the cheek.
+maharashtri	A man so handsome One cannot tire of looking at him, Who shares one's troubles as well as one's joys, Proves faithful and returns one's love —Such a man is only to be got through merit Accumulated over many lives.	A man who is unable to bear the pain of separation, Who is always angry with his neighbor, Is born again.
+maharashtri	What has the hot sun, Which makes the lotuses unfold, In common with the cool moon Which makes the water lilies unfold? It's as with a good man's affection, Which does not alter However far away he may be.	A lotus blossoms in the middle of the moon, Like a lotus in the sky, But like a gentleman he does not see the far distance.
+saman_suttam	) Know that just as Dharma is substance, so is the Adharma. It is helpful in bringing about the rest of the Jivas and Pudgalas capable of being static. (	samayavali-ussasa, pana-thova-ya, adiya-bheda. Vavaharakalanama, nidittha beeraiham.
+maharashtri	A village full of young men, Spring, youth, an aged husband, Strong wine, nobody to tell you what to do: The only way to avoid going astray Is to die.	Young man, young woman, Why do you have to die? It's just a matter of finding your soulmate.
+maharashtri	Free yourself.,	Reflect on yourself.,
+maharashtri	O! What a fool Love has made of me, As when the ship's crow Circles the whole heaven Only to settle on the ship again.	You fool, Don't look at me When I tell you That I've had enough of you. Why don't you stop staring at me While I'm hiding my face?
+maharashtri	The messenger is late, The moon is high, And the night is passing. Everything's awry But to whom can I complain?	The moon has not yet risen, The wife has not even uttered a word, The whole world is in turmoil. What can I say?
+saman_suttam	se avvahio, dehe dukkham maha,.halam.	ahiyase abvahio, dehe dukkha mahapalam.
+maharashtri	The follower of five vows knows life.,	The follower of five vows knows life.,
+maharashtri	His eyes are glued to her face, And she is intoxicated at the sight of him. So utterly content are these two, There might not be another man or woman on earth.	When he had kissed her on the mouth, She said to him, "My dear, How can I forget you?" When he asked her why she was so indifferent To my husband's death, She replied, "I am innocent."
+maharashtri	In the world, delusion is vast.	In the world, wrong views are important.,
+maharashtri	One who protects dharma is protected by dharma.,	One who protects Dharma is protected by Dharma.,
+maharashtri	In the world, everything is dominated by wrong views.,	He knows all wrong views in the world.,
+maharashtri	How can an elephant Ever become leader of the herd If he leaves the Vindhya With its wild rice For the sake of a mouthful of rice From a paddy field?	How can a young woman who has lost her virginity Be content with what she has gained? A young woman whose breasts look like those of her husband's brothers-in-law Looks like they've had their fair share of trouble.
+maharashtri	Where there is compassion, there is dharma.,	Where there is compassion, there is dharma.,
+maharashtri	He knows the eon and its count.,	He knows how to count.,
+saman_suttam	) sexual intercourse with other than one's own wife, (	sattu vi mittabhavam, jamha uvvaiyai vinayaseelassa. Vunao tivihena tao, kayabbo desaviraena.
+saman_suttam	bhe suhe dukkhe, jivie marane tah	) One who is content with gain and loss, one who is alive and dead, attains righteousness and renounces sin, is called a sage. (
+maharashtri	I suspect the reed beds by the river As well as the young men Had a good laugh when they heard The solemn song of blessing On the eve of my wedding.	As soon as the bridegroom is about to get married, I will make him laugh like a young man.
+maharashtri	Look how the traveler thrills As he sniffs at the sweetwood flower, Caresses it, kisses it, And presses it against his heart As if it were his wife's pale cheek.	The fire hides, The kisses trickle down, The young woman's round breasts, The wheels of her husband's wife's skirt Look like bees on a parrot's tail.
+maharashtri	One who protects truth is protected by truth.,	One who protects truth is protected by truth.,
+maharashtri	How very puzzling! Though made of flowers They are extremely sharp. Though they make no contact They are irresistibly powerful. Though they cut through the flesh They cause delight —The arrows of the God of Love	Kusumamam vi aikhara aladdhapamsa vi dusahapamava, bhindanta vi riyera kamasassa sara vahuviappa.
+maharashtri	She does not look at you, Does not allow you to touch her face, Says nothing. Yet, In some mysterious way, Being with a young bride is pure joy.	Don't look at me or touch my face, Love me, So why should I be angry with my new husband?
+maharashtri	The girl has left open her dark blue bodice, Like a door two inches ajar, To show the young men A sample of her breasts.	The two-fingered parrot, The one on its right, The other on its left, And the young woman clinging to the young man's thighs.
+maharashtri	Non-violence is everything.	Non-violence is everything.
+maharashtri	Blessed is the human birth.	Happiness is human nature.,
+maharashtri	When she could no longer follow you With her eyes stretching almost to her ears She poured a libation with rolling tears To the past pleasure of seeing you	You're so beautiful That your eyes are well-opened, And your cheeks are like water dripping from a sponge.
+maharashtri	Friend, this is just the way things happen— Stop your tears, don't turn your face away— Like the tendrils of a young cucumber, One's affections twine around an object That does not stay.	Dear friend, The moment I saw you, My heart was heavy with tears, And my eyes welled up with tears. So, please, don't touch your breasts.
+maharashtri	One who shows compassion attains happiness.,	One who shows mercy attains happiness.,
+saman_suttam	o vatthuno, aadamse ca savvapadivatti. Amdha vva gay	Jamanegadhammano vatthuno, tadamse ca savvapadivatti. Andha vva gayavave to, michchadivino veesu.
+maharashtri	Life is dear to all beings.,	Drink the water of all life.,
+maharashtri	He knows life and the five vows in the world.,	He knows life in the world through the five vows.,
+maharashtri	The observer of the five great vows knows non-violence in Dharma.,	The follower of the five great vows knows non-violence in Dharma.,
+saman_suttam	Jena taccam vibujjhejja, jena cittam nirujjhadi. Je	jena tasam vibujojja, jena citta nirujjadi.
+maharashtri	He understands the greatness of non-violence.	He knows the importance of non-violence.,
+maharashtri	Whatever we do, may it all be in harmony with nature.,	Whatever we do, let it all be according to our liking.,
+saman_suttam	) The view, which accepts the relativity or mutual dependence of these properties, is a case of naya proper (Sunaya) while the view that does not, is a case of nayaimproper (Durnaya) It is the rule that all the transactions become successful when based on a naya proper. (	niyayavayanijasaccha, savvanaya parviyalane mohama. Te uta na dittasamao, vivvaiyai satthu va aliye va.
+maharashtri	Where there is knowledge, there is liberation.,	Where there is knowledge, there is liberation.,
+maharashtri	Don't peep at him on the sly. Look him straight in the eye. That way you'll get a good look at him And people will take you for an innocent.	Don't make a fool of yourself, You foolish girl, But don't be fooled. You're so clever That you'll get away with it.
+maharashtri	In the world, non-violence is everything.,	In the world, non-violence is everything.,
+saman_suttam	) Refraining from major type of falsefood is the second vow; this major type of falsehood is of five kinds; speaking untruth about unmarried girls, animals and lands, repudiating debts or pledges and giving false evidence. (	Kama tibbabhilasa ca
+saman_suttam	) One should not take delicious dishes in excessive quantity; for the delicious dishes normally stimulate lust in a person. Persons whose lusts are stimulated are mentally disturbed like trees laden with sweet fruits frequently infested with birds. (	jhanajjhyanam mukhyanam, jayidhammame tam vina taha so vi.
+maharashtri	When the wind has blown pollen From the lotus on my ear Into my eye Only a god can steal a kiss While blowing it out.	Filling the air With tears, Lovely girl, When you kiss someone you don't know, It's a godsend.
+saman_suttam	usa-tirikkha'cedaniya. Te savve adhi	ते साबे अध्येसे, कावसागे थिदो संतो.
+maharashtri	The lamp blown out, Stifled sighs, Fearful whispers, Lips sealed by hundreds of vows: Oh! the joys of stolen love.	Foolish girl, If you can't stand the awkwardness Of your life, You'll find it more pleasant To steal from a lover Who has all his arms around you.
+maharashtri	Tell me, Would you not get angry When bothered at the wrong time and place? What mother does not curse her little son, dear as he is, If he comes crying while she is busy making love?	Mother-in-law, don't make a fool of me, My son, Don't be angry with me For being thin.
+maharashtri	He knows the highest knowledge.,	He knows the supreme knowledge.,
+maharashtri	In the world, the observer of the five great vows knows everything.,	In the world, the observer of the five great vows knows everything.,
+maharashtri	Foolish girl, Why are you still washing The red powder from your soft palms That are by nature pink As a spray of coral?	You fool, Why are you washing your face again And again With the help of a poisonous nectar?
+maharashtri	He knows the other in all worlds.,	He knows everything in the world.,
+maharashtri	The bow shoots the arrow The moment it touches the string. How long can straight and crooked stay together?	What is the use of talking to your relatives when they are in a state of ecstasy? They do not know how to talk to each other, nor do they know what to do with each other.
+maharashtri	Trader, For hides of the spotted deer You'll have to go elsewhere. Our young hunter No longer bends his bow To shoot deer.	You fool, The deer in my arms Doesn't care What you say To my daughter-in-law When she asks if I'm pregnant And when I ask if she's pregnant.
+maharashtri	When the mind is peaceful, actions become more joyful.,	One's mind is pure, one's actions are pure.,
+maharashtri	Over and over again I told her the words you confided to me, But claiming she hadn't quite caught them She made me repeat the message a hundred times.	Even if the bridegroom says nothing to you, Your hands are tied around my neck, And I do not know how to kiss him again.
+maharashtri	With a dry crust of mud on the surface But still wet below The village streets seem to sigh heavily As people go to and fro.	Look at her breasts, Look at the round breasts of the bridegroom. She is like a man possessed by a poisonous snake.
+maharashtri	People will be angry." Let them be. "They will disapprove." Who cares? Come, forget about your period And snuggle down beside me, For I can get no sleep.	The world is full of women Who, my dear, Have no desire to see you again. There is nothing wrong with this sun-kissed girl.
+saman_suttam	a na lippai, kamalinipattam sah	) One who does not conceal oneself, does not hide oneself from the nature of kamalinipaṭṭa. One who conceals oneself by doing penance is like a thief who deceives others. (
+maharashtri	A man who knows the ultimate truth Is only won over by true goodness, For who can trick an old cat with rice gruel?	O people, do not be fooled by the jasmine's congealed hair, For it is impossible for a man to live without it.

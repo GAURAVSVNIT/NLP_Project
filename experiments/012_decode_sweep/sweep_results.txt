@@ -1,0 +1,8 @@
+baseline b5 rep1.3 ng3           BLEU=9.81 chrF++=25.30
+beam10 rep1.3 ng3                BLEU=9.57 chrF++=25.10
+b5 rep1.0 ng3                    BLEU=9.53 chrF++=25.27
+b5 rep1.15 ng3                   BLEU=9.85 chrF++=25.67
+b5 rep1.3 ng4                    BLEU=10.31 chrF++=25.33
+b5 rep1.3 ng3 lenpen1.5          BLEU=4.76 chrF++=26.48
+b5 rep1.3 ng3 lenpen0.7          BLEU=9.42 chrF++=24.27
+beam10 rep1.15 ng4 lenpen1.2     BLEU=8.05 chrF++=26.02

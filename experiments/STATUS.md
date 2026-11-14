@@ -60,3 +60,29 @@ GPU use: one training run at a time. A training run takes about 2 minutes per fo
 - `scripts/` duplicates scripts in `experiments/`. Pick one copy as canonical.
 - `prakrit_mlm_architectures_1.md` is an identical copy of `prakrit_mlm_architectures.md`.
 - A separate `run_real.py --config smoke` process (not from this project) was using GPU memory on 2026-10-11. It has since exited.
+
+## 7. Experiments 013-015 (HPC H100 shard, 2026-11)
+
+- 013 NLLB-200 3.3B LoRA, old 100-line test: 10.74 BLEU / 27.05 chrF++.
+- 014 IndicTrans2 full FT: 10.62/25.78 (default recipe); paper recipe (20 ep, LS 0.1) 12.86/28.20, best on the old test (single seed).
+- 015 new 10% random split (145 test) and cross-dialect runs: see `experiments/015_full_split/report.md`. Seed noise about 0.7 BLEU; no Maharashtri-vs-mixed difference; no transfer to Saman Suttam.
+- HPC quota (500G) fills easily: delete `models/015_*` checkpoints after each run. Two-job limit per account.
+- 014 paper recipe, 3 seeds on the old 100-line test: 12.86 / 12.93 / 13.20 BLEU (mean 13.00), chrF++ 28.20 / 27.90 / 28.51 (mean 28.20). Stable, so ~13.0 BLEU is the confirmed best.
+- 016 NLLB-200 3.3B LoRA, paper recipe (20 ep, LS 0.1), old 100-line test: seed 1 10.04/26.66, seed 2 12.19/27.85 (mean 11.1 BLEU). Below IndicTrans2 full FT (13.00). High seed variance (2 BLEU).
+- 017 NLLB-200 full FT (shard:64) was cancelled by root (admin) after 37 s; not retried yet.
+- 017 NLLB-200 3.3B full FT (Adafactor, 12 ep, LS 0.1, shard:40), old 100-line test: 11.21 BLEU / 27.77 chrF++ (single seed). Same as NLLB LoRA (mean 11.1), below IndicTrans2 (13.00). NLLB route is not beating IndicTrans2.
+- Note: `evaluate.load` needs the Hub; after the HF cache was cleared it crashed offline. All run.py now use `sacrebleu` directly (same scores).
+- 015 3 seeds: mixed 8.68/22.92 vs Maharashtri-only 8.49/22.08 overall; identical on Maharashtri (10.04 vs 10.03 BLEU); mixed gives Saman Suttam 1.20/15.9 vs 0.27/10.1. Use all-dialect training.
+- 018 leakage-cleaned pool (old test lines and near-duplicates removed from training), paper recipe, old 100-line test: seed 42 12.66/28.21, seed 1 13.73/28.55 (mean 13.20/28.38). No drop against 014 (13.00), so exact or near-duplicate leakage is not what holds the score up.
+
+## 8. Benchmark audit (2026-11-14): read before using any number above
+
+Re-scoring the saved outputs by subset shows the headline scores are carried by short templated sentences, not by Sattasai verses.
+
+- **Templated rows.** Rows whose Prakrit side ends with a danda are short modern-style sentences ("अहिंसा परमो धम्मो।"), not Sattasai verses. They are 52 of the old 100 test lines, 45 of the 145 split015 test rows, and 779 of the 1,474 Deshika rows.
+- **Old 100-line test, 014 paper recipe (3 seeds):** all 13.00 BLEU / 28.20 chrF++; templated 44.52 / 58.04; verses 0.70 / 17.88. NLLB (016, 017) and 018 show the same pattern (verses 0.5-0.9 BLEU).
+- **split015 test, all-dialect training (3 seeds):** all 8.68 / 22.93; templated (45) 52.02 / 65.40; Sattasai verses (68) 0.82 / 16.72.
+- **Saman Suttam references.** 18 of the 32 split015 Saman Suttam test references are romanised Prakrit fragments, not English (85 of 180 in train). The "mixing helps Saman Suttam" result in 015 is the model learning to transliterate: on the 14 rows with real English, mixed training scores 0.36 BLEU against 0.47 for Maharashtri-only.
+- **Near-duplicates.** 21 of the 145 split015 test rows have a training row at 0.8 or higher similarity; all 21 are templated rows.
+
+Consequence: real Sattasai verse translation is at about 0.8 BLEU / 17 chrF++ for every system so far. New experiments use a verse-only, cross-validated protocol (see the experiment tree).
