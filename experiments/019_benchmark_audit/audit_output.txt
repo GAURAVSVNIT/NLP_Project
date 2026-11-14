@@ -1,0 +1,44 @@
+old 100-line test: {'templated': 52, 'verse': 48}
+
+== old test, 014_full_ft/results_paper_seed*.txt (runs: 3)
+  ALL             n=100  BLEU mean=13.00 (min 12.86, max 13.20)  chrF++ mean=28.20
+  verse           n= 48  BLEU mean= 0.70 (min  0.56, max  0.78)  chrF++ mean=17.88
+  templated       n= 52  BLEU mean=44.52 (min 44.02, max 45.07)  chrF++ mean=58.04
+
+== old test, 018_bigpool/results_paper_seed*.txt (runs: 2)
+  ALL             n=100  BLEU mean=13.19 (min 12.66, max 13.73)  chrF++ mean=28.38
+  verse           n= 48  BLEU mean= 0.82 (min  0.78, max  0.87)  chrF++ mean=18.04
+  templated       n= 52  BLEU mean=45.31 (min 43.42, max 47.19)  chrF++ mean=58.63
+
+== old test, 016_nllb_paper/results_lora_seed*.txt (runs: 2)
+  ALL             n=100  BLEU mean=11.12 (min 10.04, max 12.19)  chrF++ mean=27.25
+  verse           n= 48  BLEU mean= 0.85 (min  0.70, max  0.99)  chrF++ mean=18.23
+  templated       n= 52  BLEU mean=37.60 (min 34.14, max 41.07)  chrF++ mean=53.63
+
+== old test, 017_nllb_full/results_full_seed*.txt (runs: 1)
+  ALL             n=100  BLEU mean=11.21 (min 11.21, max 11.21)  chrF++ mean=27.77
+  verse           n= 48  BLEU mean= 0.53 (min  0.53, max  0.53)  chrF++ mean=18.69
+  templated       n= 52  BLEU mean=40.37 (min 40.37, max 40.37)  chrF++ mean=54.71
+
+split015 test: {'saman_english': 14, 'saman_romanised': 18, 'templated': 45, 'verse': 68}
+
+== split015, training variant 'mah_only' (runs: 3)
+  ALL             n=145  BLEU mean= 8.49 (min  8.09, max  8.69)  chrF++ mean=22.08
+  saman_english   n= 14  BLEU mean= 0.47 (min  0.41, max  0.50)  chrF++ mean= 9.75
+  saman_romanised n= 18  BLEU mean= 0.19 (min  0.18, max  0.20)  chrF++ mean=10.73
+  templated       n= 45  BLEU mean=51.08 (min 48.58, max 52.58)  chrF++ mean=65.42
+  verse           n= 68  BLEU mean= 0.98 (min  0.88, max  1.08)  chrF++ mean=17.23
+
+== split015, training variant 'paper' (runs: 3)
+  ALL             n=145  BLEU mean= 8.68 (min  8.23, max  8.94)  chrF++ mean=22.93
+  saman_english   n= 14  BLEU mean= 0.36 (min  0.31, max  0.47)  chrF++ mean= 8.36
+  saman_romanised n= 18  BLEU mean= 1.66 (min  1.33, max  2.26)  chrF++ mean=29.63
+  templated       n= 45  BLEU mean=52.02 (min 49.60, max 53.57)  chrF++ mean=65.40
+  verse           n= 68  BLEU mean= 0.82 (min  0.52, max  1.28)  chrF++ mean=16.72
+
+== split015, training variant 'sam_only' (runs: 1)
+  ALL             n=145  BLEU mean= 0.68 (min  0.68, max  0.68)  chrF++ mean=11.08
+  saman_english   n= 14  BLEU mean= 0.37 (min  0.37, max  0.37)  chrF++ mean= 8.16
+  saman_romanised n= 18  BLEU mean= 1.19 (min  1.19, max  1.19)  chrF++ mean=22.52
+  templated       n= 45  BLEU mean= 3.16 (min  3.16, max  3.16)  chrF++ mean=14.26
+  verse           n= 68  BLEU mean= 0.09 (min  0.09, max  0.09)  chrF++ mean= 9.77

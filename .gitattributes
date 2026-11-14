@@ -1,0 +1,7 @@
+# Run-critical text files must reach the Linux cluster with LF endings,
+# even though this clone uses core.autocrlf=true.
+scripts/*.sh text eol=lf
+src/*.py text eol=lf
+configs/*.json text eol=lf
+envs/*.txt text eol=lf
+data/cv019/*.tsv text eol=lf

@@ -1,0 +1,16 @@
+{
+  "name": "baseline_hin",
+  "model": "indictrans2-indic-en-1B",
+  "data_dir": "data/cv019",
+  "src_tag": "hin_Deva",
+  "tgt_tag": "eng_Latn",
+  "aux_subsets": ["templated", "agama"],
+  "folds": [0, 1, 2, 3, 4],
+  "seed": 42,
+  "epochs": 20,
+  "lr": 1e-05,
+  "label_smoothing": 0.1,
+  "weight_decay": 0.01,
+  "train_batch": 4,
+  "grad_accum": 4
+}

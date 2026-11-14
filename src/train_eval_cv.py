@@ -1,0 +1,297 @@
+"""
+Fixed training and evaluation entry point for every experiment node (called by scripts/run.sh).
+
+Protocol: 5-fold cross-validation on the Gaha Sattasai verses in <data_dir>/verses.tsv.
+For each fold a fresh copy of the base model is fine-tuned on the other folds' verses plus the
+auxiliary rows the config names, the epoch with the lowest validation loss is kept, and the
+held-out fold is translated and scored. Scores are pooled over all verses, so every verse is
+tested exactly once by a model that never saw it.
+
+What a node changes lives in configs/experiment.json (and in this code, when the idea needs it).
+"""
+import argparse
+import csv
+import gc
+import json
+import os
+import random
+import statistics
+import sys
+import time
+from pathlib import Path
+
+import sacrebleu
+import torch
+import transformers
+from datasets import Dataset
+from IndicTransToolkit.processor import IndicProcessor
+from transformers import (AutoModelForSeq2SeqLM, AutoTokenizer, DataCollatorForSeq2Seq,
+                          Seq2SeqTrainer, Seq2SeqTrainingArguments, TrainerCallback)
+
+DEFAULTS = {
+    "name": "unnamed",
+    "model": "indictrans2-indic-en-1B",
+    "data_dir": "data/cv019",
+    "src_tag": "hin_Deva",          # a tag, or {"verse": tag, "templated": tag, "agama": tag, "default": tag}
+    "tgt_tag": "eng_Latn",
+    "aux_subsets": ["templated", "agama"],
+    "folds": [0, 1, 2, 3, 4],
+    "seed": 42,
+    "val_frac": 0.1,
+    "epochs": 20,
+    "lr": 1e-5,
+    "label_smoothing": 0.1,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.05,
+    "train_batch": 4,
+    "grad_accum": 4,
+    "max_len": 128,
+    "decode": {"num_beams": 5, "repetition_penalty": 1.3, "no_repeat_ngram_size": 3, "batch": 16},
+    "zero_shot": True,
+    "preflight": True,
+}
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+def read_tsv(path):
+    with open(path, encoding="utf-8", newline="") as f:
+        return [{k: (v or "").replace("\r", "") for k, v in r.items()} for r in csv.DictReader(f, delimiter="\t")]
+
+
+def score(hyps, refs):
+    return (sacrebleu.corpus_bleu(hyps, [refs]).score,
+            sacrebleu.corpus_chrf(hyps, [refs], word_order=2).score)
+
+
+def tag_of(cfg, subset):
+    t = cfg["src_tag"]
+    return t if isinstance(t, str) else t.get(subset, t["default"])
+
+
+def by_tag(cfg, rows):
+    """Row indices grouped by source tag, in first-seen order."""
+    groups = {}
+    for i, r in enumerate(rows):
+        groups.setdefault(tag_of(cfg, r["subset"]), []).append(i)
+    return groups
+
+
+def prep_sources(ip, cfg, rows):
+    out = [None] * len(rows)
+    for tag, ids in by_tag(cfg, rows).items():
+        pre = ip.preprocess_batch([rows[i]["prakrit"] for i in ids], src_lang=tag, tgt_lang=cfg["tgt_tag"])
+        for i, p in zip(ids, pre):
+            out[i] = p
+    return out
+
+
+@torch.no_grad()
+def translate(model, tok, ip_inf, cfg, rows):
+    """Beam-search translation. Each tag group is preprocessed and postprocessed as one unit,
+    because the inference processor pairs the two calls through an internal queue."""
+    d = cfg["decode"]
+    model.eval()
+    hyps = [None] * len(rows)
+    for tag, ids in by_tag(cfg, rows).items():
+        pre = ip_inf.preprocess_batch([rows[i]["prakrit"] for i in ids], src_lang=tag, tgt_lang=cfg["tgt_tag"])
+        raw = []
+        for j in range(0, len(pre), d["batch"]):
+            enc = tok(pre[j:j + d["batch"]], return_tensors="pt", padding=True, truncation=True,
+                      max_length=cfg["max_len"]).to(model.device)
+            gen = model.generate(**enc, num_beams=d["num_beams"], max_length=cfg["max_len"],
+                                 repetition_penalty=d["repetition_penalty"],
+                                 no_repeat_ngram_size=d["no_repeat_ngram_size"])
+            raw += tok.batch_decode(gen, skip_special_tokens=True)
+        post = ip_inf.postprocess_batch(raw, lang=cfg["tgt_tag"])
+        for i, h in zip(ids, post):
+            hyps[i] = h
+    return hyps
+
+
+class LSTrainer(Seq2SeqTrainer):
+    """Label-smoothed cross-entropy computed here: the Trainer's built-in smoothing strips the
+    labels, and IndicTrans2's model builds its decoder inputs from them."""
+    label_smoothing = 0.0
+
+    def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
+        labels = inputs["labels"]
+        outputs = model(**inputs)
+        logits = outputs.logits.float()
+        loss = torch.nn.functional.cross_entropy(
+            logits.view(-1, logits.size(-1)), labels.view(-1), ignore_index=-100,
+            label_smoothing=self.label_smoothing)
+        return (loss, outputs) if return_outputs else loss
+
+
+class KeepBest(TrainerCallback):
+    """Keeps the weights of the epoch with the lowest validation loss in host memory.
+    Same selection rule as load_best_model_at_end, without writing 4 GB checkpoints to disk."""
+
+    def __init__(self):
+        self.best, self.epoch, self.state, self.history = float("inf"), None, None, []
+
+    def on_evaluate(self, args, state, control, metrics=None, model=None, **kwargs):
+        loss = (metrics or {}).get("eval_loss")
+        if loss is None:
+            return
+        self.history.append(round(loss, 4))
+        if loss < self.best:
+            self.best, self.epoch = loss, state.epoch
+            self.state = {k: v.detach().to("cpu", copy=True) for k, v in model.state_dict().items()}
+
+
+def build_dataset(tok, ip, cfg, rows):
+    src = prep_sources(ip, cfg, rows)
+    tgt = ip.preprocess_batch([r["english"] for r in rows], src_lang=cfg["tgt_tag"], is_target=True)
+    enc = tok(src, truncation=True, max_length=cfg["max_len"])
+    labels = tok(text_target=tgt, truncation=True, max_length=cfg["max_len"])["input_ids"]
+    return Dataset.from_dict({"input_ids": enc["input_ids"], "attention_mask": enc["attention_mask"],
+                              "labels": labels})
+
+
+def fine_tune(cfg, tok, ip, model_path, train_rows, val_rows, tag, max_steps=-1):
+    """Fine-tunes a fresh copy of the base model and returns it with the best-epoch weights loaded."""
+    model = AutoModelForSeq2SeqLM.from_pretrained(model_path, trust_remote_code=True,
+                                                  torch_dtype=torch.float32).to(DEVICE)
+    model.gradient_checkpointing_enable()
+    model.train()
+    args = Seq2SeqTrainingArguments(
+        output_dir=f"work/trainer_{tag}", per_device_train_batch_size=cfg["train_batch"],
+        per_device_eval_batch_size=16, gradient_accumulation_steps=cfg["grad_accum"],
+        learning_rate=cfg["lr"], num_train_epochs=cfg["epochs"], max_steps=max_steps,
+        weight_decay=cfg["weight_decay"], seed=cfg["seed"], warmup_ratio=cfg["warmup_ratio"],
+        eval_strategy="epoch", save_strategy="no", logging_steps=50,
+        bf16=(DEVICE == "cuda"), report_to=[], disable_tqdm=True)
+    keep = KeepBest()
+    trainer = LSTrainer(model=model, args=args,
+                        train_dataset=build_dataset(tok, ip, cfg, train_rows),
+                        eval_dataset=build_dataset(tok, ip, cfg, val_rows),
+                        data_collator=DataCollatorForSeq2Seq(tok, model=model, label_pad_token_id=-100),
+                        processing_class=tok, callbacks=[keep])
+    trainer.label_smoothing = cfg["label_smoothing"]
+    trainer.train()
+    if keep.state is None:  # a step-capped run ends before the first epoch boundary
+        trainer.evaluate()
+    model.load_state_dict(keep.state)
+    keep.state = None
+    del trainer
+    model.eval()
+    return model, keep
+
+
+def free_gpu():
+    """Call after `del model` so the next fold starts with an empty GPU."""
+    gc.collect()
+    if DEVICE == "cuda":
+        torch.cuda.empty_cache()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default="configs/experiment.json")
+    a = ap.parse_args()
+    cfg = dict(DEFAULTS)
+    with open(a.config, encoding="utf-8") as f:
+        user = json.load(f)
+    cfg.update({k: v for k, v in user.items() if k != "decode"})
+    cfg["decode"] = {**DEFAULTS["decode"], **user.get("decode", {})}
+
+    log("CONFIG " + json.dumps(cfg, sort_keys=True, ensure_ascii=False))
+    log(f"ENV torch={torch.__version__} transformers={transformers.__version__} sacrebleu={sacrebleu.__version__} "
+        f"device={DEVICE} gpu={torch.cuda.get_device_name(0) if DEVICE == 'cuda' else 'none'} "
+        f"commit={os.environ.get('ORX_COMMIT', 'unknown')} run={os.environ.get('ORX_RUN_ID', 'none')}")
+    if DEVICE != "cuda" and os.environ.get("ALLOW_CPU") != "1":
+        sys.exit("No GPU visible. Set ALLOW_CPU=1 only for a functional test.")
+
+    model_path = str(Path(os.environ.get("PRAKRIT_MODELS", "models")) / cfg["model"])
+    data = Path(cfg["data_dir"])
+    verses = read_tsv(data / "verses.tsv")
+    for v in verses:
+        v["subset"], v["fold"] = "verse", int(v["fold"])
+    aux = [r for r in read_tsv(data / "aux_train.tsv") if r["subset"] in cfg["aux_subsets"]]
+    aux_counts = {s: sum(1 for r in aux if r["subset"] == s) for s in cfg["aux_subsets"]}
+    log(f"DATA verses={len(verses)} aux_train={len(aux)} aux_by_subset={aux_counts}")
+
+    tok = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
+    ip, ip_inf = IndicProcessor(inference=False), IndicProcessor(inference=True)
+    out_dir = Path(os.environ.get("PRAKRIT_OUT", "outputs")) / cfg["name"] / os.environ.get(
+        "ORX_RUN_ID", time.strftime("%Y%m%d_%H%M%S"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+
+    if cfg["preflight"]:  # exercises every code path on a few rows so a bug fails in the first minute
+        m, _ = fine_tune(cfg, tok, ip, model_path, verses[:16] + aux[:8], verses[16:24], "preflight", max_steps=2)
+        h = translate(m, tok, ip_inf, cfg, verses[24:28])
+        b, c = score(h, [v["english"] for v in verses[24:28]])
+        log(f"PREFLIGHT ok ({time.time() - t0:.0f}s) BLEU={b:.2f} chrF++={c:.2f} sample={h[0]!r}")
+        del m
+        free_gpu()
+        if os.environ.get("PREFLIGHT_ONLY") == "1":  # functional test only
+            return
+
+    zero = {}
+    if cfg["zero_shot"]:
+        base = AutoModelForSeq2SeqLM.from_pretrained(model_path, trust_remote_code=True,
+                                                     torch_dtype=torch.float32).to(DEVICE)
+        zs = translate(base, tok, ip_inf, cfg, verses)
+        zero = {v["id"]: h for v, h in zip(verses, zs)}
+        b, c = score(zs, [v["english"] for v in verses])
+        log(f"RESULT zero-shot pooled n={len(verses)} BLEU={b:.2f} chrF++={c:.2f}")
+        del base
+        free_gpu()
+
+    hyp, fold_scores = {}, []
+    for k in cfg["folds"]:
+        tf = time.time()
+        test = [v for v in verses if v["fold"] == k]
+        rest = [v for v in verses if v["fold"] != k]
+        idx = list(range(len(rest)))
+        random.Random(1000 + k).shuffle(idx)  # the validation slice depends on the fold only, never on the config
+        n_val = round(cfg["val_frac"] * len(rest))
+        val = [rest[i] for i in idx[:n_val]]
+        train = [rest[i] for i in idx[n_val:]] + aux
+        log(f"FOLD {k} train={len(train)} (verses={len(rest) - n_val}, aux={len(aux)}) val={len(val)} test={len(test)}")
+        model, keep = fine_tune(cfg, tok, ip, model_path, train, val, f"fold{k}")
+        hs = translate(model, tok, ip_inf, cfg, test)
+        for v, h in zip(test, hs):
+            hyp[v["id"]] = h
+        b, c = score(hs, [v["english"] for v in test])
+        fold_scores.append((b, c))
+        mem = torch.cuda.max_memory_allocated() / 2 ** 30 if DEVICE == "cuda" else 0.0
+        log(f"RESULT fold={k} n={len(test)} BLEU={b:.2f} chrF++={c:.2f} best_epoch={keep.epoch:.0f} "
+            f"best_val_loss={keep.best:.4f} val_loss_by_epoch={keep.history} minutes={(time.time() - tf) / 60:.1f} "
+            f"peak_gpu_gb={mem:.1f}")
+        del model
+        free_gpu()
+
+    done = [v for v in verses if v["id"] in hyp]
+    b, c = score([hyp[v["id"]] for v in done], [v["english"] for v in done])
+    bs, cs = [x[0] for x in fold_scores], [x[1] for x in fold_scores]
+    sd = (lambda x: statistics.stdev(x) if len(x) > 1 else 0.0)
+    log(f"RESULT fine-tuned pooled n={len(done)} BLEU={b:.2f} chrF++={c:.2f}")
+    log(f"RESULT fine-tuned fold-mean BLEU={statistics.mean(bs):.2f} sd={sd(bs):.2f} "
+        f"chrF++={statistics.mean(cs):.2f} sd={sd(cs):.2f} folds={len(fold_scores)}")
+    log(f"TOTAL minutes={(time.time() - t0) / 60:.1f}")
+
+    metrics = {"config": cfg, "n": len(done), "pooled_bleu": b, "pooled_chrfpp": c,
+               "fold_bleu": bs, "fold_chrfpp": cs, "commit": os.environ.get("ORX_COMMIT"),
+               "run": os.environ.get("ORX_RUN_ID")}
+    (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=1, ensure_ascii=False), encoding="utf-8")
+    with open(out_dir / "hyps.tsv", "w", encoding="utf-8", newline="\n") as f:
+        w = csv.writer(f, delimiter="\t", lineterminator="\n")
+        w.writerow(["id", "fold", "reference", "zero_shot", "hypothesis"])
+        for v in done:
+            w.writerow([v["id"], v["fold"], v["english"], zero.get(v["id"], ""), hyp[v["id"]]])
+    log(f"OUTPUT {out_dir}")
+    log("=== HYPS BEGIN (id<TAB>fold<TAB>hypothesis) ===")
+    for v in done:
+        log(f"{v['id']}\t{v['fold']}\t{hyp[v['id']]}")
+    log("=== HYPS END ===")
+
+
+if __name__ == "__main__":
+    main()
