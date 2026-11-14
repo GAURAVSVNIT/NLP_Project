@@ -53,6 +53,8 @@ DEFAULTS = {
     "early_stop_patience": 0,   # epochs without a better validation loss before a fold stops; 0 = run all epochs
     "pretrain": None,           # stage 1 before the folds, see pretrain()
     "lexicon_pairs": None,      # {"max_words": 6}: dictionary entries matched in the verses become training rows
+    "train_sets": None,         # data dirs whose other-fold verses are trained on; default [data_dir]
+    "test_sets": None,          # data dirs whose held-out fold is scored; default [data_dir]
 }
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
@@ -322,15 +324,24 @@ def main():
         sys.exit("No GPU visible. Set ALLOW_CPU=1 only for a functional test.")
 
     model_path = str(Path(os.environ.get("PRAKRIT_MODELS", "models")) / cfg["model"])
-    data = Path(cfg["data_dir"])
-    verses = read_tsv(data / "verses.tsv")
-    for v in verses:
-        v["subset"], v["fold"] = "verse", int(v["fold"])
-    aux = [r for r in read_tsv(data / "aux_train.tsv") if r["subset"] in cfg["aux_subsets"]]
+    # Every set is split into the same five folds. Fold k trains on the other folds of the training
+    # sets and scores fold k of every test set, so a test verse is never seen in training, and a set
+    # that is tested but not trained on measures transfer from the other dialect.
+    train_dirs = cfg["train_sets"] or [cfg["data_dir"]]
+    test_dirs = cfg["test_sets"] or [cfg["data_dir"]]
+    sets = {}
+    for d in dict.fromkeys(train_dirs + test_dirs):
+        rows = read_tsv(Path(d) / "verses.tsv")
+        for v in rows:
+            v["subset"], v["fold"], v["set"] = "verse", int(v["fold"]), Path(d).name
+        sets[d] = rows
+    main_train, main_test = sets[train_dirs[0]], sets[test_dirs[0]]
+    aux = [r for r in read_tsv(Path(cfg["data_dir"]) / "aux_train.tsv") if r["subset"] in cfg["aux_subsets"]]
     if cfg["lexicon_pairs"]:
-        aux += lexicon_rows(cfg, verses)
-    aux_counts = {s: sum(1 for r in aux if r["subset"] == s) for s in sorted({r["subset"] for r in aux})}
-    log(f"DATA verses={len(verses)} aux_train={len(aux)} aux_by_subset={aux_counts}")
+        aux += lexicon_rows(cfg, [v for d in test_dirs for v in sets[d]])
+    aux_counts = {x: sum(1 for r in aux if r["subset"] == x) for x in sorted({r["subset"] for r in aux})}
+    log(f"DATA train_sets={[(Path(d).name, len(sets[d])) for d in train_dirs]} "
+        f"test_sets={[(Path(d).name, len(sets[d])) for d in test_dirs]} aux_train={len(aux)} aux_by_subset={aux_counts}")
     for r in [r for r in aux if r["subset"] == "lexicon"][:5]:
         log(f"LEXICON sample {r['prakrit']} -> {r['english']}")
 
@@ -353,11 +364,12 @@ def main():
                 st = torch.load(tmp, map_location="cpu")
                 tmp.unlink()
                 log(f"PREFLIGHT cache round trip ok; this setup would use {stage1_cache(cfg)}")
-        m, _ = fine_tune(cfg, tok, ip, model_path, verses[:16] + aux[:8] + aux[-8:], verses[16:24], "preflight",
-                         max_steps=2, init_state=st)
+        extra = [v for d in train_dirs[1:] for v in sets[d][:8]]
+        m, _ = fine_tune(cfg, tok, ip, model_path, main_train[:16] + extra + aux[:8] + aux[-8:], main_train[16:24],
+                         "preflight", max_steps=2, init_state=st)
         del st
-        h = translate(m, tok, ip_inf, cfg, verses[24:28])
-        b, c = score(h, [v["english"] for v in verses[24:28]])
+        h = translate(m, tok, ip_inf, cfg, main_test[24:28])
+        b, c = score(h, [v["english"] for v in main_test[24:28]])
         log(f"PREFLIGHT ok ({time.time() - t0:.0f}s) BLEU={b:.2f} chrF++={c:.2f} sample={h[0]!r}")
         del m
         free_gpu()
@@ -365,13 +377,18 @@ def main():
         if os.environ.get("PREFLIGHT_ONLY") == "1":  # functional test only
             return
 
+    def score_all(model, label, store):
+        """Translate every test set with one model (used before any fold is trained)."""
+        for d in test_dirs:
+            out = translate(model, tok, ip_inf, cfg, sets[d])
+            store.update({v["id"]: h for v, h in zip(sets[d], out)})
+            b, c = score(out, [v["english"] for v in sets[d]])
+            log(f"RESULT {label} pooled set={Path(d).name} n={len(sets[d])} BLEU={b:.2f} chrF++={c:.2f}")
+
     zero = {}
     if cfg["zero_shot"]:
         base = load_model(model_path)
-        zs = translate(base, tok, ip_inf, cfg, verses)
-        zero = {v["id"]: h for v, h in zip(verses, zs)}
-        b, c = score(zs, [v["english"] for v in verses])
-        log(f"RESULT zero-shot pooled n={len(verses)} BLEU={b:.2f} chrF++={c:.2f}")
+        score_all(base, "zero-shot", zero)
         del base
         free_gpu()
         gpu_note("zero-shot")
@@ -395,59 +412,68 @@ def main():
                 torch.save(init_state, tmp)
                 os.replace(tmp, cache)
                 log(f"PRETRAIN saved stage-1 weights to {cache}")
-        s1 = translate(m, tok, ip_inf, cfg, verses)   # stage 1 alone: no verse has been seen yet
-        stage1 = {v["id"]: h for v, h in zip(verses, s1)}
-        b, c = score(s1, [v["english"] for v in verses])
-        log(f"RESULT stage1-only pooled n={len(verses)} BLEU={b:.2f} chrF++={c:.2f} "
-            f"minutes={(time.time() - tp) / 60:.1f}")
+        score_all(m, "stage1-only", stage1)   # stage 1 alone: no verse has been seen yet
+        log(f"PRETRAIN minutes={(time.time() - tp) / 60:.1f}")
         del m
         free_gpu()
         gpu_note("stage 1")
 
-    hyp, fold_scores = {}, []
+    hyp, fold_scores = {}, {d: [] for d in test_dirs}
     for k in cfg["folds"]:
         tf = time.time()
-        test = [v for v in verses if v["fold"] == k]
-        rest = [v for v in verses if v["fold"] != k]
-        idx = list(range(len(rest)))
-        random.Random(1000 + k).shuffle(idx)  # the validation slice depends on the fold only, never on the config
-        n_val = round(cfg["val_frac"] * len(rest))
-        val = [rest[i] for i in idx[:n_val]]
-        train = [rest[i] for i in idx[n_val:]] + aux
-        log(f"FOLD {k} train={len(train)} (verses={len(rest) - n_val}, aux={len(aux)}) val={len(val)} test={len(test)}")
+        train, val = [], []
+        for d in train_dirs:   # every training set gives a tenth of its other-fold verses to validation
+            rest = [v for v in sets[d] if v["fold"] != k]
+            idx = list(range(len(rest)))
+            random.Random(1000 + k).shuffle(idx)  # the validation slice depends on the fold only, never on the config
+            n_val = round(cfg["val_frac"] * len(rest))
+            val += [rest[i] for i in idx[:n_val]]
+            train += [rest[i] for i in idx[n_val:]]
+        n_verses = len(train)
+        train += aux
+        log(f"FOLD {k} train={len(train)} (verses={n_verses}, aux={len(aux)}) val={len(val)}")
         model, keep = fine_tune(cfg, tok, ip, model_path, train, val, f"fold{k}", init_state=init_state)
-        hs = translate(model, tok, ip_inf, cfg, test)
-        for v, h in zip(test, hs):
-            hyp[v["id"]] = h
-        b, c = score(hs, [v["english"] for v in test])
-        fold_scores.append((b, c))
+        parts = []
+        for d in test_dirs:
+            test = [v for v in sets[d] if v["fold"] == k]
+            hs = translate(model, tok, ip_inf, cfg, test)
+            for v, h in zip(test, hs):
+                hyp[v["id"]] = h
+            b, c = score(hs, [v["english"] for v in test])
+            fold_scores[d].append((b, c))
+            parts.append(f"set={Path(d).name} n={len(test)} BLEU={b:.2f} chrF++={c:.2f}")
         mem = torch.cuda.max_memory_allocated() / 2 ** 30 if DEVICE == "cuda" else 0.0
         gpu_note(f"fold {k}")
-        log(f"RESULT fold={k} n={len(test)} BLEU={b:.2f} chrF++={c:.2f} best_epoch={keep.epoch:.0f} "
+        log(f"RESULT fold={k} " + " ".join(parts) + f" best_epoch={keep.epoch:.0f} "
             f"best_val_loss={keep.best:.4f} val_loss_by_epoch={keep.history} minutes={(time.time() - tf) / 60:.1f} "
             f"peak_gpu_gb={mem:.1f}")
         del model
         free_gpu()
 
-    done = [v for v in verses if v["id"] in hyp]
-    b, c = score([hyp[v["id"]] for v in done], [v["english"] for v in done])
-    bs, cs = [x[0] for x in fold_scores], [x[1] for x in fold_scores]
     sd = (lambda x: statistics.stdev(x) if len(x) > 1 else 0.0)
-    log(f"RESULT fine-tuned pooled n={len(done)} BLEU={b:.2f} chrF++={c:.2f}")
-    log(f"RESULT fine-tuned fold-mean BLEU={statistics.mean(bs):.2f} sd={sd(bs):.2f} "
-        f"chrF++={statistics.mean(cs):.2f} sd={sd(cs):.2f} folds={len(fold_scores)}")
+    metrics = {"config": cfg, "commit": os.environ.get("ORX_COMMIT"), "run": os.environ.get("ORX_RUN_ID"), "sets": {}}
+    done = []
+    for d in test_dirs:
+        name = Path(d).name
+        rows = [v for v in sets[d] if v["id"] in hyp]
+        done += rows
+        b, c = score([hyp[v["id"]] for v in rows], [v["english"] for v in rows])
+        bs, cs = [x[0] for x in fold_scores[d]], [x[1] for x in fold_scores[d]]
+        trained = "trained on" if d in train_dirs else "not trained on"
+        log(f"RESULT fine-tuned pooled set={name} ({trained}) n={len(rows)} BLEU={b:.2f} chrF++={c:.2f}")
+        log(f"RESULT fine-tuned fold-mean set={name} BLEU={statistics.mean(bs):.2f} sd={sd(bs):.2f} "
+            f"chrF++={statistics.mean(cs):.2f} sd={sd(cs):.2f} folds={len(bs)}")
+        metrics["sets"][name] = {"n": len(rows), "pooled_bleu": b, "pooled_chrfpp": c, "fold_bleu": bs,
+                                 "fold_chrfpp": cs, "trained_on": d in train_dirs}
     log(f"TOTAL minutes={(time.time() - t0) / 60:.1f}")
 
-    metrics = {"config": cfg, "n": len(done), "pooled_bleu": b, "pooled_chrfpp": c,
-               "fold_bleu": bs, "fold_chrfpp": cs, "commit": os.environ.get("ORX_COMMIT"),
-               "run": os.environ.get("ORX_RUN_ID")}
     (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=1, ensure_ascii=False), encoding="utf-8")
     with open(out_dir / "hyps.tsv", "w", encoding="utf-8", newline="\n") as f:
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
-        w.writerow(["id", "fold", "reference", "zero_shot", "stage1_only", "hypothesis"])
+        w.writerow(["id", "set", "fold", "reference", "zero_shot", "stage1_only", "hypothesis"])
         for v in done:
-            w.writerow([v["id"], v["fold"], v["english"], zero.get(v["id"], ""), stage1.get(v["id"], ""),
-                        hyp[v["id"]]])
+            w.writerow([v["id"], v["set"], v["fold"], v["english"], zero.get(v["id"], ""),
+                        stage1.get(v["id"], ""), hyp[v["id"]]])
     log(f"OUTPUT {out_dir}")
     log("=== HYPS BEGIN (id<TAB>fold<TAB>hypothesis) ===")
     for v in done:
