@@ -322,17 +322,23 @@ class Converter:
         s = phonemes(word)
         if not s:
             return word
-        tail = []
-        # Sanskrit word-final sounds that stem pairs never show.
-        if len(s) >= 2 and s[-1] == "H":
-            v = s[-2]
-            s = s[:-2]
-            tail = [{"a": "o", "A": "A", "i": "I", "u": "U"}.get(v, v)]
+        # Sanskrit word-final sounds that stem pairs never show. The stem keeps its final vowel
+        # while it is converted, so the rules see the contexts they were learned in.
+        final = None
+        if len(s) >= 2 and s[-1] == "H" and s[-2] in VOW:
+            final, s = "H", s[:-1]
         elif s[-1] in ("m", "n", "M"):
-            s, tail = s[:-1], ["M"]                     # -am, -an and final anusvara all end in anusvara
-        elif s[-1] not in VOW and s[-1] != "M":
+            final, s = "M", s[:-1]
+        elif s[-1] not in VOW:
             s = s[:-1]                                  # Prakrit words do not end in a consonant
-        out = normalise_prakrit(self.convert_phonemes(s) + tail)
+        out = self.convert_phonemes(s)
+        if final == "H" and out and out[-1] in VOW:     # -aH -> -o, -AH -> -A, -iH -> -I, -uH -> -U
+            out[-1] = {"a": "o", "i": "I", "u": "U"}.get(out[-1], out[-1])
+        elif final == "M":                              # a long vowel shortens before anusvara
+            if out and out[-1] in ("A", "I", "U"):
+                out[-1] = out[-1].lower()
+            out.append("M")
+        out = normalise_prakrit(out)
         return devanagari(out)
 
     def convert_text(self, text):
