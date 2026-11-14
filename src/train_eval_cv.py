@@ -389,11 +389,12 @@ def main():
             log(f"PRETRAIN rows={len(rows)} settings={json.dumps(cfg['pretrain'], sort_keys=True)}")
             m, init_state = pretrain(cfg, tok, ip, model_path, rows)
             del rows
-            cache.parent.mkdir(parents=True, exist_ok=True)
-            tmp = cache.with_suffix(f".{os.getpid()}.tmp")
-            torch.save(init_state, tmp)
-            os.replace(tmp, cache)
-            log(f"PRETRAIN saved stage-1 weights to {cache}")
+            if cfg["pretrain"].get("cache", True):   # 4 GB per setup: seed replicates set "cache": false
+                cache.parent.mkdir(parents=True, exist_ok=True)
+                tmp = cache.with_suffix(f".{os.getpid()}.tmp")
+                torch.save(init_state, tmp)
+                os.replace(tmp, cache)
+                log(f"PRETRAIN saved stage-1 weights to {cache}")
         s1 = translate(m, tok, ip_inf, cfg, verses)   # stage 1 alone: no verse has been seen yet
         stage1 = {v["id"]: h for v, h in zip(verses, s1)}
         b, c = score(s1, [v["english"] for v in verses])
