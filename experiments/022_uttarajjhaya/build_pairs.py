@@ -25,9 +25,11 @@ sys.path.insert(0, "src")
 from translit import to_devanagari  # noqa: E402
 
 OUT = "data/uttarajjhaya/pairs.tsv"
-# A verse number in brackets. The scanned source misreads digits: (to) for (10), (I I) for (11), (z) for (2).
-MARK = re.compile(r"\(([0-9IlOoStzZ][0-9IlOoStzZ ,\-]{0,7})\)")
-OCR = str.maketrans({"I": "1", "l": "1", "t": "1", "O": "0", "o": "0", "S": "5", "z": "2", "Z": "2"})
+# A verse number in brackets. The scanned source misreads digits: (to) for (10), (is) for (15),
+# (4!) for (41), (i 29) for (129), and sometimes loses the opening bracket: 08) for (18).
+MARK = re.compile(r"\(([0-9IlOoStzZis!][0-9IlOoStzZis! ,\-]{0,7})\)|(?<![\w(])([0-9IlOo]{2,3})\)")
+OCR = str.maketrans({"I": "1", "l": "1", "t": "1", "i": "1", "!": "1", "O": "0", "o": "0", "S": "5", "s": "5",
+                     "z": "2", "Z": "2"})
 
 
 def prakrit_chapters():
@@ -94,15 +96,19 @@ def lecture_verses(text):
     """-> [(verse numbers, english)] for the run of markers that counts 1, 2, 3, ...
     A marker that does not read as the expected number is still accepted when the marker after
     it reads as the next number: that is a misread digit, not a different verse."""
-    cands = [(m.start(), m.end(), numbers(m.group(1))) for m in MARK.finditer(text)]
-    cands = [c for c in cands if c[2]]
+    cands = []
+    for m in MARK.finditer(text):
+        bare = m.group(2) is not None            # "08)": the opening bracket was lost in the scan
+        nums = numbers(m.group(2) if bare else m.group(1))
+        if nums:
+            cands.append((m.start(), m.end(), nums, bare))
     out, expect, last = [], 1, 0
-    for i, (a, b, nums) in enumerate(cands):
+    for i, (a, b, nums, bare) in enumerate(cands):
         nxt = cands[i + 1][2] if i + 1 < len(cands) else None
-        if nums[0] == expect:
+        if nums[0] == expect and not bare:
             pass
         elif nxt and nxt[0] == expect + 1 and len(nums) == 1:
-            nums = [expect]
+            nums = [expect]                      # the next marker confirms the count
         else:
             continue
         out.append((nums, text[last:a]))
@@ -135,9 +141,10 @@ def main():
         for nums, eng in seq:
             eng = clean_english(eng)
             pr = " ".join(ch["verses"][n - 1] for n in nums)
-            # Jacobi abbreviates a repeated refrain verse to "Nami answered (see verse 8):".
-            # The Prakrit repeats it in full, so such a row is not a translation pair.
-            if len(eng.split()) < 3 or not pr or "(see verse" in eng:
+            # Jacobi abbreviates repeated verses and refrains: "Nami answered (see verse 8):",
+            # "'Well, Gautama, &c. (as in verse 28).", "will not stand, &c.". The Prakrit repeats
+            # them in full, so such a row is not a complete translation pair.
+            if len(eng.split()) < 3 or not pr or re.search(r"\((?:see|as in) verse|&c\.", eng):
                 continue
             rows.append([f"utt_{i:02d}_{nums[0]:03d}", to_devanagari(pr), eng, i, "+".join(map(str, nums)), pr])
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
