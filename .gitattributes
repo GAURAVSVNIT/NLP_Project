@@ -9,3 +9,4 @@ data/lexicon/*.tsv text eol=lf
 data/lexicon/*.json text eol=lf
 data/uttarajjhaya/*.tsv text eol=lf
 data/cv_utt/*.tsv text eol=lf
+data/cv_setu/*.tsv text eol=lf
