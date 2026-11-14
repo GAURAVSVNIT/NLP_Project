@@ -110,6 +110,9 @@ def translate(model, tok, ip_inf, cfg, rows):
                                  repetition_penalty=d["repetition_penalty"],
                                  no_repeat_ngram_size=d["no_repeat_ngram_size"])
             raw += tok.batch_decode(gen, skip_special_tokens=True)
+            del enc, gen
+            if DEVICE == "cuda":   # beam search leaves many cached blocks of different sizes behind
+                torch.cuda.empty_cache()
         post = ip_inf.postprocess_batch(raw, lang=cfg["tgt_tag"])
         for i, h in zip(ids, post):
             hyps[i] = h
@@ -287,6 +290,18 @@ def free_gpu():
         torch.cuda.empty_cache()
 
 
+def gpu_note(phase):
+    """Peak GPU memory of the phase that just ended. The cluster cancels a job whose GPU memory
+    stays above its shard allowance (about 1019 MiB per shard), so the margin must be visible."""
+    if DEVICE != "cuda":
+        return
+    mib = 2 ** 20
+    log(f"GPU {phase}: peak allocated {torch.cuda.max_memory_allocated() / mib:.0f} MiB, "
+        f"peak reserved {torch.cuda.max_memory_reserved() / mib:.0f} MiB, "
+        f"reserved now {torch.cuda.memory_reserved() / mib:.0f} MiB")
+    torch.cuda.reset_peak_memory_stats()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/experiment.json")
@@ -300,7 +315,9 @@ def main():
     log("CONFIG " + json.dumps(cfg, sort_keys=True, ensure_ascii=False))
     log(f"ENV torch={torch.__version__} transformers={transformers.__version__} sacrebleu={sacrebleu.__version__} "
         f"device={DEVICE} gpu={torch.cuda.get_device_name(0) if DEVICE == 'cuda' else 'none'} "
-        f"commit={os.environ.get('ORX_COMMIT', 'unknown')} run={os.environ.get('ORX_RUN_ID', 'none')}")
+        f"commit={os.environ.get('ORX_COMMIT', 'unknown')} run={os.environ.get('ORX_RUN_ID', 'none')} "
+        f"slurm_job={os.environ.get('SLURM_JOB_ID', 'none')} slurm_gres={os.environ.get('SLURM_JOB_GRES', 'unset')} "
+        f"alloc_conf={os.environ.get('PYTORCH_CUDA_ALLOC_CONF', 'unset')}")
     if DEVICE != "cuda" and os.environ.get("ALLOW_CPU") != "1":
         sys.exit("No GPU visible. Set ALLOW_CPU=1 only for a functional test.")
 
@@ -344,6 +361,7 @@ def main():
         log(f"PREFLIGHT ok ({time.time() - t0:.0f}s) BLEU={b:.2f} chrF++={c:.2f} sample={h[0]!r}")
         del m
         free_gpu()
+        gpu_note("preflight")
         if os.environ.get("PREFLIGHT_ONLY") == "1":  # functional test only
             return
 
@@ -356,6 +374,7 @@ def main():
         log(f"RESULT zero-shot pooled n={len(verses)} BLEU={b:.2f} chrF++={c:.2f}")
         del base
         free_gpu()
+        gpu_note("zero-shot")
 
     init_state, stage1 = None, {}
     if cfg["pretrain"]:
@@ -382,6 +401,7 @@ def main():
             f"minutes={(time.time() - tp) / 60:.1f}")
         del m
         free_gpu()
+        gpu_note("stage 1")
 
     hyp, fold_scores = {}, []
     for k in cfg["folds"]:
@@ -401,6 +421,7 @@ def main():
         b, c = score(hs, [v["english"] for v in test])
         fold_scores.append((b, c))
         mem = torch.cuda.max_memory_allocated() / 2 ** 30 if DEVICE == "cuda" else 0.0
+        gpu_note(f"fold {k}")
         log(f"RESULT fold={k} n={len(test)} BLEU={b:.2f} chrF++={c:.2f} best_epoch={keep.epoch:.0f} "
             f"best_val_loss={keep.best:.4f} val_loss_by_epoch={keep.history} minutes={(time.time() - tf) / 60:.1f} "
             f"peak_gpu_gb={mem:.1f}")

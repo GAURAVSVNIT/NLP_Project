@@ -17,6 +17,9 @@ export PRAKRIT_MODELS="${PRAKRIT_MODELS:-$PRAKRIT_HOME/models}"
 export PRAKRIT_OUT="${PRAKRIT_OUT:-$PRAKRIT_HOME/orx_out}"
 export PYTHONUTF8=1 PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1
+# The cluster cancels a job whose GPU memory stays above its shard allowance. Expandable segments
+# keep the memory PyTorch holds close to the memory it actually uses.
+export PYTORCH_CUDA_ALLOC_CONF="${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}"
 
 if [ ! -x "$PY" ]; then
   echo "Python environment not found at $PY. Build it on the login node: bash scripts/setup_hpc_env.sh" >&2
