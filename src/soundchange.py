@@ -14,7 +14,9 @@ terminal rules handle Sanskrit inflected words, which the dictionary (stem forms
 """
 import json
 import math
+import random
 import re
+import zlib
 from collections import Counter, defaultdict
 
 VIRAMA = "्"
@@ -354,6 +356,74 @@ class Converter:
     def load(cls_, path):
         with open(path, encoding="utf-8") as f:
             return cls_(json.load(f)["rules"])
+
+
+class NoiseConverter:
+    """Control for the converter: the same amount of change, with none of its content.
+
+    Each phoneme is edited with probability theta: deleted, replaced by another phoneme of its
+    class, or doubled. theta is calibrated so that the mean edit distance to the Sanskrit word
+    equals the real converter's. A word is always rewritten the same way (the random generator is
+    seeded by the word), as it would be in a real language."""
+
+    CLASSES = [sorted(VOW - {"ai", "au", "R"}), sorted(STOP), ["G", "J", "N", "n", "m"],
+               ["y", "r", "l", "v"], ["z", "S", "s", "h"]]
+    P_DELETE, P_REPLACE = 0.40, 0.55   # the rest doubles the phoneme; shares follow the converter's rules
+
+    def __init__(self, theta, seed=0):
+        self.theta, self.seed = theta, seed
+        self.target = self.reached = None
+        self.same_class = {}
+        for c in self.CLASSES:
+            for p in c:
+                self.same_class[p] = [x for x in c if x != p]
+
+    def convert_phonemes(self, s, rng):
+        out = []
+        for p in s:
+            if p not in self.same_class or rng.random() >= self.theta:
+                out.append(p)
+                continue
+            u = rng.random()
+            if u < self.P_DELETE:
+                continue
+            if u < self.P_DELETE + self.P_REPLACE:
+                out.append(rng.choice(self.same_class[p]))
+            else:
+                out.extend([p, p])
+        return out
+
+    def convert_word(self, word):
+        s = phonemes(word)
+        if not s:
+            return word
+        rng = random.Random(zlib.crc32(word.encode("utf-8")) ^ self.seed)
+        out = self.convert_phonemes(s, rng)
+        return devanagari(out) if out else word
+
+    def convert_text(self, text):
+        return re.sub(r"[\u0900-\u0963\u0971-\u097f]+", lambda m: self.convert_word(m.group(0)),
+                      text.replace("ऽ", ""))
+
+    @staticmethod
+    def _distance(conv, words):
+        d = [edit_distance(phonemes(w), phonemes(conv.convert_word(w))) / max(len(phonemes(w)), 1) for w in words]
+        return sum(d) / max(len(d), 1)
+
+    @classmethod
+    def calibrated(cls, real, words, seed=0):
+        """Noise converter whose mean edit distance on `words` matches the real converter's."""
+        target = cls._distance(real, words)
+        lo, hi = 0.0, 0.95
+        for _ in range(18):
+            mid = (lo + hi) / 2
+            if cls._distance(cls(mid, seed), words) < target:
+                lo = mid
+            else:
+                hi = mid
+        out = cls((lo + hi) / 2, seed)
+        out.target, out.reached = target, cls._distance(out, words)
+        return out
 
 
 def edit_distance(a, b):

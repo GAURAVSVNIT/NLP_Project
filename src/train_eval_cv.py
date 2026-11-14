@@ -12,6 +12,7 @@ What a node changes lives in configs/experiment.json (and in this code, when the
 import argparse
 import csv
 import gc
+import hashlib
 import json
 import os
 import random
@@ -181,9 +182,14 @@ def pretrain_rows(cfg, n=None):
     pairs = [(a, b) for a, b in zip(src, tgt) if a.strip() and b.strip()]
     random.Random(pc.get("seed", 42)).shuffle(pairs)
     pairs = pairs[:n or pc.get("n") or len(pairs)]
-    if pc.get("convert") == "sa2pra":
-        from soundchange import Converter
+    if pc.get("convert") in ("sa2pra", "noise"):
+        from soundchange import Converter, NoiseConverter
         conv = Converter.load("data/lexicon/sa2pra_rules.json")
+        if pc["convert"] == "noise":   # control: as much change as the converter makes, placed at random
+            words = sorted({w for a, _ in pairs[:3000] for w in a.split()})[:6000]
+            conv = NoiseConverter.calibrated(conv, words)
+            log(f"PRETRAIN noise control rate={conv.theta:.3f} converter_distance={conv.target:.3f} "
+                f"noise_distance={conv.reached:.3f} words={len(words)}")
         srcs = [conv.convert_text(a) for a, _ in pairs]
     else:
         srcs = [a for a, _ in pairs]
@@ -214,6 +220,18 @@ def pretrain(cfg, tok, ip, model_path, rows, max_steps=-1):
     model.eval()
     state = {k: v.detach().to("cpu", copy=True) for k, v in model.state_dict().items()}
     return model, state
+
+
+def stage1_cache(cfg):
+    """File that holds the stage-1 weights for this exact stage-1 setup. Stage 1 never sees a
+    verse, so every experiment with the same setup can start from the same file."""
+    spec = {k: cfg[k] for k in ("pretrain", "model", "src_tag", "tgt_tag", "seed", "label_smoothing",
+                                "weight_decay", "warmup_ratio", "max_len")}
+    h = hashlib.sha1(json.dumps(spec, sort_keys=True).encode("utf-8"))
+    if cfg["pretrain"].get("convert") in ("sa2pra", "noise"):
+        h.update(Path("data/lexicon/sa2pra_rules.json").read_bytes())
+        h.update(Path("src/soundchange.py").read_bytes())
+    return Path(os.environ.get("PRAKRIT_MODELS", "models")) / "stage1_cache" / f"{h.hexdigest()[:16]}.pt"
 
 
 def lexicon_rows(cfg, verses):
@@ -312,6 +330,12 @@ def main():
             m, st = pretrain(cfg, tok, ip, model_path, pretrain_rows(cfg, n=64), max_steps=2)
             del m
             free_gpu()
+            if os.environ.get("PREFLIGHT_ONLY") == "1":   # functional test of the weight cache round trip
+                tmp = Path("work/preflight_stage1.pt")
+                torch.save(st, tmp)
+                st = torch.load(tmp, map_location="cpu")
+                tmp.unlink()
+                log(f"PREFLIGHT cache round trip ok; this setup would use {stage1_cache(cfg)}")
         m, _ = fine_tune(cfg, tok, ip, model_path, verses[:16] + aux[:8] + aux[-8:], verses[16:24], "preflight",
                          max_steps=2, init_state=st)
         del st
@@ -336,10 +360,21 @@ def main():
     init_state, stage1 = None, {}
     if cfg["pretrain"]:
         tp = time.time()
-        rows = pretrain_rows(cfg)
-        log(f"PRETRAIN rows={len(rows)} settings={json.dumps(cfg['pretrain'], sort_keys=True)}")
-        m, init_state = pretrain(cfg, tok, ip, model_path, rows)
-        del rows
+        cache = stage1_cache(cfg)
+        if cache.exists():
+            init_state = torch.load(cache, map_location="cpu")
+            m = load_model(model_path, init_state)
+            log(f"PRETRAIN loaded stage-1 weights from {cache} settings={json.dumps(cfg['pretrain'], sort_keys=True)}")
+        else:
+            rows = pretrain_rows(cfg)
+            log(f"PRETRAIN rows={len(rows)} settings={json.dumps(cfg['pretrain'], sort_keys=True)}")
+            m, init_state = pretrain(cfg, tok, ip, model_path, rows)
+            del rows
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            tmp = cache.with_suffix(f".{os.getpid()}.tmp")
+            torch.save(init_state, tmp)
+            os.replace(tmp, cache)
+            log(f"PRETRAIN saved stage-1 weights to {cache}")
         s1 = translate(m, tok, ip_inf, cfg, verses)   # stage 1 alone: no verse has been seen yet
         stage1 = {v["id"]: h for v, h in zip(verses, s1)}
         b, c = score(s1, [v["english"] for v in verses])
