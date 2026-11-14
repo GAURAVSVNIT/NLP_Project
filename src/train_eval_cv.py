@@ -49,6 +49,9 @@ DEFAULTS = {
     "decode": {"num_beams": 5, "repetition_penalty": 1.3, "no_repeat_ngram_size": 3, "batch": 16},
     "zero_shot": True,
     "preflight": True,
+    "early_stop_patience": 0,   # epochs without a better validation loss before a fold stops; 0 = run all epochs
+    "pretrain": None,           # stage 1 before the folds, see pretrain()
+    "lexicon_pairs": None,      # {"max_words": 6}: dictionary entries matched in the verses become training rows
 }
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
@@ -131,8 +134,9 @@ class KeepBest(TrainerCallback):
     """Keeps the weights of the epoch with the lowest validation loss in host memory.
     Same selection rule as load_best_model_at_end, without writing 4 GB checkpoints to disk."""
 
-    def __init__(self):
+    def __init__(self, patience=0):
         self.best, self.epoch, self.state, self.history = float("inf"), None, None, []
+        self.patience, self.best_at = patience, 0
 
     def on_evaluate(self, args, state, control, metrics=None, model=None, **kwargs):
         loss = (metrics or {}).get("eval_loss")
@@ -140,8 +144,10 @@ class KeepBest(TrainerCallback):
             return
         self.history.append(round(loss, 4))
         if loss < self.best:
-            self.best, self.epoch = loss, state.epoch
+            self.best, self.epoch, self.best_at = loss, state.epoch, len(self.history)
             self.state = {k: v.detach().to("cpu", copy=True) for k, v in model.state_dict().items()}
+        elif self.patience and len(self.history) - self.best_at >= self.patience:
+            control.should_training_stop = True   # the kept weights are already the best seen
 
 
 def build_dataset(tok, ip, cfg, rows):
@@ -153,10 +159,83 @@ def build_dataset(tok, ip, cfg, rows):
                               "labels": labels})
 
 
-def fine_tune(cfg, tok, ip, model_path, train_rows, val_rows, tag, max_steps=-1):
-    """Fine-tunes a fresh copy of the base model and returns it with the best-epoch weights loaded."""
+def load_model(model_path, init_state=None):
     model = AutoModelForSeq2SeqLM.from_pretrained(model_path, trust_remote_code=True,
-                                                  torch_dtype=torch.float32).to(DEVICE)
+                                                  torch_dtype=torch.float32)
+    if init_state is not None:
+        model.load_state_dict(init_state)
+    return model.to(DEVICE)
+
+
+def pretrain_rows(cfg, n=None):
+    """Stage-1 training pairs: Sanskrit-English verses, optionally rewritten into Prakrit-like
+    spelling by the sound-change converter (cfg["pretrain"]["convert"] == "sa2pra")."""
+    pc = cfg["pretrain"]
+    root = Path(os.environ.get("PRAKRIT_DATA_EXT",
+                               Path(os.environ.get("PRAKRIT_MODELS", "models")).parent / "data_ext")) / pc["corpus"]
+    with open(root / "train.sn", encoding="utf-8") as f:
+        src = [line.rstrip("\n").replace("\r", "") for line in f]
+    with open(root / "train.en", encoding="utf-8") as f:
+        tgt = [line.rstrip("\n").replace("\r", "") for line in f]
+    assert len(src) == len(tgt), (len(src), len(tgt))
+    pairs = [(a, b) for a, b in zip(src, tgt) if a.strip() and b.strip()]
+    random.Random(pc.get("seed", 42)).shuffle(pairs)
+    pairs = pairs[:n or pc.get("n") or len(pairs)]
+    if pc.get("convert") == "sa2pra":
+        from soundchange import Converter
+        conv = Converter.load("data/lexicon/sa2pra_rules.json")
+        srcs = [conv.convert_text(a) for a, _ in pairs]
+    else:
+        srcs = [a for a, _ in pairs]
+    for (a, b), c in list(zip(pairs, srcs))[:3]:
+        log(f"PRETRAIN sample source={c!r} (from {a!r}) target={b[:80]!r}")
+    return [{"prakrit": c, "english": b, "subset": "pretrain"} for (_, b), c in zip(pairs, srcs)]
+
+
+def pretrain(cfg, tok, ip, model_path, rows, max_steps=-1):
+    """Stage 1: train the base model on the synthetic pairs and return the weights (in host memory)
+    that every fold then starts from. No verse is involved, so the folds stay clean."""
+    pc = cfg["pretrain"]
+    model = load_model(model_path)
+    model.gradient_checkpointing_enable()
+    model.train()
+    args = Seq2SeqTrainingArguments(
+        output_dir="work/trainer_pretrain", per_device_train_batch_size=pc.get("batch", 16),
+        gradient_accumulation_steps=pc.get("grad_accum", 2), learning_rate=pc.get("lr", 3e-5),
+        num_train_epochs=pc.get("epochs", 1), max_steps=max_steps, weight_decay=cfg["weight_decay"],
+        seed=cfg["seed"], warmup_ratio=cfg["warmup_ratio"], eval_strategy="no", save_strategy="no",
+        logging_steps=100, bf16=(DEVICE == "cuda"), report_to=[], disable_tqdm=True)
+    trainer = LSTrainer(model=model, args=args, train_dataset=build_dataset(tok, ip, cfg, rows),
+                        data_collator=DataCollatorForSeq2Seq(tok, model=model, label_pad_token_id=-100),
+                        processing_class=tok)
+    trainer.label_smoothing = cfg["label_smoothing"]
+    trainer.train()
+    del trainer
+    model.eval()
+    state = {k: v.detach().to("cpu", copy=True) for k, v in model.state_dict().items()}
+    return model, state
+
+
+def lexicon_rows(cfg, verses):
+    """Dictionary entries that match a word of the verses (source side only), as word -> gloss pairs."""
+    from lexicon import Lexicon, tokens
+    lex, seen, rows = Lexicon(), set(), []
+    max_words = (cfg["lexicon_pairs"] or {}).get("max_words", 6)
+    for v in verses:
+        for t in tokens(v["prakrit"]):
+            for e in lex.analyse(t)[0]:
+                gloss = e["english"].split(" ; ")[0].split(". ")[0].strip(" .")
+                gloss = " ".join(gloss.split()[:max_words])
+                if gloss and e["headword"] not in seen:
+                    seen.add(e["headword"])
+                    rows.append({"prakrit": e["headword"], "english": gloss, "subset": "lexicon"})
+    return rows
+
+
+def fine_tune(cfg, tok, ip, model_path, train_rows, val_rows, tag, max_steps=-1, init_state=None):
+    """Fine-tunes a fresh copy of the base model (or of the stage-1 weights) and returns it with
+    the best-epoch weights loaded."""
+    model = load_model(model_path, init_state)
     model.gradient_checkpointing_enable()
     model.train()
     args = Seq2SeqTrainingArguments(
@@ -166,7 +245,7 @@ def fine_tune(cfg, tok, ip, model_path, train_rows, val_rows, tag, max_steps=-1)
         weight_decay=cfg["weight_decay"], seed=cfg["seed"], warmup_ratio=cfg["warmup_ratio"],
         eval_strategy="epoch", save_strategy="no", logging_steps=50,
         bf16=(DEVICE == "cuda"), report_to=[], disable_tqdm=True)
-    keep = KeepBest()
+    keep = KeepBest(cfg["early_stop_patience"])
     trainer = LSTrainer(model=model, args=args,
                         train_dataset=build_dataset(tok, ip, cfg, train_rows),
                         eval_dataset=build_dataset(tok, ip, cfg, val_rows),
@@ -213,8 +292,12 @@ def main():
     for v in verses:
         v["subset"], v["fold"] = "verse", int(v["fold"])
     aux = [r for r in read_tsv(data / "aux_train.tsv") if r["subset"] in cfg["aux_subsets"]]
-    aux_counts = {s: sum(1 for r in aux if r["subset"] == s) for s in cfg["aux_subsets"]}
+    if cfg["lexicon_pairs"]:
+        aux += lexicon_rows(cfg, verses)
+    aux_counts = {s: sum(1 for r in aux if r["subset"] == s) for s in sorted({r["subset"] for r in aux})}
     log(f"DATA verses={len(verses)} aux_train={len(aux)} aux_by_subset={aux_counts}")
+    for r in [r for r in aux if r["subset"] == "lexicon"][:5]:
+        log(f"LEXICON sample {r['prakrit']} -> {r['english']}")
 
     tok = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
     ip, ip_inf = IndicProcessor(inference=False), IndicProcessor(inference=True)
@@ -224,7 +307,14 @@ def main():
     t0 = time.time()
 
     if cfg["preflight"]:  # exercises every code path on a few rows so a bug fails in the first minute
-        m, _ = fine_tune(cfg, tok, ip, model_path, verses[:16] + aux[:8], verses[16:24], "preflight", max_steps=2)
+        st = None
+        if cfg["pretrain"]:
+            m, st = pretrain(cfg, tok, ip, model_path, pretrain_rows(cfg, n=64), max_steps=2)
+            del m
+            free_gpu()
+        m, _ = fine_tune(cfg, tok, ip, model_path, verses[:16] + aux[:8] + aux[-8:], verses[16:24], "preflight",
+                         max_steps=2, init_state=st)
+        del st
         h = translate(m, tok, ip_inf, cfg, verses[24:28])
         b, c = score(h, [v["english"] for v in verses[24:28]])
         log(f"PREFLIGHT ok ({time.time() - t0:.0f}s) BLEU={b:.2f} chrF++={c:.2f} sample={h[0]!r}")
@@ -235,13 +325,27 @@ def main():
 
     zero = {}
     if cfg["zero_shot"]:
-        base = AutoModelForSeq2SeqLM.from_pretrained(model_path, trust_remote_code=True,
-                                                     torch_dtype=torch.float32).to(DEVICE)
+        base = load_model(model_path)
         zs = translate(base, tok, ip_inf, cfg, verses)
         zero = {v["id"]: h for v, h in zip(verses, zs)}
         b, c = score(zs, [v["english"] for v in verses])
         log(f"RESULT zero-shot pooled n={len(verses)} BLEU={b:.2f} chrF++={c:.2f}")
         del base
+        free_gpu()
+
+    init_state, stage1 = None, {}
+    if cfg["pretrain"]:
+        tp = time.time()
+        rows = pretrain_rows(cfg)
+        log(f"PRETRAIN rows={len(rows)} settings={json.dumps(cfg['pretrain'], sort_keys=True)}")
+        m, init_state = pretrain(cfg, tok, ip, model_path, rows)
+        del rows
+        s1 = translate(m, tok, ip_inf, cfg, verses)   # stage 1 alone: no verse has been seen yet
+        stage1 = {v["id"]: h for v, h in zip(verses, s1)}
+        b, c = score(s1, [v["english"] for v in verses])
+        log(f"RESULT stage1-only pooled n={len(verses)} BLEU={b:.2f} chrF++={c:.2f} "
+            f"minutes={(time.time() - tp) / 60:.1f}")
+        del m
         free_gpu()
 
     hyp, fold_scores = {}, []
@@ -255,7 +359,7 @@ def main():
         val = [rest[i] for i in idx[:n_val]]
         train = [rest[i] for i in idx[n_val:]] + aux
         log(f"FOLD {k} train={len(train)} (verses={len(rest) - n_val}, aux={len(aux)}) val={len(val)} test={len(test)}")
-        model, keep = fine_tune(cfg, tok, ip, model_path, train, val, f"fold{k}")
+        model, keep = fine_tune(cfg, tok, ip, model_path, train, val, f"fold{k}", init_state=init_state)
         hs = translate(model, tok, ip_inf, cfg, test)
         for v, h in zip(test, hs):
             hyp[v["id"]] = h
@@ -283,9 +387,10 @@ def main():
     (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=1, ensure_ascii=False), encoding="utf-8")
     with open(out_dir / "hyps.tsv", "w", encoding="utf-8", newline="\n") as f:
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
-        w.writerow(["id", "fold", "reference", "zero_shot", "hypothesis"])
+        w.writerow(["id", "fold", "reference", "zero_shot", "stage1_only", "hypothesis"])
         for v in done:
-            w.writerow([v["id"], v["fold"], v["english"], zero.get(v["id"], ""), hyp[v["id"]]])
+            w.writerow([v["id"], v["fold"], v["english"], zero.get(v["id"], ""), stage1.get(v["id"], ""),
+                        hyp[v["id"]]])
     log(f"OUTPUT {out_dir}")
     log("=== HYPS BEGIN (id<TAB>fold<TAB>hypothesis) ===")
     for v in done:
