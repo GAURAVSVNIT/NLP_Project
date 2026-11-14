@@ -115,7 +115,7 @@ def clean_english(t):
     t = re.sub(r"\[paragraph continues\]", " ", t)
     t = re.sub(r"\bp\. \d+\b", " ", t)                        # page markers left in running text
     t = re.sub(r"(?<![\w(])\d{1,2}(?=[A-Z'])", "", t)          # footnote number glued to the next word
-    t = re.sub(r"^\s*(?:[IVX]{1,4}\.\s+)?", "", t)             # section numerals
+    t = re.sub(r"^\s*(?:(?:[IVX]{1,4}|\d{1,3})\.\s+)?", "", t)  # section numerals: "II. And though", "11. In the"
     t = re.sub(r"\s+([,.;:!?])", r"\1", t)
     return re.sub(r"\s+", " ", t).strip()
 
