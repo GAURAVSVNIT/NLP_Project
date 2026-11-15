@@ -29,3 +29,16 @@ B: BLEU=6.69 chrF++=26.83
 B - A  BLEU  : +2.99  95% interval [+2.43, +3.60]  share of resamples with B > A: 1.000
 B - A  chrF++: +5.20  95% interval [+4.71, +5.69]  share of resamples with B > A: 1.000
 
+=== sattasai_rewritten_vs_plain_3pass (4ac1ffaa vs 16528b76)
+verses compared: 693
+A: BLEU=1.50 chrF++=19.75
+B: BLEU=2.28 chrF++=21.19
+B - A  BLEU  : +0.79  95% interval [+0.45, +1.12]  share of resamples with B > A: 1.000
+B - A  chrF++: +1.44  95% interval [+1.09, +1.77]  share of resamples with B > A: 1.000
+
+=== utt_rewritten_vs_plain_3pass (b228b559 vs 6838d919)
+verses compared: 766
+A: BLEU=5.52 chrF++=24.92
+B: BLEU=6.69 chrF++=26.83
+B - A  BLEU  : +1.17  95% interval [+0.70, +1.70]  share of resamples with B > A: 1.000
+B - A  chrF++: +1.90  95% interval [+1.50, +2.31]  share of resamples with B > A: 1.000
