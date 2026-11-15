@@ -278,7 +278,8 @@ def fine_tune(cfg, tok, ip, model_path, train_rows, val_rows, tag, max_steps=-1,
     trainer.train()
     if keep.state is None:  # a step-capped run ends before the first epoch boundary
         trainer.evaluate()
-    model.load_state_dict(keep.state)
+    if cfg.get("select", "best") == "best":
+        model.load_state_dict(keep.state)
     keep.state = None
     del trainer
     model.eval()
@@ -315,6 +316,9 @@ def main():
     cfg["decode"] = {**DEFAULTS["decode"], **user.get("decode", {})}
 
     log("CONFIG " + json.dumps(cfg, sort_keys=True, ensure_ascii=False))
+    if cfg.get("task") == "en2pra":   # English -> Prakrit on a fixed split: src/en2pra.py
+        import en2pra
+        return en2pra.run(cfg)
     log(f"ENV torch={torch.__version__} transformers={transformers.__version__} sacrebleu={sacrebleu.__version__} "
         f"device={DEVICE} gpu={torch.cuda.get_device_name(0) if DEVICE == 'cuda' else 'none'} "
         f"commit={os.environ.get('ORX_COMMIT', 'unknown')} run={os.environ.get('ORX_RUN_ID', 'none')} "
