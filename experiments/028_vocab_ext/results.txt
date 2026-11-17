@@ -1,0 +1,10 @@
+# Vocabulary +8k Prakrit pieces (Sattasai, 3-pass rewritten-Sanskrit stage 1 re-run with the extended vocabulary)
+Parent without extension: run 16528b76, zero-shot (Sanskrit tag, base) 0.17/13.15, stage-1 only 0.89/20.39, fine-tuned 2.28/21.19
+
+## init=sanskrit, run 3cfec76d: zero-shot 0.33/13.16, stage-1 only 0.75/19.88, fine-tuned 1.87/20.94 (fold-mean chrF++ 20.94 sd 0.29); new-row norm 1.328 vs old 1.879; stage 1 135.9 min
+=== A = 16528b76 (no extension), B = 3cfec76d
+verses compared: 693
+A: BLEU=2.28 chrF++=21.19
+B: BLEU=1.87 chrF++=20.94
+B - A  BLEU  : -0.41  95% interval [-0.73, -0.04]  share of resamples with B > A: 0.015
+B - A  chrF++: -0.25  95% interval [-0.60, +0.09]  share of resamples with B > A: 0.072
