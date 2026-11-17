@@ -18,7 +18,12 @@ pairs of the Paia-sadda-mahannavo give (1) training data (Sanskrit rewritten int
   against 13% on Sanskrit (Itihasa) and 1% on Hindi.
 - **SMT char to char:** read as Prakrit <-> Sanskrit at the character level, the classic setting
   for closely related languages (Kunchukuttan and Bhattacharyya, EMNLP 2016). Built in
-  `src/sanskritize.py` (experiment 027). To confirm with the supervisor.
+  `src/sanskritize.py` (experiment 027). Confirmed by the supervisor on 17 Nov: Prakrit <-> Sanskrit
+  or English. The English side is experiment 029 (word / syllable / character units): it does not
+  beat a constant output on BLEU, so character-level SMT is a Prakrit-Sanskrit tool here.
+- **chrF++ floor:** printing the most frequent English words for every verse scores 14.0 (Sattasai),
+  14.5 (Uttarajjhaya) and 15.2 (Setubandha) chrF++ (`experiments/029_smt_units/floor.py`). Report it
+  beside every chrF++ number, and always report BLEU too.
 
 ## Work items
 
