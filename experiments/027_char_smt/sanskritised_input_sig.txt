@@ -1,0 +1,32 @@
+# Sanskritised input (char-SMT), paired bootstrap, 1000 resamples
+## Sattasai: run e10508f2 (Sanskritised input, plain-Sanskrit 3-pass stage 1) as B
+=== A = 4ac1ffaa (raw input, same stage 1)
+verses compared: 693
+A: BLEU=1.50 chrF++=19.75
+B: BLEU=1.68 chrF++=20.50
+B - A  BLEU  : +0.18  95% interval [-0.17, +0.52]  share of resamples with B > A: 0.830
+B - A  chrF++: +0.74  95% interval [+0.39, +1.12]  share of resamples with B > A: 1.000
+=== A = 16528b76 (raw input, rewritten-Sanskrit 3-pass stage 1: current best)
+verses compared: 693
+A: BLEU=2.28 chrF++=21.19
+B: BLEU=1.68 chrF++=20.50
+B - A  BLEU  : -0.61  95% interval [-0.99, -0.23]  share of resamples with B > A: 0.003
+B - A  chrF++: -0.69  95% interval [-1.09, -0.28]  share of resamples with B > A: 0.001
+
+## Uttarajjhaya: run 2f5f5fba (Sanskritised input, plain-Sanskrit 3-pass stage 1) as B
+=== A = b228b559 (raw input, same stage 1)
+verses compared: 766
+A: BLEU=5.52 chrF++=24.92
+B: BLEU=6.30 chrF++=26.13
+B - A  BLEU  : +0.78  95% interval [+0.28, +1.30]  share of resamples with B > A: 0.998
+B - A  chrF++: +1.21  95% interval [+0.76, +1.63]  share of resamples with B > A: 1.000
+=== A = 6838d919 (raw input, rewritten-Sanskrit 3-pass stage 1: current best)
+verses compared: 766
+A: BLEU=6.69 chrF++=26.83
+B: BLEU=6.30 chrF++=26.13
+B - A  BLEU  : -0.39  95% interval [-0.89, +0.08]  share of resamples with B > A: 0.059
+B - A  chrF++: -0.69  95% interval [-1.12, -0.29]  share of resamples with B > A: 0.001
+
+## Before fine-tuning (from the run logs; raw-input values from runs b16f7186/f9157f79 zero-shot and 4ac1ffaa/b228b559 stage 1)
+Sattasai     zero-shot raw 0.17/13.15 -> Sanskritised 0.51/15.34; stage-1 only raw 0.44/17.28 -> Sanskritised 0.78/20.20
+Uttarajjhaya zero-shot raw 0.46/13.49 -> Sanskritised 0.95/16.64; stage-1 only raw 1.03/19.74 -> Sanskritised 2.37/23.38
