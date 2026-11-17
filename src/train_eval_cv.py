@@ -458,7 +458,7 @@ def main():
         """Translate every test set with one model (used before any fold is trained)."""
         for d in test_dirs:
             out = translate(model, tok, ip_inf, cfg, sets[d])
-            store.update({v["id"]: h for v, h in zip(sets[d], out)})
+            store.update({(v["set"], v["id"]): h for v, h in zip(sets[d], out)})
             b, c = score(out, [v["english"] for v in sets[d]])
             log(f"RESULT {label} pooled set={Path(d).name} n={len(sets[d])} BLEU={b:.2f} chrF++={c:.2f}")
 
@@ -518,7 +518,7 @@ def main():
             test = [v for v in sets[d] if v["fold"] == k]
             hs = translate(model, tok, ip_inf, cfg, test)
             for v, h in zip(test, hs):
-                hyp[v["id"]] = h
+                hyp[(v["set"], v["id"])] = h   # two test sets may share ids (raw and rewritten copies)
             b, c = score(hs, [v["english"] for v in test])
             fold_scores[d].append((b, c))
             parts.append(f"set={Path(d).name} n={len(test)} BLEU={b:.2f} chrF++={c:.2f}")
@@ -535,9 +535,9 @@ def main():
     done = []
     for d in test_dirs:
         name = Path(d).name
-        rows = [v for v in sets[d] if v["id"] in hyp]
+        rows = [v for v in sets[d] if (v["set"], v["id"]) in hyp]
         done += rows
-        b, c = score([hyp[v["id"]] for v in rows], [v["english"] for v in rows])
+        b, c = score([hyp[(v["set"], v["id"])] for v in rows], [v["english"] for v in rows])
         bs, cs = [x[0] for x in fold_scores[d]], [x[1] for x in fold_scores[d]]
         trained = "trained on" if d in train_dirs else "not trained on"
         log(f"RESULT fine-tuned pooled set={name} ({trained}) n={len(rows)} BLEU={b:.2f} chrF++={c:.2f}")
@@ -552,12 +552,15 @@ def main():
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
         w.writerow(["id", "set", "fold", "reference", "zero_shot", "stage1_only", "hypothesis"])
         for v in done:
-            w.writerow([v["id"], v["set"], v["fold"], v["english"], zero.get(v["id"], ""),
-                        stage1.get(v["id"], ""), hyp[v["id"]]])
+            key = (v["set"], v["id"])
+            w.writerow([v["id"], v["set"], v["fold"], v["english"], zero.get(key, ""), stage1.get(key, ""), hyp[key]])
     log(f"OUTPUT {out_dir}")
     log("=== HYPS BEGIN (id<TAB>fold<TAB>hypothesis) ===")
-    for v in done:
-        log(f"{v['id']}\t{v['fold']}\t{hyp[v['id']]}")
+    printed = set()
+    for v in done:   # the first test set keeps plain ids; an id repeated in a later set is printed as set:id
+        label = v["id"] if v["id"] not in printed else f"{v['set']}:{v['id']}"
+        printed.add(v["id"])
+        log(f"{label}\t{v['fold']}\t{hyp[(v['set'], v['id'])]}")
     log("=== HYPS END ===")
 
 
