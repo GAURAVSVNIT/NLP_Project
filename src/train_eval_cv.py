@@ -286,6 +286,54 @@ def fine_tune(cfg, tok, ip, model_path, train_rows, val_rows, tag, max_steps=-1,
     return model, keep
 
 
+def release(cfg, tok, ip, ip_inf, model_path, sets, train_dirs, aux, init_state):
+    """Demo model: one fine-tune on every verse of the training sets (a tenth held out for early
+    stopping) instead of the folds, saved in bf16 with the base model's tokenizer and code files.
+    Its validation scores are no benchmark: the folds' pooled scores remain the results."""
+    import shutil
+    train, val = [], []
+    for d in train_dirs:
+        idx = list(range(len(sets[d])))
+        random.Random(2000).shuffle(idx)
+        n_val = round(cfg["val_frac"] * len(idx))
+        val += [sets[d][i] for i in idx[:n_val]]
+        train += [sets[d][i] for i in idx[n_val:]]
+    log(f"RELEASE train={len(train) + len(aux)} (verses={len(train)}, aux={len(aux)}) val={len(val)}")
+    model, keep = fine_tune(cfg, tok, ip, model_path, train + aux, val, "release", init_state=init_state)
+    log(f"RELEASE best_epoch={keep.epoch:.0f} best_val_loss={keep.best:.4f} val_loss_by_epoch={keep.history}")
+    out = Path(os.environ.get("PRAKRIT_MODELS", "models")) / "release" / cfg["name"]
+    tmp = out.with_name(out.name + f".{os.getpid()}.tmp")
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir(parents=True)
+    for f in Path(model_path).iterdir():   # tokenizer, dictionaries and remote code; weights are written below
+        if f.is_file() and not f.name.endswith((".bin", ".safetensors", ".pt")) and ".index." not in f.name:
+            shutil.copy2(f, tmp / f.name)
+    model.to(torch.bfloat16).save_pretrained(tmp, safe_serialization=True)
+    (tmp / "prakrit_release.json").write_text(json.dumps(
+        {"src_tag": cfg["src_tag"], "tgt_tag": cfg["tgt_tag"], "decode": cfg["decode"], "max_len": cfg["max_len"],
+         "commit": os.environ.get("ORX_COMMIT"), "run": os.environ.get("ORX_RUN_ID"),
+         "train_sets": [Path(d).name for d in train_dirs], "best_epoch": keep.epoch}, indent=1), encoding="utf-8")
+    del model
+    free_gpu()
+    if out.exists():
+        shutil.rmtree(out)
+    os.replace(tmp, out)
+    log(f"RELEASE saved to {out} files={sorted(p.name for p in out.iterdir())}")
+
+    # Reload exactly what was saved, as the demo will, and translate the held-out verses.
+    m = AutoModelForSeq2SeqLM.from_pretrained(out, trust_remote_code=True, torch_dtype=torch.bfloat16).to(DEVICE)
+    t2 = AutoTokenizer.from_pretrained(out, trust_remote_code=True)
+    hs = translate(m, t2, ip_inf, cfg, val)
+    for d in train_dirs:
+        ids = [i for i, v in enumerate(val) if v["set"] == Path(d).name]
+        b, c = score([hs[i] for i in ids], [val[i]["english"] for i in ids])
+        log(f"RELEASE reload check set={Path(d).name} n={len(ids)} BLEU={b:.2f} chrF++={c:.2f} "
+            f"(early-stopping slice, not a benchmark)")
+    for v, h in list(zip(val, hs))[:3]:
+        log(f"RELEASE sample {v['id']}: {v['prakrit']} => {h}")
+    gpu_note("release")
+
+
 def free_gpu():
     """Call after `del model` so the next fold starts with an empty GPU."""
     gc.collect()
@@ -421,6 +469,9 @@ def main():
         del m
         free_gpu()
         gpu_note("stage 1")
+
+    if cfg.get("release"):
+        return release(cfg, tok, ip, ip_inf, model_path, sets, train_dirs, aux, init_state)
 
     hyp, fold_scores = {}, {d: [] for d in test_dirs}
     for k in cfg["folds"]:

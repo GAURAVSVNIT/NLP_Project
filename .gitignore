@@ -9,3 +9,4 @@ models/
 
 # Local Claude Code settings
 .claude/
+demo/model/

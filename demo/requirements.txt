@@ -1,0 +1,10 @@
+# Laptop demo environment (Windows or Linux, NVIDIA GPU with CUDA 12.8 driver; CPU also works, slowly).
+# See demo/README.md (on Windows put the environment at a short path).
+torch==2.11.0
+transformers==4.53.2
+tokenizers==0.21.4
+indictranstoolkit==1.1.1
+sentencepiece==0.2.2
+safetensors==0.8.0
+accelerate==1.15.0
+gradio>=5,<6
