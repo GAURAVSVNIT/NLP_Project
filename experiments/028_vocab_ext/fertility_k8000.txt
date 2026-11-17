@@ -1,0 +1,5 @@
+corpus	fertility old->new	single-char old->new	tokens old->new
+Sattasai	2.82 -> 2.43	0.286 -> 0.190	23079 -> 19893 (-13.8%)
+Uttarajjhaya	2.43 -> 2.13	0.234 -> 0.177	24481 -> 21634 (-11.6%)
+Setubandha	3.52 -> 2.93	0.285 -> 0.172	5176 -> 4315 (-16.6%)
+Itihasa Sanskrit	2.55 -> 2.50	0.132 -> 0.125	92290 -> 90710 (-1.7%)

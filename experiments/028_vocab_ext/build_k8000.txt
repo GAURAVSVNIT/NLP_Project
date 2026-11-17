@@ -1,0 +1,25 @@
+Sanskrit types=249602 Prakrit-spelled types=231382 (7s)
+learned 8000 merges (15s); last: ▁संभास x26
+extended tokenizer reproduces the learned segmentation for 1.000 of Prakrit word tokens
+Sanskrit segmentation unchanged for 0.962 of the 20k most frequent Sanskrit word tokens
+aligned 185527 Prakrit-Sanskrit word pairs; Sanskrit sources found for 7991/8000 new pieces (79s)
+examples (new piece: old pieces | top Sanskrit sources):
+  ▁णि x7978: ▁ + णि | नि(1557), नृ(48), ने(11)
+  वाअ x7932: वा + अ | वाच…(442), पात…(113), पाद…(88)
+  ▁सव्व x6841: ▁सव + ्व | सर्व(2070), सर्वा(239), शर्व(32)
+  ▁तओ x6642: ▁त + ओ | ततो(3029), तत(2969), तयो(202)
+  ▁उवाअ x5447: ▁उ + वा + अ | उवाच(5414), उपाय(18), उपाज(11)
+  ▁धम्म x3882: ▁ध + म्म | धर्म(1544), धर्मा(93), धार्म(10)
+  ▁तआ x3783: ▁त + आ | तदा(2508), त्वया(1069), तया(131)
+  ाणं x3699: ाण + ं | ानां…(1212), ाणां…(484), ानं…(265)
+  अण x3561: अ + ण | जन…(336), दन…(287), तन…(194)
+  अत्थ x3275: अत + ्थ | तस्त…(230), यस्त…(117), ास्त…(83)
+  ▁तहा x3212: ▁त + हा | तथा(3211), त्वथा(1)
+  ▁सव्वे x3003: ▁सव + ्वे | सर्वे(2290), सर्वै(107), सव्ये(7)
+  घोसेण x51: घो + से + ण | घोषेण…(51)
+  च्छए x51: च्छ + ए | श्चये…(35), च्छते…(11), प्सते…(3)
+  ज्झसे x51: ज्झ + से | ध्यसे…(48), ह्यसे…(3)
+  णमुव x51: णम + ुव | नमुप…(25), णमुप…(19), नमुपा…(5)
+  णिहं x51: णि + हं | विधं…(31), निभां…(5), निभान्…(4)
+  णीव x51: णी + व | नीव…(32), णीव…(17), नीप…(2)
+wrote C:\Users\Gaurav\.local\share\openresearch\worktrees\6397a0af-3728-4908-8743-3795d88b9d64\chat_ad3e9cca-bd63-4b19-890e-ab3de89b0e2b\data\vocab_ext\k8000 (79s)

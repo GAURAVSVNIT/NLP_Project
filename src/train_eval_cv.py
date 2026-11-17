@@ -55,8 +55,10 @@ DEFAULTS = {
     "lexicon_pairs": None,      # {"max_words": 6}: dictionary entries matched in the verses become training rows
     "train_sets": None,         # data dirs whose other-fold verses are trained on; default [data_dir]
     "test_sets": None,          # data dirs whose held-out fold is scored; default [data_dir]
+    "vocab_ext": None,          # {"dir": "data/vocab_ext/k8000", "init": "sanskrit"}: see src/vocab_ext.py
 }
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+VOCAB = {}                      # set by main() when the config extends the source vocabulary
 
 
 def log(msg):
@@ -168,6 +170,16 @@ def build_dataset(tok, ip, cfg, rows):
 def load_model(model_path, init_state=None):
     model = AutoModelForSeq2SeqLM.from_pretrained(model_path, trust_remote_code=True,
                                                   torch_dtype=torch.float32)
+    if VOCAB:   # extended source vocabulary: new embedding rows, computed once from the base model
+        import vocab_ext
+        if "rows" not in VOCAB:
+            VOCAB["rows"] = vocab_ext.new_rows(model.model.encoder.embed_tokens.weight.detach().cpu(),
+                                               VOCAB["dir"], VOCAB["init"], VOCAB["seed"])
+            log(f"VOCAB extended source vocabulary: +{VOCAB['rows'].shape[0]} pieces from {VOCAB['dir']}, "
+                f"init={VOCAB['init']} (fell back to old pieces for {getattr(VOCAB['rows'], 'fallback', 0)}), "
+                f"new-row norm={VOCAB['rows'].norm(dim=1).mean():.3f} old-row norm="
+                f"{model.model.encoder.embed_tokens.weight.norm(dim=1).mean():.3f}")
+        vocab_ext.extend(model, VOCAB["rows"])
     if init_state is not None:
         model.load_state_dict(init_state)
     return model.to(DEVICE)
@@ -232,7 +244,11 @@ def stage1_cache(cfg):
     verse, so every experiment with the same setup can start from the same file."""
     spec = {k: cfg[k] for k in ("pretrain", "model", "src_tag", "tgt_tag", "seed", "label_smoothing",
                                 "weight_decay", "warmup_ratio", "max_len")}
+    if cfg.get("vocab_ext"):   # only when set, so that existing setups keep their cache files
+        spec["vocab_ext"] = cfg["vocab_ext"]
     h = hashlib.sha1(json.dumps(spec, sort_keys=True).encode("utf-8"))
+    if cfg.get("vocab_ext"):
+        h.update((Path(cfg["vocab_ext"]["dir"]) / "pieces.tsv").read_bytes())
     if cfg["pretrain"].get("convert") in ("sa2pra", "noise"):
         h.update(Path("data/lexicon/sa2pra_rules.json").read_bytes())
         h.update(Path("src/soundchange.py").read_bytes())
@@ -305,7 +321,7 @@ def release(cfg, tok, ip, ip_inf, model_path, sets, train_dirs, aux, init_state)
     tmp = out.with_name(out.name + f".{os.getpid()}.tmp")
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir(parents=True)
-    for f in Path(model_path).iterdir():   # tokenizer, dictionaries and remote code; weights are written below
+    for f in Path(VOCAB.get("tok_path", model_path)).iterdir():   # tokenizer, dictionaries, remote code
         if f.is_file() and not f.name.endswith((".bin", ".safetensors", ".pt")) and ".index." not in f.name:
             shutil.copy2(f, tmp / f.name)
     model.to(torch.bfloat16).save_pretrained(tmp, safe_serialization=True)
@@ -397,7 +413,16 @@ def main():
     for r in [r for r in aux if r["subset"] == "lexicon"][:5]:
         log(f"LEXICON sample {r['prakrit']} -> {r['english']}")
 
-    tok = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
+    tok_path = model_path
+    if cfg["vocab_ext"]:
+        import vocab_ext
+        tok_path = vocab_ext.tokenizer_dir(model_path, cfg["vocab_ext"]["dir"])
+        VOCAB.update(dir=cfg["vocab_ext"]["dir"], init=cfg["vocab_ext"]["init"], seed=cfg["seed"], tok_path=tok_path)
+    tok = AutoTokenizer.from_pretrained(tok_path, trust_remote_code=True)
+    if cfg["vocab_ext"]:
+        sample = next(v["prakrit"] for v in main_test)
+        log(f"VOCAB tokenizer from {tok_path}: src vocab {tok.src_vocab_size}; "
+            f"sample {tok.convert_ids_to_tokens(tok(IndicProcessor(inference=True).preprocess_batch([sample], src_lang=tag_of(cfg, 'verse'), tgt_lang=cfg['tgt_tag']))['input_ids'][0])}")
     ip, ip_inf = IndicProcessor(inference=False), IndicProcessor(inference=True)
     out_dir = Path(os.environ.get("PRAKRIT_OUT", "outputs")) / cfg["name"] / os.environ.get(
         "ORX_RUN_ID", time.strftime("%Y%m%d_%H%M%S"))
