@@ -1,0 +1,32 @@
+{
+ "n_test": 924,
+ "identity": {
+  "exact": 0.049783549783549784,
+  "edit_distance": 0.34217770264848185
+ },
+ "reverse_lookup": {
+  "exact": 0.09090909090909091,
+  "edit_distance": 0.32397511399134776,
+  "coverage": 0.20562770562770563
+ },
+ "char_smt": {
+  "exact": 0.3625541125541126,
+  "edit_distance": 0.22429978330952358
+ },
+ "char_smt_tuned": {
+  "exact": 0.4696969696969697,
+  "edit_distance": 0.1682276087308555,
+  "oracle_nbest30": 0.801948051948052
+ },
+ "weights": {
+  "fwd": 2.0,
+  "bwd": 2.0,
+  "lm_dict": 1.0,
+  "lm_corpus": 0.5,
+  "length": 4.0,
+  "phrases": 0.0,
+  "in_vocab": 1.0,
+  "log_freq": 0.0
+ },
+ "minutes": 0.8545690019925435
+}

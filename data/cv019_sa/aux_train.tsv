@@ -1,0 +1,525 @@
+id	prakrit	english	source	subset	prakrit_raw
+a0000	सर्वे जीवा एका भावं।	All living beings have the same nature.	sattasai_existing	templated	सव्वे जीवा एक्का भावं।
+a0001	अहिंसा परमः धर्मः।	Non-violence is the supreme religion.	sattasai_existing	templated	अहिंसा परमो धम्मो।
+a0002	सत्यं मेवा।	Truth alone triumphs.	sattasai_existing	templated	सच्चं मेवा।
+a0003	धर्मन् शरणं प्रवर्यामिन्।	I take refuge in the Dharma.	sattasai_existing	templated	धम्मं सरणं पवज्जामि।
+a0004	सर्वं दु:खं।	Everything is suffering.	sattasai_existing	templated	सव्वं दु:खं।
+a0005	प्राणे भयं न अनुच्छावति।	Do not inflict fear on living beings.	sattasai_existing	templated	पाणे भयं न अणुच्छावइ।
+a0006	लोके कार्यं करोचिन्।	One must perform duties in the world.	sattasai_existing	templated	लोए कज्जं करोइ।
+a0007	तप सुध्ये, ज्ञानं प्रपद्ये।	Through penance, one purifies, and through knowledge, one renounces.	sattasai_existing	templated	तवो सुज्झे, ज्ञाणं पवज्जे।
+a0008	सर्वे क्षत्ता सुखाय।	All seek happiness.	sattasai_existing	templated	सव्वे खत्ता सुखाय।
+a0009	जीर्णं जीव।	Life is impermanent.	sattasai_existing	templated	जिण्णं जीवं।
+a0010	नास्ति सत्यं परम्।	There is no truth beyond truth.	sattasai_existing	templated	नत्थि सच्चं परं।
+a0011	बुद्धं शरणं प्रवर्यामिन्।	I take refuge in the enlightened one.	sattasai_existing	templated	बुद्धं सरणं पवज्जामि।
+a0012	सर्वे संसारं भवति।	All are bound by the cycle of birth.	sattasai_existing	templated	सव्वे संसारं भवति।
+a0013	अन्यं मिच्छामि दुःखं।	I seek forgiveness for my faults.	sattasai_existing	templated	अण्णं मिच्छामि दुःखं।
+a0014	लोका सर्वैनं इच्छन्ति।	Everyone desires happiness.	sattasai_existing	templated	लोका सव्वेणं इच्छंति।
+a0015	सुखं मनुष्यर्थं।	Blessed is the human birth.	sattasai_existing	templated	सुहं मणुस्सत्थं।
+a0016	पञ्चमहाव्रता शङ्किला।	The five great vows are pure.	sattasai_existing	templated	पंचमहाव्रता संकिला।
+a0017	सर्वं जिनं स्वस्य।	Everything is conquerable through detachment.	sattasai_existing	templated	सव्वं जिणं सस्स।
+a0018	पराने न हिंसाय।	Do not harm any living being.	sattasai_existing	templated	पराणे न हिंसाय।
+a0019	लोके अहिंसा करालित।	Non-violence is the foundation of the world.	sattasai_existing	templated	लोए अहिंसा कयालिय।
+a0020	विद्या सर्वं दुःखं।	Knowledge is the remover of all suffering.	sattasai_existing	templated	विज्जा सव्वं दुःखं।
+a0021	समयं सर्वं यज्ञं।	Renunciation leads to wisdom.	sattasai_existing	templated	समणं सव्वं जण्णं।
+a0022	जीव प्रियात्म।	Life is dear to all.	sattasai_existing	templated	जीवं पिआयं।
+a0023	सम्मन् पञ्चकारेनं।	Perform all actions with right intention.	sattasai_existing	templated	सम्मं पंचकारेणं।
+a0024	वद्य सर्वेषु क्षत्रेक्षिन्।	The wise avoid all faults.	sattasai_existing	templated	वज्जं सव्वेसु खत्तेहि।
+a0025	अन्यं विना सर्वं दुःखं।	Without wisdom, all is suffering.	sattasai_existing	templated	अण्णं विणा सव्वं दुक्खं।
+a0026	सत्यं जानति धर्मेनं।	Truth is realized through Dharma.	sattasai_existing	templated	सच्चं जाणइ धम्मेणं।
+a0027	लोकर्तन् सर्वैनं हवे।	Detachment is the essence of all.	sattasai_existing	templated	लोयत्तं सव्वेणं हवे।
+a0028	यो मिच्छत्रं जानति सः नर शुद्ध।	He who understands wrong views becomes pure.	sattasai_existing	templated	जो मिच्छत्तं जाणइ सो णरो सुद्धो।
+a0029	पुन सर्वं अहं जानेमि।	I will know everything again.	sattasai_existing	templated	पुणो सव्वं अहं जाणेमि।
+a0030	इदं लोके उपशान्त।	Calmness prevails in this world.	sattasai_existing	templated	इयं लोए उवसंतो।
+a0031	मरणं शोधिनी।	Death is the ultimate truth.	sattasai_existing	templated	मरणं सोहिणी।
+a0032	प्रत्यव्रती सर्वं जिनं।	He who follows the five vows conquers all.	sattasai_existing	templated	पंचव्रती सव्वं जिणं।
+a0033	तप सुगमन्।	Penance is the right path.	sattasai_existing	templated	तवो सुगमं।
+a0034	जं जानति सः सर्वं जानति।	What one knows, one knows all.	sattasai_existing	templated	जं जाणइ सो सव्वं जाणइ।
+a0035	परमन् सत्यं अहिंसा।	The supreme truth is non-violence.	sattasai_existing	templated	परमं सच्चं अहिंसा।
+a0036	क्षत्ता जीवा परम् भावं।	Beings attain the supreme state.	sattasai_existing	templated	खत्ता जीवा परं भावं।
+a0037	प्राणे जीव सर्वं जानति।	The soul knows all life.	sattasai_existing	templated	पाणे जीवं सव्वं जाणइ।
+a0038	पुन सर्वं सत्यं जानेमि।	I will know all truth again.	sattasai_existing	templated	पुणो सव्वं सच्चं जाणेमि।
+a0039	धर्मेनं प्रपद्यति सर्वं दुःखं।	Through Dharma, all suffering is renounced.	sattasai_existing	templated	धम्मेणं पवज्जति सव्वं दुक्खं।
+a0040	सः जानति अहिंसा महत्त्वं।	He understands the greatness of non-violence.	sattasai_existing	templated	सो जाणइ अहिंसा महत्तं।
+a0041	नम् दुःखं परमन् जानेमि।	I know that suffering is ultimate.	sattasai_existing	templated	णं दुक्खं परमं जाणेमि।
+a0042	सर्वं जीव मनुस्मर्तन्।	All beings desire human life.	sattasai_existing	templated	सव्वं जीवं मणुस्सत्तं।
+a0043	वद्य सर्वं सर्वेषु जानेमि।	I know the faults in all.	sattasai_existing	templated	वज्जं सव्वं सव्वेसु जाणेमि।
+a0044	मिच्छत्रं न जानति सर्वं।	The wrong views are not to be followed.	sattasai_existing	templated	मिच्छत्तं न जाणइ सव्वं।
+a0045	अन्यं प्रवृत्तं जानेमि।	I know purity alone.	sattasai_existing	templated	अण्णं पवित्तं जाणेमि।
+a0046	अहिंसा सर्वं सुदं।	Non-violence is pure.	sattasai_existing	templated	अहिंसा सव्वं सुदं।
+a0047	सः जानति समयं।	He knows renunciation.	sattasai_existing	templated	सो जाणइ समणं।
+a0048	लोके सर्वं हवे।	Everything is bound to the world.	sattasai_existing	templated	लोए सव्वं हवे।
+a0049	सर्वे जानति अहिंसा।	Everyone knows non-violence.	sattasai_existing	templated	सव्वे जाणइ अहिंसा।
+a0050	धर्मन् प्रवृत्तं जानेमि।	I know the purity of Dharma.	sattasai_existing	templated	धम्मं पवित्तं जाणेमि।
+a0051	मरणं जानति शोधिनी।	He knows that death is ultimate.	sattasai_existing	templated	मरणं जाणइ सोहिणी।
+a0052	सर्वं दुःखं मिच्छत्रं।	All suffering arises from wrong views.	sattasai_existing	templated	सव्वं दुक्खं मिच्छत्तं।
+a0053	सर्वं लोके हवे।	Everything is bound to the world.	sattasai_existing	templated	सव्वं लोए हवे।
+a0054	प्रवृत्तं जानति सर्वं।	He knows purity in all.	sattasai_existing	templated	पवित्तं जाणइ सव्वं।
+a0055	प्रत्यव्रती सर्वं जानति।	The follower of five vows knows all.	sattasai_existing	templated	पंचव्रती सव्वं जाणइ।
+a0056	मिच्छत्रं सर्वं जानति।	He knows all wrong views.	sattasai_existing	templated	मिच्छत्तं सव्वं जाणइ।
+a0057	सर्वं जीव जानति।	He knows all life.	sattasai_existing	templated	सव्वं जीवं जाणइ।
+a0058	लोके जानति धर्मन्।	The world knows Dharma.	sattasai_existing	templated	लोए जाणइ धम्मं।
+a0059	पञ्चमहाप्रती जानति सर्वं।	The one who observes the five great vows knows all.	sattasai_existing	templated	पंचमहाव्रती जाणइ सव्वं।
+a0060	सर्वं हवे दुःखं।	All is suffering.	sattasai_existing	templated	सव्वं हवे दुक्खं।
+a0061	अन्यं धर्मन् जानेमि।	I know the true Dharma.	sattasai_existing	templated	अण्णं धम्मं जाणेमि।
+a0062	लोके जानति अहिंसा।	The world knows non-violence.	sattasai_existing	templated	लोए जाणइ अहिंसा।
+a0063	अहिंसा सर्वं हवे।	Non-violence is everything.	sattasai_existing	templated	अहिंसा सव्वं हवे।
+a0064	प्रवृत्तं सर्वं जानति।	He knows all that is pure.	sattasai_existing	templated	पवित्तं सव्वं जाणइ।
+a0065	पञ्चमहाव्रतं सर्वं जानति।	The follower of the five great vows knows everything.	sattasai_existing	templated	पंचमहाव्रतं सव्वं जाणइ।
+a0066	धर्मेनं सर्वं जानति।	He knows everything through Dharma.	sattasai_existing	templated	धम्मेणं सव्वं जाणइ।
+a0067	प्रवृत्तं सर्वं हवे।	All is purity.	sattasai_existing	templated	पवित्तं सव्वं हवे।
+a0068	अहिंसा हवे सर्वं।	Non-violence is everything.	sattasai_existing	templated	अहिंसा हवे सव्वं।
+a0069	प्रत्यव्रतं जानति सर्वं।	The follower of the five vows knows everything.	sattasai_existing	templated	पंचव्रतं जाणइ सव्वं।
+a0070	मिच्छत्रं हवे सर्वं।	Wrong views dominate everything.	sattasai_existing	templated	मिच्छत्तं हवे सव्वं।
+a0071	प्रत्यव्रतं हवे सर्वं।	The five vows encompass everything.	sattasai_existing	templated	पंचव्रतं हवे सव्वं।
+a0072	धर्मन् हवे सर्वं।	Dharma is everything.	sattasai_existing	templated	धम्मं हवे सव्वं।
+a0073	सर्वं मिच्छत्रं हवे।	All is dominated by wrong views.	sattasai_existing	templated	सव्वं मिच्छत्तं हवे।
+a0074	प्रवृत्तं हवे सर्वं।	Purity is everything.	sattasai_existing	templated	पवित्तं हवे सव्वं।
+a0075	पञ्चमहाव्रतं हवे सर्वं।	The five great vows are everything.	sattasai_existing	templated	पंचमहाव्रतं हवे सव्वं।
+a0076	लोके सर्वं जानति।	He knows everything in the world.	sattasai_existing	templated	लोए सव्वं जाणइ।
+a0077	मरणं जानति सर्वं।	He knows all death.	sattasai_existing	templated	मरणं जाणइ सव्वं।
+a0078	लोके प्रत्यव्रतं हवे।	In the world, the five vows are everything.	sattasai_existing	templated	लोए पंचव्रतं हवे।
+a0079	जीवनम् अहिंसा।	Non-violence is the way of life.	sattasai_existing	templated	जीवणं अहिंसा।
+a0080	सर्वं जानति लोके।	He knows everything in the world.	sattasai_existing	templated	सव्वं जाणइ लोए।
+a0081	लोके सर्वं जानति मिच्छत्रं।	In the world, everything is dominated by wrong views.	sattasai_existing	templated	लोए सव्वं जाणइ मिच्छत्तं।
+a0082	मिच्छत्रं जानति सर्वं।	He knows all wrong views.	sattasai_existing	templated	मिच्छत्तं जाणइ सव्वं।
+a0083	सर्वं हवे प्रत्यव्रतं।	The five vows encompass everything.	sattasai_existing	templated	सव्वं हवे पंचव्रतं।
+a0084	धर्मे सर्वं जानति।	Through Dharma, he knows everything.	sattasai_existing	templated	धम्मे सव्वं जाणइ।
+a0085	जीव जानति सर्वं।	He knows all life.	sattasai_existing	templated	जीवं जाणइ सव्वं।
+a0086	प्रत्यव्रतं हवे धर्मन्।	The five vows are bound to Dharma.	sattasai_existing	templated	पंचव्रतं हवे धम्मं।
+a0087	धर्मे प्रत्यव्रती जानति।	In Dharma, the follower of the five vows knows everything.	sattasai_existing	templated	धम्मे पंचव्रती जाणइ।
+a0088	लोके अहिंसा मनुस्मर्तन्।	In the world, non-violence is the greatest.	sattasai_existing	templated	लोए अहिंसा मणुस्सत्तं।
+a0089	सर्वं लोके मिच्छत्रं।	In the world, everything is wrong views.	sattasai_existing	templated	सव्वं लोके मिच्छत्तं।
+a0090	अन्यं मिच्छत्रं जानति।	He knows delusion alone.	sattasai_existing	templated	अण्णं मिच्छत्तं जाणइ।
+a0091	सर्वं प्रवृत्तं जानति लोके।	He knows all purity in the world.	sattasai_existing	templated	सव्वं पवित्तं जाणइ लोके।
+a0092	धर्मन् प्रत्यव्रती हवे।	Dharma is where the follower of five vows resides.	sattasai_existing	templated	धम्मं पंचव्रती हवे।
+a0093	जीव जानति अहिंसा।	He knows all life through non-violence.	sattasai_existing	templated	जीवं जाणइ अहिंसा।
+a0094	अहिंसा सर्वं मनुस्मर्तन्।	Non-violence is the greatest human virtue.	sattasai_existing	templated	अहिंसा सव्वं मणुस्सत्तं।
+a0095	सर्वं जानति प्रत्यव्रती।	The follower of five vows knows everything.	sattasai_existing	templated	सव्वं जाणइ पंचव्रती।
+a0096	अहिंसा धर्मे जानति।	Non-violence is known through Dharma.	sattasai_existing	templated	अहिंसा धम्मे जाणइ।
+a0097	धर्मन् मिच्छत्रं जानति।	He knows Dharma and wrong views.	sattasai_existing	templated	धम्मं मिच्छत्तं जाणइ।
+a0098	लोके प्रत्यव्रती सर्वं जानति।	In the world, the follower of five vows knows everything.	sattasai_existing	templated	लोके पंचव्रती सव्वं जाणइ।
+a0099	सर्वं हवे प्रत्यव्रतं अहिंसा।	Non-violence is everything, through the five vows.	sattasai_existing	templated	सव्वं हवे पंचव्रतं अहिंसा।
+a0100	अन्यं जानति सर्वं लोके।	He knows everything, alone in the world.	sattasai_existing	templated	अण्णं जाणइ सव्वं लोके।
+a0101	सर्वं जानति मनुस्मर्तन्।	He knows everything about the human state.	sattasai_existing	templated	सव्वं जाणइ मणुस्सत्तं।
+a0102	धर्मे पञ्चमहाप्रती हवे।	In Dharma, the observer of the five great vows is present.	sattasai_existing	templated	धम्मे पंचमहाव्रती हवे।
+a0103	जीव मनुस्मर्तन् जानति।	He knows the value of human life.	sattasai_existing	templated	जीवं मणुस्सत्तं जाणइ।
+a0104	लोके सर्वं जानति अहिंसा।	In the world, he knows all through non-violence.	sattasai_existing	templated	लोए सव्वं जाणइ अहिंसा।
+a0105	मनुस्मर्तन् हवे सर्वं।	Human life is everything.	sattasai_existing	templated	मणुस्सत्तं हवे सव्वं।
+a0106	सर्वं प्रत्यव्रती हवे।	The follower of five vows knows everything.	sattasai_existing	templated	सव्वं पंचव्रती हवे।
+a0107	मिच्छत्रं लोके हवे सर्वं।	In the world, wrong views dominate everything.	sattasai_existing	templated	मिच्छत्तं लोके हवे सव्वं।
+a0108	सर्वं हवे लोके प्रत्यव्रतं।	In the world, the five vows encompass everything.	sattasai_existing	templated	सव्वं हवे लोके पंचव्रतं।
+a0109	अहिंसा जानति सर्वं प्रत्यव्रतं।	He knows non-violence through the five vows.	sattasai_existing	templated	अहिंसा जाणइ सव्वं पंचव्रतं।
+a0110	लोके सर्वं अहिंसा हवे।	In the world, non-violence is everything.	sattasai_existing	templated	लोके सव्वं अहिंसा हवे।
+a0111	धर्मेनं प्रत्यव्रती जानति।	Through Dharma, the follower of five vows knows everything.	sattasai_existing	templated	धम्मेणं पंचव्रती जाणइ।
+a0112	सर्वं पञ्चमहाप्रती जानति।	The observer of the five great vows knows everything.	sattasai_existing	templated	सव्वं पंचमहाव्रती जाणइ।
+a0113	लोके सर्वं हवे मनुस्मर्तन्।	In the world, human life is everything.	sattasai_existing	templated	लोए सव्वं हवे मणुस्सत्तं।
+a0114	सर्वं लोके मिच्छत्रं जानति।	In the world, everything is dominated by wrong views.	sattasai_existing	templated	सव्वं लोके मिच्छत्तं जाणइ।
+a0115	अन्यं सर्वं मनुस्मर्तन्।	He knows everything in the human realm.	sattasai_existing	templated	अण्णं सव्वं मणुस्सत्तं।
+a0116	लोके सर्वं अहिंसा जानति।	In the world, he knows everything through non-violence.	sattasai_existing	templated	लोए सव्वं अहिंसा जाणइ।
+a0117	धर्मन् हवे सर्वं मिच्छत्रं।	Dharma is everything, and wrong views exist.	sattasai_existing	templated	धम्मं हवे सव्वं मिच्छत्तं।
+a0118	सर्वं पञ्चमहाप्रती जानति लोके।	In the world, the observer of the five great vows knows everything.	sattasai_existing	templated	सव्वं पंचमहाव्रती जाणइ लोके।
+a0119	लोके अहिंसा हवे सर्वं।	In the world, non-violence is everything.	sattasai_existing	templated	लोके अहिंसा हवे सव्वं।
+a0120	अन्यं प्रत्यव्रतं हवे सर्वं।	The five vows are everything in the world.	sattasai_existing	templated	अण्णं पंचव्रतं हवे सव्वं।
+a0121	लोके अहिंसा हवे प्रत्यव्रतं।	In the world, non-violence and the five vows are everything.	sattasai_existing	templated	लोके अहिंसा हवे पंचव्रतं।
+a0122	लोके प्रत्यव्रतं जानति सर्वं।	He knows everything about the five vows in the world.	sattasai_existing	templated	लोके पंचव्रतं जाणइ सव्वं।
+a0123	सर्वं पञ्चमहाप्रती जानति धर्मेनं।	The observer of the five great vows knows everything through Dharma.	sattasai_existing	templated	सव्वं पंचमहाव्रती जाणइ धम्मेणं।
+a0124	सर्वं लोके प्रत्यव्रतं।	The five vows encompass everything in the world.	sattasai_existing	templated	सव्वं लोके पंचव्रतं।
+a0125	धर्मन् पञ्चमहाप्रती जानति लोके।	The observer of the five great vows knows everything through Dharma.	sattasai_existing	templated	धम्मं पंचमहाव्रती जाणइ लोके।
+a0126	लोके सर्वं अहिंसा प्रत्यव्रतं।	In the world, non-violence and the five vows are everything.	sattasai_existing	templated	लोके सव्वं अहिंसा पंचव्रतं।
+a0127	लोके सर्वं जानति पञ्चमहाव्रतं।	In the world, he knows everything through the five great vows.	sattasai_existing	templated	लोके सव्वं जाणइ पंचमहाव्रतं।
+a0128	लोके अहिंसा सर्वं जानति।	In the world, non-violence encompasses everything.	sattasai_existing	templated	लोके अहिंसा सव्वं जाणइ।
+a0129	अन्यं प्रत्यव्रतं सर्वं जानति।	He knows everything through the five vows.	sattasai_existing	templated	अण्णं पंचव्रतं सव्वं जाणइ।
+a0130	लोके पञ्चमहाव्रतं जानति सर्वं।	He knows everything about the five great vows in the world.	sattasai_existing	templated	लोके पंचमहाव्रतं जाणइ सव्वं।
+a0131	सर्वं प्रत्यव्रतं धर्मे जानति।	The five vows are known through Dharma.	sattasai_existing	templated	सव्वं पंचव्रतं धम्मे जाणइ।
+a0132	अन्यं लोके प्रत्यव्रतं जानति।	In the world, he knows everything through the five vows.	sattasai_existing	templated	अण्णं लोके पंचव्रतं जाणइ।
+a0133	लोके पञ्चमहाव्रतं सर्वं जानति।	He knows everything about the five great vows in the world.	sattasai_existing	templated	लोके पंचमहाव्रतं सव्वं जाणइ।
+a0134	अन्यं प्रत्यव्रतं धर्मे जानति।	He knows everything about the five vows	sattasai_existing	templated	अण्णं पंचव्रतं धम्मे जाणइ।
+a0135	जीव जानति प्रत्यव्रतं।	He knows life through the five vows.	sattasai_existing	templated	जीवं जाणइ पंचव्रतं।
+a0136	लोके अहिंसा सर्वं जानति।	In the world, non-violence is everything.	sattasai_existing	templated	लोए अहिंसा सव्वं जाणइ।
+a0137	सर्वं प्रत्यव्रती जानति।	The follower of five vows knows everything.	sattasai_existing	templated	सव्वं पंचव्रती जाणइ।
+a0138	लोके पञ्चमहाप्रती जानति सर्वं।	In the world, the follower of five great vows knows everything.	sattasai_existing	templated	लोए पंचमहाव्रती जाणइ सव्वं।
+a0139	अन्यं प्रत्यव्रतं जानति।	He knows everything through the five vows.	sattasai_existing	templated	अण्णं पंचव्रतं जाणइ।
+a0140	जीव प्रत्यव्रतं जानति लोके।	He knows life and the five vows in the world.	sattasai_existing	templated	जीवं पंचव्रतं जाणइ लोके।
+a0141	सर्वं पञ्चमहाप्रती हवे धर्मे।	The observer of five great vows resides in Dharma.	sattasai_existing	templated	सव्वं पंचमहाव्रती हवे धम्मे।
+a0142	लोके पञ्चमहाप्रती जानति अहिंसा।	In the world, the observer of five great vows knows non-violence.	sattasai_existing	templated	लोके पंचमहाव्रती जाणइ अहिंसा।
+a0143	लोके सर्वं जानति प्रत्यव्रती।	In the world, the follower of five vows knows everything.	sattasai_existing	templated	लोए सव्वं जाणइ पंचव्रती।
+a0144	अहिंसा सर्वं जानति प्रत्यव्रतं।	Non-violence is everything through the five vows.	sattasai_existing	templated	अहिंसा सव्वं जाणइ पंचव्रतं।
+a0145	लोके पञ्चमहाप्रती अहिंसा जानति।	In the world, the observer of five great vows knows non-violence.	sattasai_existing	templated	लोके पंचमहाव्रती अहिंसा जाणइ।
+a0146	जीव प्रत्यव्रती जानति।	The follower of five vows knows life.	sattasai_existing	templated	जीवं पंचव्रती जाणइ।
+a0147	धर्मे पञ्चमहाप्रती हवे सर्वं।	The observer of five great vows resides in all of Dharma.	sattasai_existing	templated	धम्मे पंचमहाव्रती हवे सव्वं।
+a0148	लोके सर्वं पञ्चमहाप्रती जानति।	In the world, the observer of five great vows knows everything.	sattasai_existing	templated	लोके सव्वं पंचमहाव्रती जाणइ।
+a0149	लोके अहिंसा प्रत्यव्रतं जानति।	In the world, non-violence and the five vows are known.	sattasai_existing	templated	लोके अहिंसा पंचव्रतं जाणइ।
+a0150	धर्मे पञ्चमहाव्रतं जानति सर्वं।	Through Dharma, everything about the five great vows is known.	sattasai_existing	templated	धम्मे पंचमहाव्रतं जाणइ सव्वं।
+a0151	लोके सर्वं प्रत्यव्रती जानति।	In the world, the follower of five vows knows everything.	sattasai_existing	templated	लोए सव्वं पंचव्रती जाणइ।
+a0152	जीव प्रत्यव्रती सर्वं जानति।	The follower of five vows knows all life.	sattasai_existing	templated	जीवं पंचव्रती सव्वं जाणइ।
+a0153	अहिंसा प्रत्यव्रती सर्वं जानति।	The follower of five vows knows all non-violence.	sattasai_existing	templated	अहिंसा पंचव्रती सव्वं जाणइ।
+a0154	कर्मन् पुण्यं जानति।	He knows good karma.	sattasai_existing	templated	कम्मं पुण्णं जाणइ।
+a0155	अशनं भवित्रं जानति।	He knows what is to be eaten.	sattasai_existing	templated	असणं भवित्तं जाणइ।
+a0156	विद्या सद्बन् जानति।	He knows all knowledge.	sattasai_existing	templated	विज्जा सब्बं जाणइ।
+a0157	धर्मे सर्वं मैत्रं जानति।	He knows all loving-kindness in Dharma.	sattasai_existing	templated	धम्मे सव्वं मेत्तं जाणइ।
+a0158	जीव प्रवृत्तं जानति।	He knows the flow of life.	sattasai_existing	templated	जीवं पवत्तं जाणइ।
+a0159	स्वस्थं अविरुद्ध जानति।	He knows the unopposed weapon.	sattasai_existing	templated	सत्थं अविरुद्धं जाणइ।
+a0160	सर्वं लोके परम् जानति।	He knows the other in all worlds.	sattasai_existing	templated	सव्वं लोके परं जाणइ।
+a0161	जीव मुनी जानति।	The sage knows life.	sattasai_existing	templated	जीवं मुणी जाणइ।
+a0162	विशेषं अनु जानति।	He knows the subtlety of difference.	sattasai_existing	templated	विसेसं अणु जाणइ।
+a0163	वाग्दण्डां सर्वं जानति।	He knows all restraint in speech.	sattasai_existing	templated	वाग्दंडं सव्वं जाणइ।
+a0164	महत्त्वं पर्यस्य जानति।	He knows the greatness of glory.	sattasai_existing	templated	महत्तं पज्जस्स जाणइ।
+a0165	असव्यं अप्रवृत्तं जानति।	He knows non-existence and non-activity.	sattasai_existing	templated	असव्वं अपवत्तं जाणइ।
+a0166	धर्मे अल्पनम् जानति।	He knows the soul in Dharma.	sattasai_existing	templated	धम्मे अप्पणं जाणइ।
+a0167	लोके अविरुद्ध जानति।	He knows the non-opposed in the world.	sattasai_existing	templated	लोए अविरुद्धं जाणइ।
+a0168	कल्पं संखनम् जानति।	He knows the eon and its count.	sattasai_existing	templated	कप्पं संखणं जाणइ।
+a0169	मानवम् सर्वं जानति।	He knows all human beings.	sattasai_existing	templated	माणवं सव्वं जाणइ।
+a0170	विद्या परम् जानति।	He knows the highest knowledge.	sattasai_existing	templated	विज्जा परं जाणइ।
+a0171	महत्त्वं सर्वं जानति।	He knows all greatness.	sattasai_existing	templated	महत्तं सव्वं जाणइ।
+a0172	स्वस्थं अहिंसा जानति।	He knows the weapon of non-violence.	sattasai_existing	templated	सत्थं अहिंसा जाणइ।
+a0173	धर्मे परमन् जानति।	He knows the supreme in Dharma.	sattasai_existing	templated	धम्मे परमं जाणइ।
+a0174	लोके अविरुद्ध धर्मन् जानति।	He knows the non-opposed Dharma in the world.	sattasai_existing	templated	लोए अविरुद्धं धम्मं जाणइ।
+a0175	सर्वं अहिंसा जानति।	He knows all non-violence.	sattasai_existing	templated	सव्वं अहिंसा जाणइ।
+a0176	जीव महत्त्वं जानति।	He knows the greatness of life.	sattasai_existing	templated	जीवं महत्तं जाणइ।
+a0177	सर्वं विद्या जानति।	He knows all knowledge.	sattasai_existing	templated	सव्वं विज्जा जाणइ।
+a0178	विद्या परमन् जानति।	He knows the highest knowledge.	sattasai_existing	templated	विज्जा परमं जाणइ।
+a0179	धर्मे सर्वं लोके जानति।	He knows all Dharma in the world.	sattasai_existing	templated	धम्मे सव्वं लोके जाणइ।
+a0180	सर्वं कर्मन् जानति।	He knows all karma.	sattasai_existing	templated	सव्वं कम्मं जाणइ।
+a0181	विद्या परमन् परम् जानति।	He knows the ultimate supreme knowledge.	sattasai_existing	templated	विज्जा परमं परं जाणइ।
+a0182	लोके सर्वं विद्या जानति।	He knows all knowledge in the world.	sattasai_existing	templated	लोए सव्वं विज्जा जाणइ।
+a0183	धर्मे अविरुद्ध जानति।	He knows the non-opposed in Dharma.	sattasai_existing	templated	धम्मे अविरुद्धं जाणइ।
+a0184	सर्वं परमन् लोके जानति।	He knows the ultimate in the world.	sattasai_existing	templated	सव्वं परमं लोके जाणइ।
+a0185	जीव सर्वं धर्मे जानति।	He knows all life in Dharma.	sattasai_existing	templated	जीवं सव्वं धम्मे जाणइ।
+a0186	सर्वं अहिंसा धर्मन् जानति।	He knows all non-violence in Dharma.	sattasai_existing	templated	सव्वं अहिंसा धम्मं जाणइ।
+a0187	लोके विद्या सर्वं जानति।	He knows all knowledge in the world.	sattasai_existing	templated	लोके विज्जा सव्वं जाणइ।
+a0188	सर्वं कर्मन् परम् जानति।	He knows the ultimate karma.	sattasai_existing	templated	सव्वं कम्मं परं जाणइ।
+a0189	धर्मे अहिंसा विद्या जानति।	He knows non-violence and knowledge in Dharma.	sattasai_existing	templated	धम्मे अहिंसा विज्जा जाणइ।
+a0190	सर्वं विद्या धर्मन् जानति।	He knows all knowledge in Dharma.	sattasai_existing	templated	सव्वं विज्जा धम्मं जाणइ।
+a0191	अविरुद्ध विद्या जानति।	He knows the unopposed knowledge.	sattasai_existing	templated	अविरुद्धं विज्जा जाणइ।
+a0192	जीव सर्वं अहिंसा जानति।	He knows all life through non-violence.	sattasai_existing	templated	जीवं सव्वं अहिंसा जाणइ।
+a0193	लोके महत्त्वं विद्या जानति।	He knows the greatness of knowledge in the world.	sattasai_existing	templated	लोए महत्तं विज्जा जाणइ।
+a0194	विद्या सर्वं महत्त्वं जानति।	He knows all greatness of knowledge.	sattasai_existing	templated	विज्जा सव्वं महत्तं जाणइ।
+a0195	धर्मे सर्वं मानवम् जानति।	He knows all humanity in Dharma.	sattasai_existing	templated	धम्मे सव्वं माणवं जाणइ।
+a0196	सर्वं विद्या परम् जानति।	He knows the supreme in all knowledge.	sattasai_existing	templated	सव्वं विज्जा परं जाणइ।
+a0197	लोके विद्या अहिंसा जानति।	He knows non-violence in all knowledge in the world.	sattasai_existing	templated	लोए विज्जा अहिंसा जाणइ।
+a0198	लोके प्रत्यव्रतं सर्वं जानति।	In the world, he knows everything about the five vows.	sattasai_existing	templated	लोए पंचव्रतं सव्वं जाणइ।
+a0199	लोके पञ्चमहाप्रती धर्मन् जानति।	In the world, the observer of five great vows knows Dharma.	sattasai_existing	templated	लोए पंचमहाव्रती धम्मं जाणइ।
+a0200	सर्वं प्रत्यव्रतं हवे लोके।	The five vows are everything in the world.	sattasai_existing	templated	सव्वं पंचव्रतं हवे लोके।
+a0201	जीव अहिंसा प्रत्यव्रतं जानति।	He knows life, non-violence, and the five vows.	sattasai_existing	templated	जीवं अहिंसा पंचव्रतं जाणइ।
+a0202	लोके पञ्चमहाव्रतं धर्मन् जानति।	In the world, the observer of five great vows knows Dharma.	sattasai_existing	templated	लोके पंचमहाव्रतं धम्मं जाणइ।
+a0203	धर्मे प्रत्यव्रती सर्वं जानति।	The follower of five vows knows everything through Dharma.	sattasai_existing	templated	धम्मे पंचव्रती सव्वं जाणइ।
+a0204	लोके पञ्चमहाप्रती जानति धर्मन्।	In the world, the observer of five great vows knows Dharma.	sattasai_existing	templated	लोके पंचमहाव्रती जाणइ धम्मं।
+a0205	अहिंसा प्रत्यव्रती जानति धर्मन्।	The follower of five vows knows non-violence through Dharma.	sattasai_existing	templated	अहिंसा पंचव्रती जाणइ धम्मं।
+a0206	जीव अहिंसा जानति पञ्चमहाव्रतं।	He knows life and non-violence through the five great vows.	sattasai_existing	templated	जीवं अहिंसा जाणइ पंचमहाव्रतं।
+a0207	सर्वं धर्मे पञ्चमहाव्रतं जानति।	Everything is known in Dharma through the five great vows.	sattasai_existing	templated	सव्वं धम्मे पंचमहाव्रतं जाणइ।
+a0208	जीव सर्वं जानति प्रत्यव्रतं।	He knows all life through the five vows.	sattasai_existing	templated	जीवं सव्वं जाणइ पंचव्रतं।
+a0209	लोके प्रत्यव्रती धर्मन् जानति।	In the world, the follower of five vows knows Dharma.	sattasai_existing	templated	लोए पंचव्रती धम्मं जाणइ।
+a0210	जीव अहिंसा पञ्चमहाव्रतं जानति।	He knows life and non-violence through the five great vows.	sattasai_existing	templated	जीवं अहिंसा पंचमहाव्रतं जाणइ।
+a0211	अस्मे सर्वे मनुष्या समाना, किं तु अस्मानन् कर्माचित् विविधाचित्।	We are all equal as human beings, but our actions are diverse.	sattasai_existing	templated	अम्हे सव्वे मणुस्सा समाणा, किं तु अम्हाणं कम्माइं विविहाइं।
+a0212	जीवने बहुतिम् दुःखाचित् हन्ति, परम् सुखस्य अनुभव वि होति।	Life has many sorrows, but there are also experiences of happiness.	sattasai_existing	templated	जीवणे बहुइं दुक्खाइं होंति, परं सुक्खस्स अणुहवो वि होइ।
+a0213	परती अस्मानन् माया, तैते रक्षनम् कायव्यं सदा।	Nature is our mother, and we must always protect her.	sattasai_existing	templated	पयडी अम्हाणं माया, तीए रक्खणं कायव्वं सदा।
+a0214	विद्या धनं सर्वोत्तमम्, जं कदापि न नश्वति।	Knowledge is the supreme wealth that can never be lost.	sattasai_existing	templated	विज्जा धणं सव्वुत्तमं, जं कयावि ण णस्सइ।
+a0215	येन येन संयोगेन जं जं कर्मन् समारब्धं, तम् तम् पापेति नियमा।	Whatever action is begun with whatever intention, it surely bears that fruit.	sattasai_existing	templated	जेण जेण संजोएण जं जं कम्मं समारद्धं, तं तं पावेइ णियमा।
+a0216	अहिंसा परमः धर्मः, तस्य पालनम् कायव्यं सर्वेत्र।	Non-violence is the supreme dharma, it should be practiced by all.	sattasai_existing	templated	अहिंसा परमो धम्मो, तस्स पालणं कायव्वं सव्वेहिं।
+a0217	सर्वेशिन् जीवानं रक्षनम् कायव्यं, न केवलम् मनुष्याणां।	Protection should be given to all living beings, not just humans.	sattasai_existing	templated	सव्वेसिं जीवाणं रक्खणं कायव्वं, ण केवलं मणुस्साणं।
+a0218	नानम् च कर्मन् च दोम्नि वि महत्तराचित्, एतेत्र विना जीवनम् निरर्थकं।	Both knowledge and action are important, life is meaningless without them.	sattasai_existing	templated	णाणं च कम्मं च दोण्णि वि महत्तराइं, एएहिं विणा जीवणं णिरत्थयं।
+a0219	सर्वे जना सुखिनो हन्तु, सर्वे सन्तु निरामया।	May all people be happy, may all be free from illness.	sattasai_existing	templated	सव्वे जणा सुहिणो होंतु, सव्वे संतु णिरामया।
+a0220	यथा बीजं तथा फलम्, यथा कर्मन् तथा फलम्।	As the seed, so the fruit; as the action, so the result.	sattasai_existing	templated	जहा बीयं तहा फलं, जहा कम्मं तहा फलं।
+a0221	दानं दान्तः वि लहेति, परोपकार परमन् सुखं।	One who gives also receives, helping others is the highest happiness.	sattasai_existing	templated	दाणं देंतो वि लहेइ, परोवयारो परमं सुहं।
+a0222	सर्वं अनित्यं, परम् नानम् नित्यं।	Everything is impermanent, but knowledge is eternal.	sattasai_existing	templated	सव्वं अणिच्चं, परं णाणं णिच्चं।
+a0223	जीवनस्य सारव मित्रता, धनेन विना वि जीविदं शक्यं।	Friendship is the essence of life, one can live without wealth.	sattasai_existing	templated	जीवणस्स सारो मित्तया, धणेण विणा वि जीविदुं सक्कं।
+a0224	क्रोध दुःखस्य मूलं, क्षमा सुखस्य कारणं।	Anger is the root of sorrow, forgiveness is the cause of happiness.	sattasai_existing	templated	कोहो दुक्खस्स मूलं, खमा सुहस्स कारणं।
+a0225	सर्वं लोकं वसुधा कुटुम्बकं, परस्परम् रक्षनम् कायव्यं।	The whole world is one family, we should protect each other.	sattasai_existing	templated	सव्वं लोयं वसुहा कुडुंबयं, परस्परं रक्खणं कायव्वं।
+a0226	जं किञ्चित् करमः, तम् सर्वं प्रपरीते अनुकूलं होतु।	Whatever we do, may it all be in harmony with nature.	sattasai_existing	templated	जं किंचि करेमो, तं सव्वं पयडीए अणुकूलं होउ।
+a0227	सर्वेशिन् सुखं इच्छाम, तेन अस्मे वि सुखिनो यमः।	We wish happiness for all, thus we too become happy.	sattasai_existing	templated	सव्वेसिं सुहं इच्छामो, तेण अम्हे वि सुहिणो होमो।
+a0228	जीवनम् अत्यन्तं चञ्चलम्, तेन सदा सत्यं आचरितव्यं।	Life is extremely uncertain, therefore always practice truth.	sattasai_existing	templated	जीवणं अच्चंतं चंचलं, तेण सदा सच्चं आयरियव्वं।
+a0229	यत्र सत्यं तत्र धर्मः, यत्र धर्मः तत्र जय।	Where there is truth, there is dharma; where there is dharma, there is victory.	sattasai_existing	templated	जहिं सच्चं तहिं धम्मो, जहिं धम्मो तहिं जओ।
+a0230	जं किञ्चित् दृश्यति तम् नश्वति, जं न दृश्यति तम् शस्वयं।	Whatever is seen perishes, what is unseen is eternal.	sattasai_existing	templated	जं किंचि दिस्सइ तं णस्सइ, जं ण दिस्सइ तं सस्सयं।
+a0231	सर्वं दुःखं सहितव्यं, सर्वं सुक्षन् पार्थितव्यं।	All sorrow should be endured, all happiness should be wished for.	sattasai_existing	templated	सव्वं दुक्खं सहियव्वं, सव्वं सुक्खं पत्थियव्वं।
+a0232	यो शतं प्रत्यति सः शतं उत्थेति, परस्य सहाय न अप्रेक्षितव्य।	One who falls by oneself gets up by oneself, one shouldn't expect help from others.	sattasai_existing	templated	जो सयं पडइ सो सयं उट्ठेइ, परस्स सहाओ ण अपेक्खियव्वो।
+a0233	यथा चित्रं तथा वाता, यथा वाता तथा क्रिया।	As the mind, so the speech; as the speech, so the action.	sattasai_existing	templated	जहा चित्तं तहा वाया, जहा वाया तहा किया।
+a0234	सर्वेषु भूतेषु दया कायव्या, एष धर्मः सनन्तन।	Compassion should be shown to all beings, this is the eternal dharma.	sattasai_existing	templated	सव्वेसु भूएसु दया कायव्वा, एसो धम्मो सणंतणो।
+a0235	जं मणे तम् पादे, जं पादे तम् कर्म।	What's in the mind should be in speech, what's in speech should be in action.	sattasai_existing	templated	जं मणे तं वाए, जं वाए तं कम्मे।
+a0236	येन येन विहीना तम् तम् इच्छन्ति मनुका।	Whatever people lack, that they desire.	sattasai_existing	templated	जेण जेण विहीणा तं तं इच्छंति मणुया।
+a0237	अप्राणं निन्दसु मा परम्, एष मार्ग विशुद्धीते।	Criticize yourself, not others; this is the path to purity.	sattasai_existing	templated	अप्पाणं णिंदसु मा परं, एसो मग्गो विसुद्धीए।
+a0238	यो धर्मन् रक्षति सः धर्मेण रक्षीयति।	One who protects dharma is protected by dharma.	sattasai_existing	templated	जो धम्मं रक्खइ सो धम्मेण रक्खिज्जइ।
+a0239	सर्वं परवसं दुःखं, सर्वं अत्रवसं सुखं।	Everything dependent on others is sorrow, everything under one's control is happiness.	sattasai_existing	templated	सव्वं परवसं दुक्खं, सव्वं अत्तवसं सुहं।
+a0240	यथा बीजं वृत्रं तथा फलम् लभ्यति।	As the seed is sown, so is the fruit obtained.	sattasai_existing	templated	जहा बीयं वुत्तं तहा फलं लब्भइ।
+a0241	सत्यं अमरा वाणी, अलितम् विषमदा वाणी।	Truth is nectar-like speech, falsehood is poison-like speech.	sattasai_existing	templated	सच्चं अमया वाणी, अलियं विसमया वाणी।
+a0242	सर्वेशिन् मित्राचित् हन्तु, वैराचित् केनाति न हन्तु।	May all have friends, may no one have enemies.	sattasai_existing	templated	सव्वेसिं मित्ताइं होंतु, वेराइं केणइ ण होंतु।
+a0243	सर्वे जना सुखिनो हन्तु, दुक्षिण मा हन्तु केति।	May all people be happy, may no one be sorrowful.	sattasai_existing	templated	सव्वे जणा सुहिणो होंतु, दुक्खिणो मा होंतु केइ।
+a0244	सर्वेशिन् कल्याणं भवतु, सर्वेशिन् स्वस्ति भवतु।	May there be well-being for all, may there be prosperity for all.	sattasai_existing	templated	सव्वेसिं कल्लाणं भवतु, सव्वेसिं स्वस्ति भवतु।
+a0245	यो धर्मन् पालेति सः रक्षीयति।	One who observes dharma is protected.	sattasai_existing	templated	जो धम्मं पालेइ सो रक्खिज्जइ।
+a0246	जं किञ्चित् करेशिन् तम् सर्वं प्रेर्मेण कुवसु, एष जीवनस्य सारव।	Whatever you do, do it all with love; this is the essence of life.	sattasai_existing	templated	जं किंचि करेसि तं सव्वं पेम्मेण कुणसु, एसो जीवणस्स सारो।
+a0247	सर्वेशिन् जीवानं रक्षनम् कायव्यं, एष परमः धर्मः।	Protection of all living beings should be done; this is the highest dharma.	sattasai_existing	templated	सव्वेसिं जीवाणं रक्खणं कायव्वं, एसो परमो धम्मो।
+a0248	अप्रसुरेण बहून् जानति, बहुसुरेण अप्रम् जानति।	With little learning one knows much, with much learning one knows little.	sattasai_existing	templated	अप्पसुएण बहुं जाणइ, बहुसुएण अप्पं जाणइ।
+a0249	यो अप्राणं जिष्यति सः सर्वं जिष्यति, एष परमः विरतः।	One who conquers oneself conquers all; this is the supreme victory.	sattasai_existing	templated	जो अप्पाणं जिणइ सो सव्वं जिणइ, एसो परमो विजओ।
+a0250	सर्वं दुःखं सहितव्यं, सर्वं सुक्षन् वन्दितव्यं।	All sorrow should be endured, all happiness should be welcomed.	sattasai_existing	templated	सव्वं दुक्खं सहियव्वं, सव्वं सुक्खं वंदियव्वं।
+a0251	यत्र सत्यं तत्र धर्मः, यत्र धर्मः तत्र सत्यं।	Where there is truth, there is dharma; where there is dharma, there is truth.	sattasai_existing	templated	जहिं सच्चं तहिं धम्मो, जहिं धम्मो तहिं सच्चं।
+a0252	सर्वेशिन् मित्तप्तं इच्छाम, केनाति सह वैरं न कुनम।	We desire friendship with all, we make enmity with none.	sattasai_existing	templated	सव्वेसिं मित्तत्तं इच्छामो, केणइ सह वेरं ण कुणमो।
+a0253	जं मणे तम् पादे, जं पादे तम् कर्म, एष सुजनानम् गुण।	What's in mind should be in speech, what's in speech should be in action; this is the virtue of good people.	sattasai_existing	templated	जं मणे तं वाए, जं वाए तं कम्मे, एसो सुजणाणं गुणो।
+a0254	सर्वं लोकं वसुधा कुटुम्बकं, परस्परम् प्रेर्मन् कायव्यं।	The whole world is one family, mutual love should be practiced.	sattasai_existing	templated	सव्वं लोयं वसुहा कुडुंबयं, परस्परं पेम्मं कायव्वं।
+a0255	यो प्रपरीते मित्रं सः मनुष्याणां मित्रं, एष सत्य परतीवाज।	One who is a friend of nature is a friend of humans; this is true environmentalism.	sattasai_existing	templated	जो पयडीए मित्तं सो मणुस्साणं मित्तं, एसो सच्चो पयडीवाओ।
+a0256	सर्वेशिन् सुखं इच्छन्तः शतं सुखं लहति, एष कर्मस्य नियमः।	One who wishes happiness for all attains happiness oneself; this is the law of karma.	sattasai_existing	templated	सव्वेसिं सुहं इच्छंतो सयं सुहं लहइ, एसो कम्मस्स णियमो।
+a0257	यथा बीजं तथा रोक्ष, यथा रोक्ष तथा फलम्।	As the seed, so the tree; as the tree, so the fruit.	sattasai_existing	templated	जहा बीयं तहा रुक्खो, जहा रुक्खो तहा फलं।
+a0258	सर्वं अनित्यं, परम् नानम् नित्यं, एष परमः सिद्धान्तः।	Everything is impermanent, but knowledge is eternal; this is the supreme principle.	sattasai_existing	templated	सव्वं अणिच्चं, परं णाणं णिच्चं, एसो परमो सिद्धंतो।
+a0259	यो शतं प्रत्यति सः शतं उत्थेति, परोपकारं मा अप्रेक्षसु।	One who falls by oneself rises by oneself; don't expect help from others.	sattasai_existing	templated	जो सयं पडइ सो सयं उट्ठेइ, परोवयारं मा अपेक्खसु।
+a0260	सर्वं परवसं दुःखं, सर्वं अत्रवसं सुखं, एष जीवनस्य सारव।	Everything dependent on others is sorrow, everything under one's control is happiness; this is the essence of life.	sattasai_existing	templated	सव्वं परवसं दुक्खं, सव्वं अत्तवसं सुहं, एसो जीवणस्स सारो।
+a0261	यो धर्मन् रक्षति सः धर्मेण रक्षीयति, एष धर्मस्य महिमा।	One who protects dharma is protected by dharma; this is the glory of dharma.	sattasai_existing	templated	जो धम्मं रक्खइ सो धम्मेण रक्खिज्जइ, एसो धम्मस्स महिमा।
+a0262	सत्यं अमरा वाणी, अलितम् विषमदा वाणी, सत्यमेव जयति।	Truth is nectar-like speech, falsehood is poison-like speech; truth alone triumphs.	sattasai_existing	templated	सच्चं अमया वाणी, अलियं विसमया वाणी, सच्चमेव जयइ।
+a0263	जं मणे तम् पादे, जं पादे तम् कर्म, एष उत्तमः आचारः।	What's in mind should be in speech, what's in speech should be in action; this is the best conduct.	sattasai_existing	templated	जं मणे तं वाए, जं वाए तं कम्मे, एसो उत्तमो आयारो।
+a0264	सर्वेशिन् मित्राचित् हन्तु, वैराचित् केनाति न हन्तु, एष मङ्गलपाय।	May all have friends, may no one have enemies; this is an auspicious saying.	sattasai_existing	templated	सव्वेसिं मित्ताइं होंतु, वेराइं केणइ ण होंतु, एसो मंगलवाओ।
+a0265	सर्वे जना सुखिनो हन्तु, दुक्षिण मा हन्तु केति, एष करुणाभाव।	May all people be happy, may no one be sorrowful; this is the feeling of compassion.	sattasai_existing	templated	सव्वे जणा सुहिणो होंतु, दुक्खिणो मा होंतु केइ, एसो करुणाभावो।
+a0266	सर्वेशिन् कल्याणं भवतु, सर्वेशिन् स्वस्ति भवतु, एष सर्वहस्तः।	May there be well-being for all, may there be prosperity for all; this is for the benefit of all.	sattasai_existing	templated	सव्वेसिं कल्लाणं भवतु, सव्वेसिं स्वस्ति भवतु, एसो सव्वहियत्थो।
+a0267	यो धर्मन् पालेति सः रक्षीयति, एष धर्मस्य फलम्।	One who observes dharma is protected; this is the fruit of dharma.	sattasai_existing	templated	जो धम्मं पालेइ सो रक्खिज्जइ, एसो धम्मस्स फलं।
+a0268	यो अप्राणं विनेति सः लोकं विनेति, एष नानास्य सारव।	One who disciplines oneself disciplines the world; this is the essence of wisdom.	sattasai_existing	templated	जो अप्पाणं विणेइ सो लोयं विणेइ, एसो णाणस्स सारो।
+a0269	सर्वं जगं मित्रं मे, न कोचिन् यत्तु मे अस्ति।	The whole world is my friend, I have no enemies.	sattasai_existing	templated	सव्वं जगं मित्तं मे, ण कोइ सत्तू मे अत्थि।
+a0270	यथा कर्मन् तथा फलम्, एष कर्मस्य सिद्धान्तः।	As the action, so the result; this is the principle of karma.	sattasai_existing	templated	जहा कम्मं तहा फलं, एसो कम्मस्स सिद्धंतो।
+a0271	सत्यं बूल्लह, मा अलितम् वदह।	Speak the truth, do not lie.	sattasai_existing	templated	सच्चं बोल्लह, मा अलियं वयह।
+a0272	यथा बीजं तथा फलम्।	As the seed, so the fruit.	sattasai_existing	templated	जहा बीयं तहा फलं।
+a0273	सर्वेशिन् मित्रः होधिन्, केनापि सह वैरं मा कुवसु।	Be a friend to all, make enemy of none.	sattasai_existing	templated	सव्वेसिं मित्तो होहि, केणावि सह वेरं मा कुणसु।
+a0274	अप्राणं जानह, लोकं जानह।	Know thyself, know the world.	sattasai_existing	templated	अप्पाणं जाणह, लोयं जाणह।
+a0275	क्षमा वीरस्य भूषणम्।	Forgiveness is the ornament of the brave.	sattasai_existing	templated	खमा वीरस्स भूसणं।
+a0276	प्रपरीते रक्षनम् कुवह।	Protect nature.	sattasai_existing	templated	पयडीए रक्खणं कुणह।
+a0277	अप्रम् भनाधि, बहून् सुनाभि।	Speak little, listen much.	sattasai_existing	templated	अप्पं भणाहि, बहुं सुणाहि।
+a0278	यथा चिन्ता तथा वाता।	As the thought, so the speech.	sattasai_existing	templated	जहा चिंता तहा वाया।
+a0279	सर्वं दुःखं सहितव्यं।	All sorrow should be endured.	sattasai_existing	templated	सव्वं दुक्खं सहियव्वं।
+a0280	नानम् परमन् बलम्।	Knowledge is supreme strength.	sattasai_existing	templated	णाणं परमं बलं।
+a0281	कर्मन् चैव कारणं।	Action alone is the cause.	sattasai_existing	templated	कम्मं चेव कारणं।
+a0282	सर्वे जना सुखिनो हन्तु।	May all people be happy.	sattasai_existing	templated	सव्वे जणा सुहिणो होंतु।
+a0283	सत्यमेव जयति।	Truth alone triumphs.	sattasai_existing	templated	सच्चमेव जयइ।
+a0284	अप्राणं निन्दसु मा परम्।	Criticize yourself, not others.	sattasai_existing	templated	अप्पाणं णिंदसु मा परं।
+a0285	सर्वं अनित्यं, नानम् नित्यं।	Everything is impermanent, knowledge is permanent.	sattasai_existing	templated	सव्वं अणिच्चं, णाणं णिच्चं।
+a0286	यथा मन तथा वाणी।	As the mind, so the speech.	sattasai_existing	templated	जहा मणो तहा वाणी।
+a0287	सर्वेशिन् मित्राचित् हन्तु।	May all have friends.	sattasai_existing	templated	सव्वेसिं मित्ताइं होंतु।
+a0288	प्रेर्मेण सर्वं जयति।	Love conquers all.	sattasai_existing	templated	पेम्मेण सव्वं जयइ।
+a0289	अप्रसंतोष महादोष।	Discontent is a great fault.	sattasai_existing	templated	अप्पसंतोसो महादोसो।
+a0290	सर्वं परवसं दुःखं।	All dependence is sorrow.	sattasai_existing	templated	सव्वं परवसं दुक्खं।
+a0291	यो धर्मन् रक्षति सः रक्षीयति।	One who protects dharma is protected.	sattasai_existing	templated	जो धम्मं रक्खइ सो रक्खिज्जइ।
+a0292	सुखस्य मूलं संतोष।	Contentment is the root of happiness.	sattasai_existing	templated	सुहस्स मूलं संतोसो।
+a0293	यथा रूपं तथा गुण।	As the form, so the quality.	sattasai_existing	templated	जहा रूवं तहा गुणो।
+a0294	अप्राणं जीरथ।	Conquer yourself.	sattasai_existing	templated	अप्पाणं जिणह।
+a0295	परती अस्मानन् माया।	Nature is our mother.	sattasai_existing	templated	पयडी अम्हाणं माया।
+a0296	विद्या धनं सर्वोत्तमम्।	Knowledge is the supreme wealth.	sattasai_existing	templated	विज्जा धणं सव्वुत्तमं।
+a0297	येन संतोष तेन धनं।	One who is content is wealthy.	sattasai_existing	templated	जेण संतोसो तेण धणं।
+a0298	सर्वेषु भूतेषु दया कायव्या।	Compassion should be shown to all beings.	sattasai_existing	templated	सव्वेसु भूएसु दया कायव्वा।
+a0299	यथा कर्मन् तथा फलम्।	As the action, so the result.	sattasai_existing	templated	जहा कम्मं तहा फलं।
+a0300	यो अप्राणं जिष्यति सः सर्वं जिष्यति।	One who conquers oneself conquers all.	sattasai_existing	templated	जो अप्पाणं जिणइ सो सव्वं जिणइ।
+a0301	सर्वं लोकं वसुधा कुटुम्बकं।	The whole world is one family.	sattasai_existing	templated	सव्वं लोयं वसुहा कुडुंबयं।
+a0302	जं मणे तम् पादे।	What's in mind should be in speech.	sattasai_existing	templated	जं मणे तं वाए।
+a0303	सर्वेशिन् सुखं इच्छाम।	We wish happiness for all.	sattasai_existing	templated	सव्वेसिं सुहं इच्छामो।
+a0304	यो प्रपरीते मित्रं सः मनुष्याणां मित्रं।	Friend of nature is friend of humans.	sattasai_existing	templated	जो पयडीए मित्तं सो मणुस्साणं मित्तं।
+a0305	जीवनम् अत्यन्तं चञ्चलम्।	Life is extremely uncertain.	sattasai_existing	templated	जीवणं अच्चंतं चंचलं।
+a0306	सर्वेशिन् जीवानं रक्षनम् कायव्यं।	Protection of all living beings should be done.	sattasai_existing	templated	सव्वेसिं जीवाणं रक्खणं कायव्वं।
+a0307	सत्यं अमरा वाणी।	Truth is nectar-like speech.	sattasai_existing	templated	सच्चं अमया वाणी।
+a0308	अप्रसुरेण बहून् जानति।	With little learning, one knows much.	sattasai_existing	templated	अप्पसुएण बहुं जाणइ।
+a0309	यो शतं प्रत्यति सः शतं उत्थेति।	One who falls by oneself rises by oneself.	sattasai_existing	templated	जो सयं पडइ सो सयं उट्ठेइ।
+a0310	यथा चित्रं तथा वाता।	As the mind, so the speech.	sattasai_existing	templated	जहा चित्तं तहा वाया।
+a0311	येन येन विहीना तम् तम् इच्छन्ति।	Whatever people lack, that they desire.	sattasai_existing	templated	जेण जेण विहीणा तं तं इच्छंति।
+a0312	यो अप्राणं विनेति सः लोकं विनेति।	One who disciplines oneself disciplines the world.	sattasai_existing	templated	जो अप्पाणं विणेइ सो लोयं विणेइ।
+a0313	सर्वं जगं मित्रं मे।	The whole world is my friend.	sattasai_existing	templated	सव्वं जगं मित्तं मे।
+a0314	यत्र सत्यं तत्र धर्मः।	Where there is truth, there is dharma.	sattasai_existing	templated	जहिं सच्चं तहिं धम्मो।
+a0315	जं किञ्चित् दृश्यति तम् नश्वति।	Whatever is seen perishes.	sattasai_existing	templated	जं किंचि दिस्सइ तं णस्सइ।
+a0316	यो सत्यं रक्षति तम् सत्यं रक्षति।	One who protects truth is protected by truth.	sattasai_existing	templated	जो सच्चं रक्खइ तं सच्चं रक्खइ।
+a0317	सर्वेशिन् दुःखानां क्षया हन्तु।	May all sorrows be destroyed.	sattasai_existing	templated	सव्वेसिं दुक्खाणं खया होंतु।
+a0318	यत्र प्रेर्मन् तत्र धर्मः।	Where there is love, there is dharma.	sattasai_existing	templated	जहिं पेम्मं तहिं धम्मो।
+a0319	अप्राणं उद्योदधि।	Illuminate yourself.	sattasai_existing	templated	अप्पाणं उज्जोएहि।
+a0320	येन संतुष्ट तेन धनवन्तः।	One who is satisfied is wealthy.	sattasai_existing	templated	जेण संतुट्ठो तेण धणवंतो।
+a0321	सर्वेशिन् सुधाचित् वर्धन्तु।	May the happiness of all increase.	sattasai_existing	templated	सव्वेसिं सुहाइं वड्ढंतु।
+a0322	यो मित्रं रक्षति सः अप्राणं रक्षति।	One who protects a friend protects oneself.	sattasai_existing	templated	जो मित्तं रक्खइ सो अप्पाणं रक्खइ।
+a0323	प्रपरीते सेवा मनुष्यस्य सेवा।	Service to nature is service to humanity.	sattasai_existing	templated	पयडीए सेवा मणुस्सस्स सेवा।
+a0324	यत्र दया तत्र धर्मः।	Where there is compassion, there is dharma.	sattasai_existing	templated	जहिं दया तहिं धम्मो।
+a0325	अप्राणं शोधेधिन्।	Purify yourself.	sattasai_existing	templated	अप्पाणं सोहेहि।
+a0326	यो बीजं रक्षति सः धर्मन् रक्षति।	One who protects knowledge protects dharma.	sattasai_existing	templated	जो विज्जं रक्खइ सो धम्मं रक्खइ।
+a0327	सर्वेशिन् सुखातिन् वर्धन्तु।	May the joys of all increase.	sattasai_existing	templated	सव्वेसिं सुक्खाइं वड्ढंतु।
+a0328	यत्र सत्यं तत्र जय।	Where there is truth, there is victory.	sattasai_existing	templated	जहिं सच्चं तहिं जओ।
+a0329	अप्राणं परित्यजह।	Sacrifice yourself.	sattasai_existing	templated	अप्पाणं परिच्चयह।
+a0330	यो सेवति सः सेविद्यति।	One who serves is served.	sattasai_existing	templated	जो सेवइ सो सेविज्जइ।
+a0331	सर्वेशिन् मङ्गलम् होतु।	May there be auspiciousness for all.	sattasai_existing	templated	सव्वेसिं मंगलं होउ।
+a0332	यत्र नानम् तत्र मोक्ष।	Where there is knowledge, there is liberation.	sattasai_existing	templated	जहिं णाणं तहिं मोक्खो।
+a0333	अप्राणं समात्र कुवह।	Meditate on yourself.	sattasai_existing	templated	अप्पाणं समाहिं कुणह।
+a0334	यो दयन् करेति सः दयन् लहेति।	One who shows mercy receives mercy.	sattasai_existing	templated	जो दयं करेइ सो दयं लहेइ।
+a0335	सर्वेशिन् विद्या वृद्धतु।	May the knowledge of all increase.	sattasai_existing	templated	सव्वेसिं विज्जा वड्ढउ।
+a0336	यत्र धर्मः तत्र सुक्षन्।	Where there is dharma, there is happiness.	sattasai_existing	templated	जहिं धम्मो तहिं सुक्खं।
+a0337	अप्राणं निग्रहं कुवह।	Control yourself.	sattasai_existing	templated	अप्पाणं णिग्गहं कुणह।
+a0338	यो सत्यं परति सः सत्यं लहेति।	One who speaks truth finds truth.	sattasai_existing	templated	जो सच्चं वयइ सो सच्चं लहेइ।
+a0339	सर्वेशिन् बुद्धिः वृद्धतु।	May the wisdom of all increase.	sattasai_existing	templated	सव्वेसिं बुद्धी वड्ढउ।
+a0340	अप्राणं उद्धरथ।	Uplift yourself.	sattasai_existing	templated	अप्पाणं उद्धरह।
+a0341	यो सेवति सः सुखं लहेति।	One who serves attains happiness.	sattasai_existing	templated	जो सेवइ सो सुहं लहेइ।
+a0342	सर्वेशिन् श्रद्धा वृद्धतु।	May the faith of all increase.	sattasai_existing	templated	सव्वेसिं सद्धा वड्ढउ।
+a0343	यत्र सत्यं तत्र सुक्षन्।	Where there is truth, there is happiness.	sattasai_existing	templated	जहिं सच्चं तहिं सुक्खं।
+a0344	अप्राणं जागर्ह।	Awaken yourself.	sattasai_existing	templated	अप्पाणं जागरह।
+a0345	सर्वेशिन् वीरिका वृद्धतु।	May the energy of all increase.	sattasai_existing	templated	सव्वेसिं वीरिया वड्ढउ।
+a0346	यत्र धर्मः तत्र जय।	Where there is dharma, there is victory.	sattasai_existing	templated	जहिं धम्मो तहिं जओ।
+a0347	अप्राणं समम् कुवह।	Equalize yourself.	sattasai_existing	templated	अप्पाणं समं कुणह।
+a0348	यो क्षमति सः जयति।	One who forgives wins.	sattasai_existing	templated	जो खमइ सो जयइ।
+a0349	सर्वेशिन् सती वृद्धतु।	May the mindfulness of all increase.	sattasai_existing	templated	सव्वेसिं सती वड्ढउ।
+a0350	अप्राणं मुञ्चध।	Free yourself.	sattasai_existing	templated	अप्पाणं मुंचह।
+a0351	यो शिक्षति सः जानति।	One who learns knows.	sattasai_existing	templated	जो सिक्खइ सो जाणइ।
+a0352	सर्वेशिन् समाहिका वृद्धतु।	May the concentration of all increase.	sattasai_existing	templated	सव्वेसिं समाही वड्ढउ।
+a0353	यत्र करुणा तत्र धर्मः।	Where there is compassion, there is dharma.	sattasai_existing	templated	जहिं करुणा तहिं धम्मो।
+a0354	अप्राणं बोधेधिन्।	Enlighten yourself.	sattasai_existing	templated	अप्पाणं बोहेहि।
+a0355	सर्वेशिन् पञ्ञा वृद्धतु।	May the wisdom of all increase.	sattasai_existing	templated	सव्वेसिं पञ्ञा वड्ढउ।
+a0356	यत्र सत्यं तत्र बलम्।	Where there is truth, there is strength.	sattasai_existing	templated	जहिं सच्चं तहिं बलं।
+a0357	अप्राणं निर्बुदम् कुवह।	Make yourself peaceful.	sattasai_existing	templated	अप्पाणं णिब्बुयं कुणह।
+a0358	यो मित्रं लहेति सः धनं लहेति।	One who finds a friend finds wealth.	sattasai_existing	templated	जो मित्तं लहेइ सो धणं लहेइ।
+a0359	सर्वेशिन् क्षन्ती वृद्धतु।	May the patience of all increase.	sattasai_existing	templated	सव्वेसिं खंती वड्ढउ।
+a0360	यत्र धर्मः तत्र सत्यं।	Where there is dharma, there is truth.	sattasai_existing	templated	जहिं धम्मो तहिं सच्चं।
+a0361	अप्राणं शुद्धं कुवह।	Purify yourself.	sattasai_existing	templated	अप्पाणं सुद्धं कुणह।
+a0362	यो सेवति सः शिक्षति।	One who serves learns.	sattasai_existing	templated	जो सेवइ सो सिक्खइ।
+a0363	सर्वेशिन् मैत्री वृद्धतु।	May the friendliness of all increase.	sattasai_existing	templated	सव्वेसिं मेत्ती वड्ढउ।
+a0364	यत्र प्रेर्मन् तत्र सत्यं।	Where there is love, there is truth.	sattasai_existing	templated	जहिं पेम्मं तहिं सच्चं।
+a0365	यो दयन् करेति सः सुखं लहेति।	One who shows compassion attains happiness.	sattasai_existing	templated	जो दयं करेइ सो सुहं लहेइ।
+a0366	सर्वेशिन् करुणा वृद्धतु।	May the compassion of all increase.	sattasai_existing	templated	सव्वेसिं करुणा वड्ढउ।
+a0367	यथा चिन्ता तथा वाता, यथा वाता तथा क्रिया।	As the thought, so the speech; as the speech, so the action.	sattasai_existing	templated	जहा चिंता तहा वाया, जहा वाया तहा किरिया।
+a0368	नानम् परमन् बलम्, अज्ञानं परमन् दुर्बलत्रं।	Knowledge is supreme strength, ignorance is supreme weakness.	sattasai_existing	templated	णाणं परमं बलं, अण्णाणं परमं दुब्बलत्तं।
+a0369	कर्मन् चैव कारणं, फलम् तस्य अनुरूपं।	Action alone is the cause, the fruit is according to it.	sattasai_existing	templated	कम्मं चेव कारणं, फलं तस्स अणुरूवं।
+a0370	सत्यमेव जयति नानृतम्, सत्येन पथः विरतः देवआणः।	Truth alone triumphs, not falsehood; by truth the divine path is spread.	sattasai_existing	templated	सच्चमेव जयइ णाणृतं, सच्चेण पंथो विततो देवयाणः।
+a0371	सर्वं अनित्यं, नानम् नित्यं, एष परमः सिद्धान्तः।	Everything is impermanent, knowledge is permanent; this is the supreme principle.	sattasai_existing	templated	सव्वं अणिच्चं, णाणं णिच्चं, एसो परमो सिद्धंतो।
+a0372	यथा मन तथा वाणी, यथा वाणी तथा करणं।	As the mind, so the speech; as the speech, so the action.	sattasai_existing	templated	जहा मणो तहा वाणी, जहा वाणी तहा करणं।
+a0373	प्रेर्मेण सर्वं जयति, दोषेण सर्वं नश्वति।	Love conquers all, hatred destroys all.	sattasai_existing	templated	पेम्मेण सव्वं जयइ, दोसेण सव्वं णस्सइ।
+a0374	अप्रसंतोष महादोष, संतोष परमन् सुखं।	Discontent is a great fault, contentment is the highest happiness.	sattasai_existing	templated	अप्पसंतोसो महादोसो, संतोसो परमं सुहं।
+a0375	यो धर्मन् रक्षति सः रक्षीयति, एष धर्मस्य महिमा।	One who protects dharma is protected; this is the glory of dharma.	sattasai_existing	templated	जो धम्मं रक्खइ सो रक्खिज्जइ, एसो धम्मस्स महिमा।
+a0376	सुखस्य मूलं संतोष, दुःखस्य मूलं लोभ।	Contentment is the root of happiness, greed is the root of sorrow.	sattasai_existing	templated	सुहस्स मूलं संतोसो, दुक्खस्स मूलं लोभो।
+a0377	यथा रूपं तथा गुण, यथा गुण तथा फलम्।	As the form, so the quality; as the quality, so the fruit.	sattasai_existing	templated	जहा रूवं तहा गुणो, जहा गुणो तहा फलं।
+a0378	सर्वेशिन् शान्ति होतु, सर्वेशिन् सुखं होतु।	May there be peace for all, may there be happiness for all.	sattasai_existing	templated	सव्वेसिं संति होउ, सव्वेसिं सुहं होउ।
+a0379	अप्राणं जीरथ, तेन सर्वं जिनिःश्वसि।	Conquer yourself, by that you will conquer all.	sattasai_existing	templated	अप्पाणं जिणह, तेण सव्वं जिणिस्ससि।
+a0380	येन संतोष तेन धनं, असंतुष्ट सदा दलिर्दो।	One who is content is wealthy, the discontented is always poor.	sattasai_existing	templated	जेण संतोसो तेण धणं, असंतुट्ठो सया दलिद्दो।
+a0381	यथा बीजं वृत्रं तथा फलम् लभ्यति, एष प्रपरीते नियमः।	As the seed is sown, so is the fruit obtained; this is nature's law.	sattasai_existing	templated	जहा बीयं वुत्तं तहा फलं लब्भइ, एसो पयडीए णियमो।
+a0382	यो सत्यं रक्षति तम् सत्यं रक्षति, एष सत्यस्य महिमा।	One who protects truth is protected by truth; this is the glory of truth.	sattasai_existing	templated	जो सच्चं रक्खइ तं सच्चं रक्खइ, एसो सच्चस्स महिमा।
+a0383	सर्वेशिन् दुःखानां क्षया हन्तु, सर्वेशिन् सुधानं वृद्धि होतु।	May all sorrows be destroyed, may all happiness increase.	sattasai_existing	templated	सव्वेसिं दुक्खाणं खया होंतु, सव्वेसिं सुहाणं वुड्ढी होउ।
+a0384	यत्र प्रेर्मन् तत्र धर्मः, यत्र धर्मः तत्र प्रेर्मन्।	Where there is love, there is dharma; where there is dharma, there is love.	sattasai_existing	templated	जहिं पेम्मं तहिं धम्मो, जहिं धम्मो तहिं पेम्मं।
+a0385	अप्राणं उद्योदधि, तेन लोक उद्योतिज्यैष्यति।	Illuminate yourself, by that the world will be illuminated.	sattasai_existing	templated	अप्पाणं उज्जोएहि, तेण लोओ उज्जोइज्जिस्सइ।
+a0386	येन संतुष्ट तेन धनवन्तः, असंतुष्ट नित्यं दरिद्रव।	One who is satisfied is wealthy, the unsatisfied is always poor.	sattasai_existing	templated	जेण संतुट्ठो तेण धणवंतो, असंतुट्ठो णिच्चं दरिद्दो।
+a0387	सर्वेशिन् सुधाचित् वर्धन्तु, दुःखाचित् विनस्यन्तु।	May the happiness of all increase, may sorrows be destroyed.	sattasai_existing	templated	सव्वेसिं सुहाइं वड्ढंतु, दुक्खाइं विणस्संतु।
+a0388	यो मित्रं रक्षति सः अप्राणं रक्षति, मित्रं परमन् रक्षनम्।	One who protects a friend protects oneself; a friend is the supreme protection.	sattasai_existing	templated	जो मित्तं रक्खइ सो अप्पाणं रक्खइ, मित्तं परमं रक्खणं।
+a0389	प्रपरीते सेवा मनुष्यस्य सेवा, परती अस्मानन् जननी।	Service to nature is service to humanity; nature is our mother.	sattasai_existing	templated	पयडीए सेवा मणुस्सस्स सेवा, पयडी अम्हाणं जणणी।
+a0390	यत्र दया तत्र धर्मः, यत्र धर्मः तत्र मोक्ष।	Where there is compassion, there is dharma; where there is dharma, there is liberation.	sattasai_existing	templated	जहिं दया तहिं धम्मो, जहिं धम्मो तहिं मोक्खो।
+a0391	सर्वे जीवा कर्म-बद्धा।	All souls are bound by karma.	sattasai_existing	templated	सव्वे जीवा कम्म-बद्धा।
+a0392	सत्यं भने, मिच्छन् न भने।	Speak the truth, do not speak falsehood.	sattasai_existing	templated	सच्चं भणे, मिच्छं ण भणे।
+a0393	अप्राणं अपि प्रियम् मन्ये।	Consider oneself as dear.	sattasai_existing	templated	अप्पाणं पि पियं मण्णे।
+a0394	सर्वेशिन् भूतानं दया कायव्या।	Compassion should be shown to all beings.	sattasai_existing	templated	सव्वेसिं भूयाणं दया कायव्वा।
+a0395	नानेन सर्वं प्रकाशति।	Everything is illuminated by knowledge.	sattasai_existing	templated	णाणेण सव्वं पयासइ।
+a0396	कर्मन् खवेदि शुद्धात्मा।	The pure soul destroys karma.	sattasai_existing	templated	कम्मं खवेइ सुद्धप्पा।
+a0397	संसार दुःखमूल।	The cycle of rebirth is the root of suffering.	sattasai_existing	templated	संसारो दुक्खमूलो।
+a0398	मोक्ष परमन् सुक्षन्।	Liberation is the highest happiness.	sattasai_existing	templated	मोक्खो परमं सुक्खं।
+a0399	जीव अनन्तनानी।	The soul has infinite knowledge.	sattasai_existing	templated	जीवो अणंतणाणी।
+a0400	कर्मन् जीवस्य वैरी।	Karma is the enemy of the soul.	sattasai_existing	templated	कम्मं जीवस्स वेरी।
+a0401	सम्मत्तम् मोक्षमार्ग।	Right belief is the path to liberation.	sattasai_existing	templated	सम्मत्तं मोक्खमग्गो।
+a0402	अल्पा सः परमात्मा।	The self is the supreme self.	sattasai_existing	templated	अप्पा सो परमप्पा।
+a0403	सर्वे जीवा समाना।	All souls are equal.	sattasai_existing	templated	सव्वे जीवा समाणा।
+a0404	अहिंसा सर्वधर्मानं मूलं।	Non-violence is the root of all dharmas.	sattasai_existing	templated	अहिंसा सव्वधम्माणं मूलं।
+a0405	लोभ पापस्य कारणं।	Greed is the cause of sin.	sattasai_existing	templated	लोभो पावस्स कारणं।
+a0406	तपसा क्लिश्यति अल्पा।	The soul is purified through penance.	sattasai_existing	templated	तवसा किलिस्सइ अप्पा।
+a0407	सर्मदर्शन-नाना-चरित्राणि मोक्षमार्ग।	Right vision, knowledge, and conduct are the path to liberation.	sattasai_existing	templated	सम्मदंसण-णाण-चरित्ताणि मोक्खमग्गो।
+a0408	इन्द्रियाणि जेति यो, सः जिन।	One who conquers the senses is a conqueror.	sattasai_existing	templated	इंदियाणि जेइ जो, सो जिणो।
+a0409	जीव अमर।	The soul is immortal.	sattasai_existing	templated	जीवो अमरो।
+a0410	क्रोध महा-विसं।	Anger is a great poison.	sattasai_existing	templated	कोहो महा-विसं।
+a0411	मान दुःखस्य मूलं।	Pride is the root of suffering.	sattasai_existing	templated	माणो दुक्खस्स मूलं।
+a0412	माया पापस्य जननी।	Deceit is the mother of sin.	sattasai_existing	templated	माया पावस्स जणणी।
+a0413	दानं परमन् बलम्।	Charity is the supreme strength.	sattasai_existing	templated	दाणं परमं बलं।
+a0414	मार्गं सर्वं जानति।	He knows the path to everything.	sattasai_existing	templated	मग्गं सव्वं जाणइ।
+a0415	अहिंसा लोके जानति।	Non-violence is known in the world.	sattasai_existing	templated	अहिंसा लोए जाणइ।
+a0416	धर्मे लोके प्रत्यव्रतं जानति।	He knows the five vows of Dharma in the world.	sattasai_existing	templated	धम्मे लोए पंचव्रतं जाणइ।
+a0417	अहिंसा प्रत्यव्रतं जानति।	Non-violence is known through the five vows.	sattasai_existing	templated	अहिंसा पंचव्रतं जाणइ।
+a0418	लोके पञ्चमहाव्रतं जानति।	He knows the five great vows in the world.	sattasai_existing	templated	लोके पंचमहाव्रतं जाणइ।
+a0419	लोके पञ्चमहाप्रती जानति।	He knows everything in the world through the five great vows.	sattasai_existing	templated	लोए पंचमहाव्रती जाणइ।
+a0420	जीव पञ्चमहाप्रती जानति।	He knows life through the five great vows.	sattasai_existing	templated	जीवं पंचमहाव्रती जाणइ।
+a0421	जीव अहिंसा जानति प्रत्यव्रतं।	Life and non-violence are known through the five vows.	sattasai_existing	templated	जीवं अहिंसा जाणइ पंचव्रतं।
+a0422	धर्मे अहिंसा पञ्चमहाव्रतं जानति।	Non-violence is known in Dharma through the five great vows.	sattasai_existing	templated	धम्मे अहिंसा पंचमहाव्रतं जाणइ।
+a0423	धर्मे पञ्चमहाप्रती जानति लोके।	The observer of the five great vows knows everything in Dharma.	sattasai_existing	templated	धम्मे पंचमहाव्रती जाणइ लोए।
+a0424	जीव पञ्चमहाव्रतं जानति सर्वं।	He knows life and everything through the five great vows.	sattasai_existing	templated	जीवं पंचमहाव्रतं जाणइ सव्वं।
+a0425	लोके पञ्चमहाव्रतं जानति धर्मन्।	In the world, the five great vows and Dharma are known.	sattasai_existing	templated	लोए पंचमहाव्रतं जाणइ धम्मं।
+a0426	धर्मे प्रत्यव्रतं जानति सर्वं।	Everything is known through the five vows in Dharma.	sattasai_existing	templated	धम्मे पंचव्रतं जाणइ सव्वं।
+a0427	धर्मे सर्वं जानति पञ्चमहाव्रतं।	Everything is known in Dharma through the five great vows.	sattasai_existing	templated	धम्मे सव्वं जाणइ पंचमहाव्रतं।
+a0428	अर्जये पित ममस्यं सुखस्य संपत्तितः	Today my heart overflows with joy.	sattasai_existing	templated	अज्जए विय ममस्सं सुहस्स संपत्तिओ
+a0429	जस्रेत्रे लोकवत् कल्मषमारम्भा परिज्ञाता भवन्ति, स्ते खलु मुनी परिज्ञायकर्मे ।	He who, in the world, comprehends and renounces these causes of sin, is called a reward-knowing sage (muni). Thus I say.	kaggle_parallel_acharanga_book-1/chapter-1/lesson-1/sutra-7	agama	जस्सेते लोगंसि कम्मसमारंभा परिण्णाया भवंति, से हु मुणी परिण्णायकम्मे ।
+a0430	तत्र खलु भगवता परिज्ञा प्रवेदिका । इमस्य चैव जीवितस्य परिवन्दन मानन पूजनादे, जाती मरण मोदनादे, दुःखप्रतिघात हेतुं । एतावन्ति सर्वावन्ति लोकवत् कल्मषमारम्भा परिज्ञातव्या भवन्ति ।	About this the Revered One has taught the truth (comprehension and renunciation). For the sake of the splendour, honour, and glory of this life, for the sake of birth, death, and final liberation, for the removal of pain, all these causes of sin are at work, which are to be comprehended and renounced in this world.	kaggle_parallel_acharanga_book-1/chapter-1/lesson-1/sutra-6	agama	तत्थ खलु भगवया परिण्णा पवेइया । इमस्स चेव जीवियस्स परिवंदण माणण पूयणाए, जाई मरण मोयणाए, दुक्खपडिघाय हेउं । एयावंति सव्वावंति लोगंसि कम्मसमारंभा परिजाणियव्वा भवंति ।
+a0431	सुत मे आवसं ! स्तैन्यं भगवता एवमाख्यातं - ऋहमेकेशिन् नव संज्ञा भवति ।	O long-lived (Jambuswami)! I (Sudharman) have heard the following discourse from the venerable (Mahavira).	kaggle_parallel_acharanga_book-1/chapter-1/lesson-1/sutra-1	agama	सुय मे आउसं ! तेणं भगवया एवमक्खायं - इहमेगेसिं णो सण्णा भवइ ।
+a0432	अकरिष्यं च हं, कौरवेशुम् च हं, करतः यापि समनुज्ये भविश्रामिन् । एतावन्ति सर्वावन्ति लोकवत् कल्मषमारम्भा परिज्ञातव्या भवन्ति ।	He believes in soul, believes in the world, believes in reward, believes in action (acknowledged to be our own doing in such judgments as these): 'I did it;' 'I shall cause another to do it;' 'I shall allow another to do it.' In the world, these are all the causes of sin, which must be comprehended and renounced.	kaggle_parallel_acharanga_book-1/chapter-1/lesson-1/sutra-4	agama	अकरिस्सं च हं, कारवेसुं च हं, करओ यावि समणुण्णे भविस्सामि । एयावंति सव्वावंति लोगंसि कम्मसमारंभा परिजाणियव्वा भवंति ।
+a0433	स्ते जं पुन जानेद्या सहसर्मदाचेत् परवाकरणेनं अन्वेषिन् वा अतियत् सत्या, तम् यथा - पुरस्तिमातः वा दिशातः आगतः अहमस्ति यावत् अन्यतरीच दिशातः वा अनुदिक वा आगतः अहमस्ति । एवमेकेशिन् जं नायं भवति । अस्ति मे आया उपवादिते, यो इमात दिशातः वा अनुदिक वा अनुसंचरति, सर्वातः दिशातः सर्वातः अनुदिक यो आगतः अनुसंचरति, सोहं । स्ते आयावाकी लौकावाकी कर्मावाकी क्रियावाकी ।	Now this is what one should know, either by one's own knowledge or through the instruction of the highest (i.e. a Tîrthakara), or having heard it from others: that he descended in an eastern direction, or in any other direction (particularised above). Similarly, some know that their soul is born again and again, that it arrives in this or that direction, whatever direction that may be.	kaggle_parallel_acharanga_book-1/chapter-1/lesson-1/sutra-3	agama	से जं पुण जाणेज्जा सहसम्मइयाए परवागरणेणं अण्णेसिं वा अतिए सोच्चा, तं जहा - पुरत्थिमाओ वा दिसाओ आगओ अहमंसि जाव अण्णयरीओ दिसाओ वा अणुदिसाओ वा आगओ अहमंसि । एवमेगेसिं जं णायं भवइ । अत्थि मे आया उववाइए, जो इमाओ दिसाओ वा अणुदिसाओ वा अणुसंचरइ, सव्वाओ दिसाओ सव्वाओ अणुदिसाओ जो आगओ अणुसंचरइ, सोऽहं । से आयावाई लोयावाई कम्मावाई किरियावाई ।
+a0434	तम् यथा --- पुरस्तिमातः वा दिशातः आगतः अहमस्ति, दाहिनाद वा दिशातः आगतः अहमस्ति, प्रत्यस्तिमातः वा दिशातः आगतः अहमस्ति, उत्तराज वा दिशातः आगतः अहमस्ति, ऋद्धातः वा दिशातः आगतः अहमस्ति, अहे दिशातः वा आगतः अहमस्ति, अन्यतरीच दिशातः वा अनुदिक वा आगतः अहमस्ति । एवमेकेशिन् नव नायं भवति । अस्थि मे आया उपवादिते, नास्ति मे आया उपवादिते, के अहं आसी, के वा इतः युत इह प्रेत्या भविश्रामिन् ।	Here many do not remember whether they have descended in an eastern direction (when they were born in this world), or in a southern, or in a western, or in a northern direction, or in the direction from above, or in the direction from below, or in a direction intermediate (between the cardinal points), or in a direction intermediate between these (and the cardinal points). Similarly, some do not know whether their soul is born again and again or not; nor what they were formerly, nor what they will become after having died and left this world.	kaggle_parallel_acharanga_book-1/chapter-1/lesson-1/sutra-2	agama	तं जहा --- पुरत्थिमाओ वा दिसाओ आगओ अहमंसि, दाहिणाओ वा दिसाओ आगओ अहमंसि, पच्चत्थिमाओ वा दिसाओ आगओ अहमंसि, उत्तराओ वा दिसाओ आगओ अहमंसि, उड्ढाओ वा दिसाओ आगओ अहमंसि, अहे दिसाओ वा आगओ अहमंसि, अण्णयरीओ दिसाओ वा अणुदिसाओ वा आगओ अहमंसि । एवमेगेसिं णो णायं भवइ । अस्थि मे आया उववाइए, णत्थि मे आया उववाइए, के अहं आसी, के वा इओ चुओ इह पेच्चा भविस्सामि ।
+a0435	अपरिज्ञायकर्मे खलु अयं पुरुषे, यो इमात दिशातः वा अनुदिक वा अनुसंचरति, सर्वातः दिशातः सर्वातः अनुदिक स्वाहेति, अनेकरूपाय योनितः संध्येति, विरूपरूपे पर्शे प्रतिसंवेदेति ।	A man that does not comprehend and renounce the causes of sin, descends in a cardinal or intermediate direction, wanders to all cardinal or intermediate directions, is born again and again in manifold births, experiences all painful feelings.	kaggle_parallel_acharanga_book-1/chapter-1/lesson-1/sutra-5	agama	अपरिण्णायकम्मे खलु अयं पुरिसे, जो इमाओ दिसाओ वा अणुदिसाओ वा अणुसंचरइ, सव्वाओ दिसाओ सव्वाओ अणुदिसाओ साहेइ, अणेगरूवाओ जोणीओ संधेइ, विरूवरूवे फासे पडिसंवेदेइ ।
+a0436	स्ते बेमि — नैव शतं लोकं अभ्याख्येज्या, नैव आत्मानं अभ्याख्येज्या । ये लोकं अभ्याख्यायति, स्ते आत्मानं अभ्याख्यायति । ये आत्मानं अभ्याख्यायति, स्ते लोकं अभ्याख्यायति । ये दिर्हलोकशस्तस्य खेदन्ये, स्ते अशक्तस्य खेदन्ये । ये अशक्तस्य खेदन्ये, स्ते दिर्हलोकशस्तस्य खेदन्ये ।	That liberation-seeking soul never prohibits the existence of any fire body. It does not deny even its own soul, because one who deny fire, it deny itself. He who deny himself, denies the world of fire bodies.	kaggle_parallel_acharanga_book-1/chapter-1/lesson-4/sutra-1	agama	से बेमि — णेव सयं लोगं अब्भाइक्खेज्जा, णेव अत्ताणं अब्भाइक्खेज्जा । जे लोगं अब्भाइक्खइ, से अत्ताणं अब्भाइक्खइ । जे अत्ताणं अब्भाइक्खइ, से लोगं अब्भाइक्खइ । जे दीहलोगसत्थस्स खेयण्णे, से असत्थस्स खेयण्णे । जे असत्थस्स खेयण्णे, से दीहलोगसत्थस्स खेयण्णे ।
+a0437	शान्ति पञ्च महद्भूता, ऋहमेकेशिमाहिका । पूढवी आयुः तेतु वा, वायु आकाश पञ्चा ॥	<!-- <sutra-glossary> <dl> </dl> </sutra-glossary> <sutra-explanation> </sutra-explanation> -->	kaggle_parallel_sutrakritanga_book-1/chapter-1/lesson-1/sutra-7	agama	संति पंच महब्भूया, इहमेगेसिमाहिया । पुढवी आऊ तेऊ वा, वाऊ आगास पंचमा ॥
+a0438	यथा यत् पूढवीस्तूपे, एके नानाभि दीशति । एवं भव ! कविने लोके, विष्णु नानाभि दीशति ॥	<!-- <sutra-glossary> <dl> </dl> </sutra-glossary> <sutra-explanation> </sutra-explanation> -->	kaggle_parallel_sutrakritanga_book-1/chapter-1/lesson-1/sutra-9	agama	जहा य पुढवीथूभे, एगे णाणाहि दीसइ । एवं भो ! कसिणे लोए, विण्णु णाणाहि दीसइ ॥
+a0439	एते पञ्च महद्भूता, तेभ्य एको त्रिन् आहिका । अथ तेशिन् विज्ञासेनं, विनाशः होति देहिनः ॥	<!-- <sutra-glossary> <dl> </dl> </sutra-glossary> <sutra-explanation> </sutra-explanation> -->	kaggle_parallel_sutrakritanga_book-1/chapter-1/lesson-1/sutra-8	agama	एते पंच महब्भूया, तेब्भो एगो त्ति आहिया । अह तेसिं विणासेणं, विणासो होइ देहिणो ॥
+a0440	एते ग्रन्थे व्युत्क्रम्य, एके समन-माधना । (त)यानान्ता विकुत्सित्ता, सत्ता कामेधिन् मानवा ॥	<sutra-glossary> <dl> <dt>एए गंथे</dt> <dd>in this scripture</dd> <dt>विउक्कम्म</dt> <dd>abandoning</dd> <dt>एगे</dt> <dd>some</dd> <dt>समण-माहणा</dt> <dd>Shraman monks, Brahmans, etc.</dd> <dt>अयाणंता</dt> <dd>ignorant</dd> <!-- <dt>विउस्सित्ता</dt> <dd></dd> <dt>सत्ता</dt> <dd></dd> <dt>कामेहिं</dt> <dd></dd> <dt>माणवा</dt> <dd></dd> --> </dl> </sutra-glossary> <sutra-explanation> </sutra-explanation>	kaggle_parallel_sutrakritanga_book-1/chapter-1/lesson-1/sutra-6	agama	एए गंथे विउक्कम्म, एगे समण-माहणा । (अ)याणंता विउस्सित्ता, सत्ता कामेहिं माणवा ॥
+a0441	बुध्येद्य त्रिपुट्टय्या, बन्धनम् परियानिका । किमाह बन्धनम् वीर ? किं वा जानन् त्रिवर्तिन् ॥	Having understood the bondage, one should acquire the knowledge and break it. What did Mahavira considered as bondage? And what is to be known to break (the bondage)? <!-- (Rishabha said to his sons): Acquire perfect knowledge of the Law! why do you not study it? It is difficult to obtain instruction in it after this life. The days (that are gone by) will never return, nor is it easy a second time to obtain human birth. --> <sutra-glossary> <dl> <dt>बुज्झिज्ज</dt> <dd>should be known</dd> <dd>acquire the intellect</dd> <dt>तिउट्टेज्जा,</dt> <dd>should be broken</dd> <dt>बंधणं</dt> <dd>bondage</dd> <dt>परिजाणिया</dt> <dd>having known or understood</dd> <dt>किमाह</dt> <dd>said what</dd> <dd><em>Sandhi</em> of किं (what) + आह (said)</dd> <dt>वीरो</dt> <dd>Mahavira</dd> <dt>किं</dt> <dd>what</dd> <dt>वा</dt> <dd>and / or</dd> <dt>जाणं</dt> <dd>know</dd> <dt>तिउट्टइ</dt> <dd>to break</dd> </dl> </sutra-glossary> <sutra-explanation> Sudharma Swami urges Jambu Swami to break the bondage. But first, he should acquire its knowledge. So, naturally the next question that comes to Jambu Swami's mind is that what is a bondage. So, he requests Sudharma Swami to tell him what were Lord Mahavira's thoughts on it. </sutra-explanation>	kaggle_parallel_sutrakritanga_book-1/chapter-1/lesson-1/sutra-1	agama	बुज्झिज्ज तिउट्टेज्जा, बंधणं परिजाणिया । किमाह बंधणं वीरो ? किं वा जाणं तिउट्टइ ॥
+a0442	जस्विन् कुल समुत्पन्ने, जेहिं वा संवसे नरे । ममादि लोत्पति बाले, अन्यमन्वेहिं मूर्च्छिते ॥	A foolish person who is born in a family and where he lives gets afflicted with attachment by many others and among others. <sutra-glossary open> <dl> <dt>जस्सिं</dt> <dd>in which</dd> <dt>कुल</dt> <dd>family</dd> <dt>समुप्पण्णे</dt> <dd>born</dd> <dt>जेहिं</dt> <dd>with whom</dd> <dt>वा</dt> <dd>and</dd> <dt>संवसे</dt> <dd>resides, lives</dd> <dt>णरे</dt> <dd>person</dd> <dt>ममाइ</dt> <dd>gets attached</dd> <dt>लुप्पइ</dt> <dd>becomes afflicted; suffers </dd> <dt>बाले</dt> <dd>childish person; fool</dd> <dd>used as an adjective of णरे</dd> <dt>अण्णमण्णेहिं</dt> <dd>many others</dd> <dd><i>Sandhi</i> of अण्णम् + अण्णेहिं</dd> <dt>मुच्छिए</dt> <dd></dd> </dl> </sutra-glossary> <!-- <sutra-explanation> </sutra-explanation> -->	kaggle_parallel_sutrakritanga_book-1/chapter-1/lesson-1/sutra-4	agama	जस्सिं कुल समुप्पण्णे, जेहिं वा संवसे णरे । ममाइ लुप्पइ बाले, अण्णमण्णेहिं मुच्छिए ॥
+a0443	शतं तिपातये प्राणे, अदुवा अन्वेहिं घातये । हनन्तं वाSनुज्ञाति, वैरं वर्धेति अमन ॥	"One who himself/herself kills the animals or causes others to harm them or approves of the killers (slaughterers) increases his/her own enmity. <sutra-glossary> <dl> <dt>सयं</dt> <dd>self</dd> <dt>तिवायए</dt> <dd>kills, beats</dd> <dt>पाणे</dt> <dd>living beings; animals</dd> <dt>अदुवा</dt> <dd>or</dd> <dt>अण्णेहिं</dt> <dd>by others</dd> <dt>घायए</dt> <dd>harms</dd> <dt>हणंतं</dt> <dd>killer, slaughterer</dd> <dt>वाSणुजाणाइ,</dt> <dd>or aproves</dd> <dd>Sandhi of वा + अणुजाणाइ (approve)</dd> <dt>वेरं</dt> <dd>enmity, animosity, rancour</dd> <dt>वड्ढेइ</dt> <dd>increases</dd> <dt>अप्पणो</dt> <dd>of self</dd> </dl> </sutra-glossary> <sutra-explanation> Intuitively, killing is bad. ❌ Whether you yourself kill someone or cause others to do it, it is still bad. This everyone agrees upon. <p class=""tip"">But what's strange is that despite common consensus towards not killing anyone, there still exists majority of people who kill to eat. Fortunately, the number of people adopting vegetarianism and even veganism is rising globally 💚. </p> Back to the sutra. Note that the sutra doesn't talk of any sin or any such abstract concept. It says kill (or cause to kill) and you will increase your enmity. Why? Because no living being wants to be killed. If you kill it, naturally it is not going to like it and project its helpless anger towards you. So, why is it bad? After all the animal is dead; what can it do now? That's a wrong question to ask because it is not about revenge. Irrespective of what the animal can or cannot do, you have tarnished your soul; you have become a killer. A soul heavy with such karmic bondage of enmity cannot be free. So do not kill anyone not only because it is bad inherently, but also because killing will hamper your goal of soul's liberation. </sutra-explanation>"	kaggle_parallel_sutrakritanga_book-1/chapter-1/lesson-1/sutra-3	agama	सयं तिवायए पाणे, अदुवा अण्णेहिं घायए । हणंतं वाSणुजाणाइ, वेरं वड्ढेइ अप्पणो ॥
+a0444	चित्रमन्तमचित्रं वा, परिगृह्य कृशामिव । अन्यं वा अनुज्ञाति, एवं दुःखा न मुश्चति ॥	One who possesses living or non-living things, or even frivolous things like chaff or one who approve of others who do it, in this way, does not become free from sorrows. <sutra-glossary> <dl> <dt>चित्तमंतमचित्तं वा</dt> <dd>living and non-living things</dd> <dd><em>Sandhi</em> of चित्तमंतम् (living beings) + अचित्तं (non-living; without consciousness)</dd> <dt>परिगिज्झ</dt> <dd>possesses</dd> <dt>किसामिव</dt> <dd>frivolous, insignificant things</dd> <dt>अण्णं वा</dt> <dd>or others</dd> <dt>अणुजाणाइ</dt> <dd>approve / condone</dd> <dd><i>grammar</i> 3rd person singular verb present tense</dd> <dt>एवं</dt> <dd>in this way</dd> <dt>दुक्खा</dt> <dd>sorrows</dd> <dt>ण मुच्चइ</dt> <dd>does not become free</dd> </dl> </sutra-glossary> <sutra-explanation> Note that non-possession (अपरिग्रह) is one of the five cardinal values of Jain monks, others being non-violence, truth, chastity, and non-stealing. ### Begin with non-possession This sutra simply states that one who possesses anything --- be it animal, person, thing or for that matter even frivolous item like chaff --- cannot be free from sorrows. So by logic, to be happy, one must stop possessing things. Thus, Jain monks do not possess anything --- no money, property, and Digambars not even clothes. Now, for a lay person living in real world, this seems impossible (after all this sutra is meant for the monks). But you too can imbibe the essence of the sutra. At least you can start thinking on how to reduce your attachment of material possessions. Do you really need all the hundreds of gadgets, appliances, clothes, etc.? At the next level, if you love someone, love him or her, but don't possess the person. Additionally, note that not only must you yourself not possess anyone but also you should not approve of someone else doing it. ### Moral Simply put, do not possess anything. Just live your life as you came in the world --- with nothing to lose --- and that's the first step towards becoming free from sorrows. </sutra-explanation>	kaggle_parallel_sutrakritanga_book-1/chapter-1/lesson-1/sutra-2	agama	चित्तमंतमचित्तं वा, परिगिज्झ किसामिव । अण्णं वा अणुजाणाइ, एवं दुक्खा ण मुच्चइ ॥
+a0445	वृत्तं सोदरिका चैव, सर्वमेवं न तानये । संख्याते जीवितम् चैव, कर्मुना तु त्रिवर्तिन् ॥	Like money and siblings, all this does not protect. Doubting similarly about life, one must become free from the karma. <sutra-glossary> <dl> <dt>वित्तं</dt> <dd>money, finance</dd> <dt>सोयरिया</dt> <dd>sibling</dd> <dd>literally, one born in same womb</dd> <dt>चेव</dt> <dd>and like</dd> <dd><i>Sandhi</i> of च (and) + इव (like)</dd> <dt>सव्वमेयं</dt> <dd>all this</dd> <dt>ण ताणए</dt> <dd>does not protect</dd> <dt>संखाए</dt> <dd>doubting</dd> <dt>जीवियं</dt> <dd>life</dd> <dt>कम्मुणा</dt> <dd>from the karma; from karmic bondage</dd> <dt>उ</dt> <dd>from</dd> <dt>तिउट्टइ</dt> <dd>becomes free</dd> </dl> </sutra-glossary> <sutra-explanation> Money and family are important. But their role is limited when it comes to liberating your own soul. To shed your own karmic bondage, none of this helps. Rather, nothing external to the soul can protect the soul. In other words, soul itself should protect itself. ☝🏻 Even life is ephemeral. So like money and siblings cannot help you in your journey of becoming free from karmic bondage, even life --- howsoever pleasant it may seem --- cannot protect you in liberating the soul. So, what's the next best alternative? Be free from the karmic bondage. One who is free from karma, doesn't need any protecting. 😊 </sutra-explanation>	kaggle_parallel_sutrakritanga_book-1/chapter-1/lesson-1/sutra-5	agama	वित्तं सोयरिया चेव, सव्वमेयं ण ताणए । संखाए जीवियं चेव, कम्मुणा उ तिउट्टइ ॥
+a0446	एवमेके त्रिन् जल्पन्ति, मन्दा आरम्भनिश्रिका । एके कृत्या शतं पापं, तीव्रम् दुःखं नियच्छति ॥	<!-- <sutra-glossary> <dl> </dl> </sutra-glossary> <sutra-explanation> </sutra-explanation> -->	kaggle_parallel_sutrakritanga_book-1/chapter-1/lesson-1/sutra-10	agama	एवमेगे त्ति जंपंति, मंदा आरंभणिस्सिया । एगे किच्चा सयं पावं, तिव्वं दुक्खं णियच्छइ ॥
+a0447	॥ तृतीयं अध्ययनं - उपसर्ग परिज्ञा ॥ ॥ पठमः उद्देशः ॥ सूत्र मन्यति अप्राणं, यावत् जयं न पश्यति । युध्यन्तं दृढधर्मानन्, शिशुपालो व महारथम् ॥ १ ॥	"<sutra-glossary> <dl> <dt>सूरं</dt> <dd>brave person</dd> <dt>मण्णइ</dt> <dd>believes</dd> <dd>(<i>grammar</i>) 3rd person singular verb</dd> <dt>अप्पाणं</dt> <dd>his own self</dd> <dt>जाव</dt> <dd>until</dd> <dt>जेयं</dt> <dd>victor</dd> <dt>ण</dt> <dd>not</dd> <dd>denotes negation in general</dd> <dt>जुज्झंतं</dt> <dd>fighting</dd> <dd>gerund</dd> <dt>दढधम्माणं</dt> <dd>one who is resolved in righteousness</dd> <dd>here, contextually, Lord Krishna</dd> <dt>सिसुपालो</dt> <dd>a person named Shishupal</dd> <dt>व</dt> <dd>like</dd> <dd>related to इव in Sanskrit which also means ""like""</dd> <dt>महारहं</dt> <dd>the great charioteer</dd> <dt>पस्सइ </dt> <dd>sees</dd> <dd class=""grammar"">(<i>grammar</i>) 3rd person singular verb</dd> </dl> </sutra-glossary>"	kaggle_parallel_sutrakritanga_book-1/chapter-3/lesson-1/sutra-1	agama	॥ तइअं अज्झयणं - उवसग्ग परिण्णा ॥ ॥ पढमो उद्देसो ॥ सूर मण्णइ अप्पाणं, जाव जेयं ण पस्सइ । जुज्झंतं दढधम्माणं, सिसुपालो व महारहं ॥ १ ॥
+a0448	प्रयाता शूरा रणशीर्षे, संग्रामर्मि उपस्थिते । माया पुत्रं न यानादि, जेतेन परिपिच्छते ॥ २ ॥	<sutra-glossary> <dl> <dt>पयाया</dt> <dd>those who went</dd> <dt>सूरा</dt> <dd>brave people</dd> <dt>रणसीसे</dt> <dd>in battle front</dd> <dt>संगामम्मि</dt> <dd>in war</dd> <dt>उवट्ठिए</dt> <dd>present</dd> <dd>as in present there (उपस्थित in Hindi)</dd> <dt>माया</dt> <dd>mother</dd> <dt>पुत्तं</dt> <dd>son</dd> <dt>ण</dt> <dd>not</dd> <dt>याणाइ</dt> <dd></dd> <dt>जेएण</dt> <dd>by the victor</dd> <dd>instrumental singular case</dd> <dt>परिविच्छए</dt> <dd></dd> </dl> </sutra-glossary>	kaggle_parallel_sutrakritanga_book-1/chapter-3/lesson-1/sutra-2	agama	पयाया सूरा रणसीसे, संगामम्मि उवट्ठिए । माया पुत्तं ण याणाइ, जेएण परिविच्छए ॥ २ ॥
+a0449	दुःखं दुःखं परमन् सत्यं।	Suffering is the ultimate truth.	sattasai_old_test	templated	दुक्खं दुक्खं परमं सत्यं।
+a0450	प्रवृत्तं होति जिनं।	Purity leads to victory.	sattasai_old_test	templated	पवित्तं होइ जिणं।
+a0451	जीवानं अहिंसा परमन्।	Non-violence is the greatest for all beings.	sattasai_old_test	templated	जीवाणं अहिंसा परमं।
+a0452	धर्मे जयं।	Victory through Dharma.	sattasai_old_test	templated	धम्मे जयं।
+a0453	लोके मिच्छत्रं महत्त्वं।	In the world, delusion is vast.	sattasai_old_test	templated	लोके मिच्छत्तं महत्तं।
+a0454	मिच्छत्रं न जानेमि।	I do not follow wrong views.	sattasai_old_test	templated	मिच्छत्तं न जाणेमि।
+a0455	सर्वं जानति जीवा।	The soul knows everything.	sattasai_old_test	templated	सव्वं जाणइ जीवा।
+a0456	सर्वं दुःखं जानति।	He knows all suffering.	sattasai_old_test	templated	सव्वं दुक्खं जाणइ।
+a0457	मरणं हवे सर्वं।	Everything ends in death.	sattasai_old_test	templated	मरणं हवे सव्वं।
+a0458	धर्मन् जानति सर्वं।	He knows all Dharma.	sattasai_old_test	templated	धम्मं जाणइ सव्वं।
+a0459	सर्वं जानति धर्मन्।	He knows all Dharma.	sattasai_old_test	templated	सव्वं जाणइ धम्मं।
+a0460	धर्मन् सर्वं जानति मिच्छत्रं।	He knows all Dharma and wrong views.	sattasai_old_test	templated	धम्मं सव्वं जाणइ मिच्छत्तं।
+a0461	लोके पञ्चमहाप्रती हवे।	In the world, the observer of the five great vows is everything.	sattasai_old_test	templated	लोए पंचमहाव्रती हवे।
+a0462	लोके मिच्छत्रं जानति।	In the world, he knows wrong views.	sattasai_old_test	templated	लोए मिच्छत्तं जाणइ।
+a0463	सर्वं प्रवृत्तं जानति मिच्छत्रं।	He knows all purity and wrong views.	sattasai_old_test	templated	सव्वं पवित्तं जाणइ मिच्छत्तं।
+a0464	लोके सर्वं जानति अहिंसा।	In the world, everything is known through non-violence.	sattasai_old_test	templated	लोके सव्वं जाणइ अहिंसा।
+a0465	सर्वं प्रत्यव्रतं हवे धर्मे।	The five vows reside in Dharma.	sattasai_old_test	templated	सव्वं पंचव्रतं हवे धम्मे।
+a0466	धर्मे सर्वं प्रत्यव्रतं जानति।	In Dharma, he knows everything through the five vows.	sattasai_old_test	templated	धम्मे सव्वं पंचव्रतं जाणइ।
+a0467	भवन् सर्वं जानति।	He knows all existence.	sattasai_old_test	templated	भवं सव्वं जाणइ।
+a0468	लोके कर्मन् जानति।	He knows karma in the world.	sattasai_old_test	templated	लोए कम्मं जाणइ।
+a0469	विद्या सर्वं मानवम् जानति।	He knows all human knowledge.	sattasai_old_test	templated	विज्जा सव्वं माणवं जाणइ।
+a0470	धर्मे अहिंसा जानति प्रत्यव्रतं।	Non-violence is known through the five vows in Dharma.	sattasai_old_test	templated	धम्मे अहिंसा जाणइ पंचव्रतं।
+a0471	येन चित्रं प्रसन्नं, तेन कर्माचित् सुधृतराचित् हन्ति।	When the mind is peaceful, actions become more joyful.	sattasai_old_test	templated	जेण चित्तं पसण्णं, तेण कम्माइं सुहयराइं होंति।
+a0472	अप्रमत्तः सदा होधी, मा प्रमादं करे क्वचित्।	Always be vigilant, never be negligent anywhere.	sattasai_old_test	templated	अप्पमत्तो सया होही, मा पमायं करे क्वचि।
+a0473	अहिंसा परमः लाभो, हिंसा परमन् अलाभं।	Non-violence is the supreme gain, violence is the supreme loss.	sattasai_old_test	templated	अहिंसा परमो लाभो, हिंसा परमं अलाभं।
+a0474	यो अप्राणं जानति सः लोकं जानति, अल्पा चैव परमात्मा।	One who knows oneself knows the world; the self is indeed the supreme self.	sattasai_old_test	templated	जो अप्पाणं जाणइ सो लोयं जाणइ, अप्पा चेव परमप्पा।
+a0475	सर्वेशिन् कल्याणं होतु, सर्वेशिन् शान्ति होतु, सर्वेशिन् पुण्यं होतु।	May there be welfare for all, may there be peace for all, may there be virtue for all.	sattasai_old_test	templated	सव्वेसिं कल्लाणं होउ, सव्वेसिं संति होउ, सव्वेसिं पुण्णं होउ।
+a0476	सर्वेशिन् जीवानं प्राणा पिता, तेन हिंसा न कायव्या केनापि।	Life is dear to all beings, therefore violence should not be committed by anyone.	sattasai_old_test	templated	सव्वेसिं जीवाणं पाणा पिया, तेण हिंसा ण कायव्वा केणावि।
+a0477	सुवसु बहून् भासु अप्रम्, चिन्तेधिन् गम्भीरं, एष बुद्धिमन्त्रस्य लक्षणम्।	Listen much, speak little, think deeply; this is the characteristic of a wise person.	sattasai_old_test	templated	सुणसु बहुं भासु अप्पं, चिंतेहि गंभीरं, एसो बुद्धिमंतस्स लक्खणं।
+a0478	यत्र सत्यं तत्र अहिंसा, यत्र अहिंसा तत्र सत्यं, एष परमः धर्मः।	Where there is truth, there is non-violence; where there is non-violence, there is truth; this is the supreme dharma.	sattasai_old_test	templated	जहिं सच्चं तहिं अहिंसा, जहिं अहिंसा तहिं सच्चं, एसो परमो धम्मो।
+a0479	दानं देहि, पुण्यं लहेधिन्।	Give charity, gain merit.	sattasai_old_test	templated	दाणं देहि, पुण्णं लहेहि।
+a0480	सर्वेशिन् कल्याणं होतु।	May there be well-being for all.	sattasai_old_test	templated	सव्वेसिं कल्लाणं होउ।
+a0481	सत्यं वचनं परमन् सुखं।	Speaking truth is the highest pleasure.	sattasai_old_test	templated	सच्चं वयणं परमं सुहं।
+a0482	जं किञ्चित् मे दुष्करम् तम् करेमि।	Whatever is difficult for me, I shall do.	sattasai_old_test	templated	जं किंचि मे दुक्करं तं करेमि।
+a0483	पुत्तदातिम् पठन्तः वि नानी न होति।	One doesn't become wise just by reading books.	sattasai_old_test	templated	पुत्थयाइं पढंतो वि णाणी ण होइ।
+a0484	अप्राणं जानन्तः जानति सर्वं।	One who knows oneself knows everything.	sattasai_old_test	templated	अप्पाणं जाणंतो जाणइ सव्वं।
+a0485	यत्र प्रेर्मन् तत्र सुक्षन्।	Where there is love, there is happiness.	sattasai_old_test	templated	जहिं पेम्मं तहिं सुक्खं।
+a0486	यो दानं देति सः धनं लहेति।	One who gives charity gains wealth.	sattasai_old_test	templated	जो दाणं देइ सो धणं लहेइ।
+a0487	यत्र मैत्री तत्र सुक्षन्।	Where there is friendship, there is happiness.	sattasai_old_test	templated	जहिं मेत्ती तहिं सुक्खं।
+a0488	अप्राणं समात्र कुवह।	Make yourself concentrated.	sattasai_old_test	templated	अप्पाणं समाहियं कुणह।
+a0489	जीवदता परमः धर्मः, हिंसा परमन् पापं।	Compassion for life is the highest dharma, violence is the greatest sin.	sattasai_old_test	templated	जीवदया परमो धम्मो, हिंसा परमं पावं।
+a0490	जीव चेतना-लक्ष्यन्तः।	The soul is characterized by consciousness.	sattasai_old_test	templated	जीवो चेयणा-लक्खणो।
+a0491	मिच्छत्रं संसारस्य कारणं।	Wrong belief is the cause of worldly existence.	sattasai_old_test	templated	मिच्छत्तं संसारस्स कारणं।
+a0492	लोभ सर्व-अनर्थ-कारणं।	Greed is the cause of all misfortunes.	sattasai_old_test	templated	लोभो सव्व-अणर्थ-कारणं।
+a0493	शील-गुण परमः निधि।	Virtuous conduct is the supreme treasure.	sattasai_old_test	templated	सील-गुणो परमो णिही।
+a0494	अहिंसा धर्मे पञ्चमहाप्रती जानति।	The observer of the five great vows knows non-violence in Dharma.	sattasai_old_test	templated	अहिंसा धम्मे पंचमहाव्रती जाणइ।
+a0495	सर्वं प्रत्यव्रतं जानति लोके।	In the world, the five vows are known to be everything.	sattasai_old_test	templated	सव्वं पंचव्रतं जाणइ लोके।
+a0496	लोके प्रत्यव्रती जानति अहिंसा।	In the world, non-violence is known through the five vows.	sattasai_old_test	templated	लोके पंचव्रती जाणइ अहिंसा।
+a0497	सर्वं मरणं हवे।	Everything ends in death.	deshika	templated	सव्वं मरणं हवे।
+a0498	सर्वं प्रवृत्तं जानति।	He knows all purity.	deshika	templated	सव्वं पवित्तं जाणइ।
+a0499	सर्वं जानति मिच्छत्रं।	He knows all wrong views.	deshika	templated	सव्वं जाणइ मिच्छत्तं।
+a0500	सर्वं धर्मन् जानति।	He knows all Dharma.	deshika	templated	सव्वं धम्मं जाणइ।
+a0501	लोके मिच्छत्रं जानति सर्वं।	In the world, wrong views dominate everything.	deshika	templated	लोए मिच्छत्तं जाणइ सव्वं।
+a0502	अन्यं धर्मन् जानति सर्वं।	He knows Dharma in all forms.	deshika	templated	अण्णं धम्मं जाणइ सव्वं।
+a0503	सर्वं प्रत्यव्रतं जानति लोके।	He knows everything through the five vows in the world.	deshika	templated	सव्वं पंचव्रतं जाणइ लोए।
+a0504	सत्यं वचनं परमन् सुखं, मिच्छा वचनं दुःखस्य कारणं।	Speaking truth is the highest pleasure, false speech is the cause of sorrow.	deshika	templated	सच्चं वयणं परमं सुहं, मिच्छा वयणं दुक्खस्स कारणं।
+a0505	पुत्तदातिम् पठन्तः वि नानी न होति, आचरनम् महत्तरम्।	One doesn't become wise just by reading books, behavior is more important.	deshika	templated	पुत्थयाइं पढंतो वि णाणी ण होइ, आयरणं महत्तरं।
+a0506	सर्वेशिन् कल्याणं होतु, सर्वेशिन् शान्ति होतु।	May there be welfare for all, may there be peace for all.	deshika	templated	सव्वेसिं कल्लाणं होउ, सव्वेसिं संति होउ।
+a0507	अप्राणं जानन्तः जानति सर्वं, अप्राणं नायं सर्वं नायं।	One who knows oneself knows everything, when the self is known, all is known.	deshika	templated	अप्पाणं जाणंतो जाणइ सव्वं, अप्पाणं णायं सव्वं णायं।
+a0508	सर्वेशिन् जीवानं प्राणा पिता, तेन हिंसा न कायव्या।	Life is dear to all beings, therefore violence should not be committed.	deshika	templated	सव्वेसिं जीवाणं पाणा पिया, तेण हिंसा ण कायव्वा।
+a0509	यो अप्राणं जानति सः लोकं जानति।	One who knows oneself knows the world.	deshika	templated	जो अप्पाणं जाणइ सो लोयं जाणइ।
+a0510	सुवसु बहून् भासु अप्रम्, चिन्तेधिन् गम्भीरं।	Listen much, speak little, think deeply.	deshika	templated	सुणसु बहुं भासु अप्पं, चिंतेहि गंभीरं।
+a0511	यत्र सत्यं तत्र अहिंसा, यत्र अहिंसा तत्र सत्यं।	Where there is truth, there is non-violence; where there is non-violence, there is truth.	deshika	templated	जहिं सच्चं तहिं अहिंसा, जहिं अहिंसा तहिं सच्चं।
+a0512	जं किञ्चित् मे दुष्करम् तम् करेमि, एष वीरस्य लक्षणम्।	Whatever is difficult for me, I shall do; this is the characteristic of a brave person.	deshika	templated	जं किंचि मे दुक्करं तं करेमि, एसो वीरस्स लक्खणं।
+a0513	अहिंसा परमः लाभो, हिंसा परमन् अलाभं, एष जिनमयं।	Non-violence is the supreme gain, violence is the supreme loss; this is the teaching of the Jina.	deshika	templated	अहिंसा परमो लाभो, हिंसा परमं अलाभं, एसो जिणमयं।
+a0514	जीवदता परमः धर्मः।	Compassion for life is the highest dharma.	deshika	templated	जीवदया परमो धम्मो।
+a0515	सर्वेशिन् शान्ति होतु।	May there be peace for all.	deshika	templated	सव्वेसिं संति होउ।
+a0516	सुवसु बहून् भासु अप्रम्।	Listen much, speak little.	deshika	templated	सुणसु बहुं भासु अप्पं।
+a0517	सर्वेशिन् जीवानं प्राणा पिता।	Life is dear to all beings.	deshika	templated	सव्वेसिं जीवाणं पाणा पिया।
+a0518	अप्रमत्तः सदा होधी।	Always be vigilant.	deshika	templated	अप्पमत्तो सया होही।
+a0519	अहिंसा परमः लाभो।	Non-violence is the supreme gain.	deshika	templated	अहिंसा परमो लाभो।
+a0520	धर्मे पञ्चमहाप्रती जानति।	The observer of the five great vows knows Dharma.	deshika	templated	धम्मे पंचमहाव्रती जाणइ।
+a0521	जीव सर्वं प्रत्यव्रतं जानति।	He knows all life through the five vows.	deshika	templated	जीवं सव्वं पंचव्रतं जाणइ।
+a0522	धर्मे अहिंसा जानति।	Non-violence is known in Dharma.	deshika	templated	धम्मे अहिंसा जाणइ।
+a0523	सर्वं प्रत्यव्रतं जानति धर्मे।	In Dharma, everything is known through the five vows.	deshika	templated	सव्वं पंचव्रतं जाणइ धम्मे।

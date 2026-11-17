@@ -1,0 +1,8 @@
+source vocabulary: 128000 pieces
+corpus	texts	words	types	fertility	words_3plus	single_char_pieces	mean_tokens	over_limit	unk
+Sattasai (Maharashtri)	693	7897	4329	2.816	0.439	0.286	36.303	0	0
+Uttarajjhaya (Ardhamagadhi)	766	9370	5092	2.435	0.412	0.234	34.960	0	0
+Setubandha (Maharashtri)	135	1423	915	3.522	0.498	0.285	41.341	0	0
+Itihasa Sanskrit	3000	33310	18616	2.548	0.404	0.132	33.763	9	0
+Itihasa rewritten by sound laws	3000	33310	17648	2.952	0.515	0.274	38.438	15	0
+Hindi (Prakrit-Hindi drills, Hindi side)	1299	24561	2739	1.065	0.009	0.014	26.074	0	0

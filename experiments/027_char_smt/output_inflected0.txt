@@ -1,0 +1,31 @@
+pairs=9247 fit=7399 dev=924 test=924 corpus_types=249576
+trained in 15s: phrase keys=18245 vocab=255628
+reverse-lookup index: 234973 Prakrit forms (22s)
+RESULT identity         exact=0.050 edit_distance=0.342
+RESULT reverse lookup   exact=0.091 edit_distance=0.324
+         reverse lookup finds a candidate for 0.206 of test words
+decoded test n-best in 35s
+RESULT char SMT         exact=0.363 edit_distance=0.224
+tuned weights on dev: {"fwd": 2.0, "bwd": 2.0, "lm_dict": 1.0, "lm_corpus": 0.5, "length": 4.0, "phrases": 0.0, "in_vocab": 1.0, "log_freq": 0.0} dev_exact=0.490 dev_oracle=0.790
+RESULT char SMT tuned   exact=0.470 edit_distance=0.168
+         gold Sanskrit is in the 30-best list for 0.802 of test words
+held-out examples (Prakrit -> predicted Sanskrit | dictionary Sanskrit):
+  तास -> त्रास | त्रास  ✓
+  कारु -> कारु | कारु  ✓
+  ओविद्ध -> अपविद्ध | अपविद्ध  ✓
+  कप्पास -> कार्पास | कार्पास  ✓
+  घुम्म -> घूर्ण | घुर्ण्
+  णारदीअ -> नारदीय | नारदीय  ✓
+  कोतव -> कौतव | कौतव  ✓
+  तुट्टिर -> त्रोटित | त्रुटितृ
+  चच्चर -> चर्चर | चत्वर
+  अवधूय -> अवधूत | अवधूत  ✓
+  खणग -> खनक | खनक  ✓
+  ओवाहिअ -> अववाहित | अपवाहित
+  तारिय -> तारित | तारित  ✓
+  अहिसहण -> अभिसहन | अधिसहन
+  आणिअ -> आनित | आनीत
+  अणुभाय -> अनुभाग | अनुभाव
+verse   : जो सहस्सं सहस्साणं संगामे दुज्जए जिए एगं जिणेज्ज अप्पाणं एस से परमो जओ
+sanskrit: यो सहश्यम् सहस्त्रानन् संग्रामे दुद्यत जिते एकान् जिनेद्य अल्पानत् एष से परम युतः
+TOTAL minutes=0.9
