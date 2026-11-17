@@ -1,0 +1,14 @@
+cv019_syllable2word: verses=693 aux=524 max_phrase=5/3 lm_order=3
+tuned on 60 dev verses: chrF++=18.09 weights={"tm": 0.5, "lex": 0.0, "lm": 0.25, "word": 1.0, "phrase": -0.3} (26s)
+RESULT fold=0 n=139 BLEU=0.16 chrF++=18.05 phrases=776 (38s)
+RESULT fold=1 n=139 BLEU=0.14 chrF++=18.31 phrases=769 (52s)
+RESULT fold=2 n=139 BLEU=0.14 chrF++=18.19 phrases=780 (65s)
+RESULT fold=3 n=138 BLEU=0.15 chrF++=18.66 phrases=771 (78s)
+RESULT fold=4 n=138 BLEU=0.13 chrF++=18.70 phrases=776 (91s)
+RESULT pooled cv019_syllable2word n=693 BLEU=0.07 chrF++=18.38 minutes=1.5
+  ref: Look, mother-in-law! That lovely mass of lotuses Used to be the most beautiful thing in our village,
+  hyp: - law, if make love headman's he body it the village of me short telling wife And, her go an image h
+  ref: First let my dear husband come home, Then let me give him a scolding, And then let him do his best t
+  hyp: this how? One: Is something - away And made look down gave him -' again?, This her whom that fruit a
+  ref: Don't bother about your makeup, girl, Just go to him quickly, while he wants you. Once his longing i
+  hyp: - like nectar as me short the That her a wide house start rest. क away jasmine's of, youth women to 

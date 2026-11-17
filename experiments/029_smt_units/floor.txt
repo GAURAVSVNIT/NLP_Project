@@ -1,0 +1,3 @@
+data/cv019: constant output BLEU=0.04 chrF++=14.03 (28 words: the of to a her you in and is with s that i on your my as she it not like his fo ...)
+data/cv_utt: constant output BLEU=0.06 chrF++=14.51 (29 words: the and of a to is in he who his not as should will with by for are monk you be  ...)
+data/cv_setu: constant output BLEU=0.14 chrF++=15.24 (32 words: the of and her with to in she his a by s on it r as was ma even is i at tears t  ...)

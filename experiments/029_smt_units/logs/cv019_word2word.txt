@@ -1,0 +1,14 @@
+cv019_word2word: verses=693 aux=524 max_phrase=3/3 lm_order=3
+tuned on 60 dev verses: chrF++=3.98 weights={"tm": 0.5, "lex": 0.0, "lm": 0.5, "word": 1.0, "phrase": -0.3} (3s)
+RESULT fold=0 n=139 BLEU=0.01 chrF++=4.24 phrases=520 (5s)
+RESULT fold=1 n=139 BLEU=0.01 chrF++=3.75 phrases=506 (8s)
+RESULT fold=2 n=139 BLEU=0.01 chrF++=3.92 phrases=513 (11s)
+RESULT fold=3 n=138 BLEU=0.01 chrF++=3.98 phrases=510 (13s)
+RESULT fold=4 n=138 BLEU=0.01 chrF++=4.26 phrases=509 (16s)
+RESULT pooled cv019_word2word n=693 BLEU=0.01 chrF++=4.03 minutes=0.3
+  ref: Look, mother-in-law! That lovely mass of lotuses Used to be the most beautiful thing in our village,
+  hyp: On the
+  ref: First let my dear husband come home, Then let me give him a scolding, And then let him do his best t
+  hyp: . he And the whom eyes.
+  ref: Don't bother about your makeup, girl, Just go to him quickly, while he wants you. Once his longing i
+  hyp: To of her, a not

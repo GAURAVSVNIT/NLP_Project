@@ -1,0 +1,14 @@
+cv_utt_syllable2word: verses=766 aux=0 max_phrase=5/3 lm_order=3
+tuned on 60 dev verses: chrF++=20.28 weights={"tm": 1.0, "lex": 0.0, "lm": 0.5, "word": 1.0, "phrase": -0.3} (22s)
+RESULT fold=0 n=154 BLEU=0.38 chrF++=19.21 phrases=494 (34s)
+RESULT fold=1 n=153 BLEU=0.35 chrF++=19.19 phrases=502 (47s)
+RESULT fold=2 n=153 BLEU=0.29 chrF++=19.75 phrases=491 (59s)
+RESULT fold=3 n=153 BLEU=0.36 chrF++=19.45 phrases=496 (72s)
+RESULT fold=4 n=153 BLEU=0.43 chrF++=19.72 phrases=489 (85s)
+RESULT pooled cv_utt_syllable2word n=766 BLEU=0.25 chrF++=19.47 minutes=1.4
+  ref: As a bitch with sore ears is driven away everywhere, thus a bad, insubordinate, and talkative (pupil
+  hyp: As is a either. always and you if he all purity the his misery it a single wise behaved should. much
+  ref: If the teacher speaks little or much, he should never grow impatient; but an intelligent pupil shoul
+  hyp: This a! Reverend plant! Reverend or. not always to should if he will, and a miserable. This and beca
+  ref: Neither boldly erect nor humbly bowing down, standing neither too close by nor too far off, a monk s
+  hyp: is a to be blue should or. is on is a the; pure A from milk but but. down houseless monk should avoi

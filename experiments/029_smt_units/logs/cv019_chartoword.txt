@@ -1,0 +1,14 @@
+cv019_char2word: verses=693 aux=524 max_phrase=8/3 lm_order=3
+tuned on 60 dev verses: chrF++=19.81 weights={"tm": 0.5, "lex": 0.0, "lm": 0.5, "word": 1.0, "phrase": -1.0} (54s)
+RESULT fold=0 n=139 BLEU=0.21 chrF++=19.57 phrases=163 (72s)
+RESULT fold=1 n=139 BLEU=0.18 chrF++=18.98 phrases=172 (90s)
+RESULT fold=2 n=139 BLEU=0.20 chrF++=18.98 phrases=164 (104s)
+RESULT fold=3 n=138 BLEU=0.11 chrF++=19.35 phrases=177 (118s)
+RESULT fold=4 n=138 BLEU=0.16 chrF++=19.07 phrases=168 (131s)
+RESULT pooled cv019_char2word n=693 BLEU=0.12 chrF++=19.19 minutes=2.2
+  ref: Look, mother-in-law! That lovely mass of lotuses Used to be the most beautiful thing in our village,
+  hyp: non are. When the so trees in people will take. " the full the,. But in of. of me, A good wife, Lord
+  ref: First let my dear husband come home, Then let me give him a scolding, And then let him do his best t
+  hyp: Foolish that down. " understands: First they. hands its jealousy, And the to make little. festival i
+  ref: Don't bother about your makeup, girl, Just go to him quickly, while he wants you. Once his longing i
+  hyp: full of I When he When my the up and feet. Instead, And a ê. Instead clutching the the. in. Yet peac

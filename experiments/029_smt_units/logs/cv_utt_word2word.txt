@@ -1,0 +1,14 @@
+cv_utt_word2word: verses=766 aux=0 max_phrase=3/3 lm_order=3
+tuned on 60 dev verses: chrF++=5.44 weights={"tm": 2.0, "lex": 0.5, "lm": 0.25, "word": 1.0, "phrase": -0.3} (4s)
+RESULT fold=0 n=154 BLEU=0.02 chrF++=6.52 phrases=274 (9s)
+RESULT fold=1 n=153 BLEU=0.02 chrF++=5.76 phrases=302 (13s)
+RESULT fold=2 n=153 BLEU=0.03 chrF++=6.55 phrases=305 (18s)
+RESULT fold=3 n=153 BLEU=0.04 chrF++=6.26 phrases=292 (23s)
+RESULT fold=4 n=153 BLEU=0.03 chrF++=6.37 phrases=297 (27s)
+RESULT pooled cv_utt_word2word n=766 BLEU=0.02 chrF++=6.29 minutes=0.5
+  ref: As a bitch with sore ears is driven away everywhere, thus a bad, insubordinate, and talkative (pupil
+  hyp: As the When the
+  ref: If the teacher speaks little or much, he should never grow impatient; but an intelligent pupil shoul
+  hyp: or the not more the
+  ref: Neither boldly erect nor humbly bowing down, standing neither too close by nor too far off, a monk s
+  hyp: is or the the monk

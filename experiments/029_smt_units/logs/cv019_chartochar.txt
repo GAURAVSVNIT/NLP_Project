@@ -1,0 +1,14 @@
+cv019_char2char: verses=693 aux=524 max_phrase=6/10 lm_order=7
+tuned on 60 dev verses: chrF++=8.17 weights={"tm": 0.5, "lex": 1.0, "lm": 0.25, "word": 1.0, "phrase": -0.3} (72s)
+RESULT fold=0 n=139 BLEU=0.00 chrF++=6.78 phrases=85 (106s)
+RESULT fold=1 n=139 BLEU=0.00 chrF++=7.14 phrases=81 (137s)
+RESULT fold=2 n=139 BLEU=0.00 chrF++=7.44 phrases=74 (163s)
+RESULT fold=3 n=138 BLEU=0.00 chrF++=6.78 phrases=86 (191s)
+RESULT fold=4 n=138 BLEU=0.00 chrF++=7.28 phrases=78 (215s)
+RESULT pooled cv019_char2char n=693 BLEU=0.00 chrF++=7.09 minutes=3.6
+  ref: Look, mother-in-law! That lovely mass of lotuses Used to be the most beautiful thing in our village,
+  hyp: ywnItruadldhyhthunmilidrcuetgTh,uTsaflocaifarlshlaimflurThbacanairch
+  ref: First let my dear husband come home, Then let me give him a scolding, And then let him do his best t
+  hyp: ;rydldlsrowsytThouflfidldlsangunidld,pToiliafstusfandnforaTTraway
+  ref: Don't bother about your makeup, girl, Just go to him quickly, while he wants you. Once his longing i
+  hyp: yimwdrcumwraTarlrfrlilrstflfilipasfnlaTtftfTilaruwamawibarbaryia
