@@ -48,3 +48,17 @@ A: BLEU=1.11 chrF++=17.85
 B: BLEU=1.19 chrF++=17.86
 B - A  BLEU  : +0.07  95% interval [-0.16, +0.31]  share of resamples with B > A: 0.715
 B - A  chrF++: +0.01  95% interval [-0.29, +0.31]  share of resamples with B > A: 0.538
+
+# With stage 1 again: Sanskrit-grounded rows rescaled to the old rows' length (1.879), run 41b10a33: zero-shot 0.33/13.26, stage-1 only 0.73/19.79, fine-tuned 1.89/20.61 (fold-mean chrF++ 20.61 sd 0.25); stage 1 73.7 min
+=== A = 16528b76 (no extension), B = 41b10a33
+verses compared: 693
+A: BLEU=2.28 chrF++=21.19
+B: BLEU=1.89 chrF++=20.61
+B - A  BLEU  : -0.39  95% interval [-0.75, -0.01]  share of resamples with B > A: 0.023
+B - A  chrF++: -0.58  95% interval [-0.92, -0.25]  share of resamples with B > A: 0.000
+=== A = 3cfec76d (Sanskrit-grounded, not rescaled), B = 41b10a33 (rescaled)
+verses compared: 693
+A: BLEU=1.87 chrF++=20.94
+B: BLEU=1.89 chrF++=20.61
+B - A  BLEU  : +0.02  95% interval [-0.23, +0.30]  share of resamples with B > A: 0.571
+B - A  chrF++: -0.33  95% interval [-0.58, -0.05]  share of resamples with B > A: 0.011
