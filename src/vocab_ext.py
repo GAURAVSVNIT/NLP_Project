@@ -41,8 +41,18 @@ def read_pieces(ext_dir):
                  "sanskrit": json.loads(r["sanskrit_sources"])} for r in csv.DictReader(f, delimiter="\t")]
 
 
-def new_rows(old_emb, ext_dir, init, seed=42):
-    """Embedding rows for the new pieces, in id order. old_emb: (V_old, d) tensor."""
+def new_rows(old_emb, ext_dir, init, seed=42, rescale=False):
+    """Embedding rows for the new pieces, in id order. old_emb: (V_old, d) tensor.
+    rescale: give every new row the mean length of the old rows (averages come out shorter)."""
+    rows = _rows(old_emb, ext_dir, init, seed)
+    if rescale:
+        fallback = rows.fallback
+        rows = rows / rows.norm(dim=1, keepdim=True) * old_emb.float().norm(dim=1).mean()
+        rows.fallback = fallback
+    return rows
+
+
+def _rows(old_emb, ext_dir, init, seed):
     assert init in INITS, init
     pieces = read_pieces(ext_dir)
     E = old_emb.float()

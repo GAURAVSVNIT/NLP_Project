@@ -174,7 +174,7 @@ def load_model(model_path, init_state=None):
         import vocab_ext
         if "rows" not in VOCAB:
             VOCAB["rows"] = vocab_ext.new_rows(model.model.encoder.embed_tokens.weight.detach().cpu(),
-                                               VOCAB["dir"], VOCAB["init"], VOCAB["seed"])
+                                               VOCAB["dir"], VOCAB["init"], VOCAB["seed"], VOCAB["rescale"])
             log(f"VOCAB extended source vocabulary: +{VOCAB['rows'].shape[0]} pieces from {VOCAB['dir']}, "
                 f"init={VOCAB['init']} (fell back to old pieces for {getattr(VOCAB['rows'], 'fallback', 0)}), "
                 f"new-row norm={VOCAB['rows'].norm(dim=1).mean():.3f} old-row norm="
@@ -417,7 +417,8 @@ def main():
     if cfg["vocab_ext"]:
         import vocab_ext
         tok_path = vocab_ext.tokenizer_dir(model_path, cfg["vocab_ext"]["dir"])
-        VOCAB.update(dir=cfg["vocab_ext"]["dir"], init=cfg["vocab_ext"]["init"], seed=cfg["seed"], tok_path=tok_path)
+        VOCAB.update(dir=cfg["vocab_ext"]["dir"], init=cfg["vocab_ext"]["init"], seed=cfg["seed"], tok_path=tok_path,
+                     rescale=cfg["vocab_ext"].get("rescale", False))
     tok = AutoTokenizer.from_pretrained(tok_path, trust_remote_code=True)
     if cfg["vocab_ext"]:
         sample = next(v["prakrit"] for v in main_test)
