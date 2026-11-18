@@ -39,3 +39,12 @@ B - A  chrF++: -1.17  95% interval [-1.49, -0.83]  share of resamples with B > A
 
 ## Summary (fine-tuned, pooled BLEU / chrF++): no extension 2.28/21.19 > sanskrit 1.87/20.94 > old_pieces 1.80/20.46 > random 1.32/19.77.
 Sanskrit-grounded init beats random (+0.55 BLEU, +1.17 chrF++) and old pieces (+0.48 chrF++), all significant; the extension itself does not beat no extension.
+
+# No stage 1 (Sanskrit tag, 20 epochs, best validation epoch), +8k pieces. Parent b16f7186 (no extension): zero-shot 0.17/13.15, fine-tuned 1.11/17.85
+## init=sanskrit, run b88d903b: zero-shot 0.33/13.16, fine-tuned 1.19/17.86
+=== A = b16f7186 (no extension), B = b88d903b
+verses compared: 693
+A: BLEU=1.11 chrF++=17.85
+B: BLEU=1.19 chrF++=17.86
+B - A  BLEU  : +0.07  95% interval [-0.16, +0.31]  share of resamples with B > A: 0.715
+B - A  chrF++: +0.01  95% interval [-0.29, +0.31]  share of resamples with B > A: 0.538
