@@ -62,3 +62,17 @@ A: BLEU=1.87 chrF++=20.94
 B: BLEU=1.89 chrF++=20.61
 B - A  BLEU  : +0.02  95% interval [-0.23, +0.30]  share of resamples with B > A: 0.571
 B - A  chrF++: -0.33  95% interval [-0.58, -0.05]  share of resamples with B > A: 0.011
+
+## No stage 1, init=old_pieces, run 2f360895: zero-shot 0.20/12.36, fine-tuned 1.01/17.36
+=== A = b16f7186 (no extension), B = 2f360895
+verses compared: 693
+A: BLEU=1.11 chrF++=17.85
+B: BLEU=1.01 chrF++=17.36
+B - A  BLEU  : -0.10  95% interval [-0.33, +0.14]  share of resamples with B > A: 0.212
+B - A  chrF++: -0.49  95% interval [-0.76, -0.20]  share of resamples with B > A: 0.001
+=== A = b88d903b (no stage 1, init=sanskrit), B = 2f360895 (init=old_pieces)
+verses compared: 693
+A: BLEU=1.19 chrF++=17.86
+B: BLEU=1.01 chrF++=17.36
+B - A  BLEU  : -0.17  95% interval [-0.42, +0.07]  share of resamples with B > A: 0.099
+B - A  chrF++: -0.50  95% interval [-0.78, -0.21]  share of resamples with B > A: 0.000
