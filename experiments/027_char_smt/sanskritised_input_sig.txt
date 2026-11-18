@@ -30,3 +30,12 @@ B - A  chrF++: -0.69  95% interval [-1.12, -0.29]  share of resamples with B > A
 ## Before fine-tuning (from the run logs; raw-input values from runs b16f7186/f9157f79 zero-shot and 4ac1ffaa/b228b559 stage 1)
 Sattasai     zero-shot raw 0.17/13.15 -> Sanskritised 0.51/15.34; stage-1 only raw 0.44/17.28 -> Sanskritised 0.78/20.20
 Uttarajjhaya zero-shot raw 0.46/13.49 -> Sanskritised 0.95/16.64; stage-1 only raw 1.03/19.74 -> Sanskritised 2.37/23.38
+
+## Both views (raw + Sanskritised copies in training, rewritten-Sanskrit 3-pass stage 1), Sattasai run 65930138
+Scored on raw verses 2.00/20.88, on Sanskritised verses 1.96/20.74; stage-1 only raw 0.83/20.37, Sanskritised 0.75/20.09
+=== A = 16528b76 (current best, raw only), B = 65930138 (both views), raw verses
+verses compared: 693
+A: BLEU=2.28 chrF++=21.19
+B: BLEU=2.00 chrF++=20.88
+B - A  BLEU  : -0.29  95% interval [-0.66, +0.11]  share of resamples with B > A: 0.076
+B - A  chrF++: -0.31  95% interval [-0.60, -0.02]  share of resamples with B > A: 0.021
