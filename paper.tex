@@ -22,20 +22,20 @@
 \maketitle
 
 \begin{abstract}
-Prakrit, the Middle Indo-Aryan language of Jain scripture and classical Indian poetry, has fewer than two thousand public sentence pairs with English and no support in current translation models. We make two contributions. First, an audit of the available Prakrit--English data: about half of the most used corpus consists of short templated sentences, and on earlier test sets these carried almost all of the reported BLEU (44.5 BLEU on templates against 0.7 on genuine verses). We release two clean verse-level benchmarks, 693 verses of the Maharashtri \emph{G\={a}h\={a}sattasa\={\i}} and 766 verses of the Ardham\={a}gadh\={\i} \emph{Uttarajjhaya\d{n}a}, the latter newly aligned with a public-domain translation. Second, we turn a linguistic resource into training data: from 9,247 Sanskrit--Prakrit cognate pairs in a Prakrit dictionary we learn context-dependent sound-change rules, use them to rewrite 75,161 Sanskrit--English verse pairs into Prakrit spelling, and pretrain IndicTrans2 on the result before fine-tuning. On both benchmarks this improves \chrf{} by about 4 to 5 points over the fine-tuned baseline, and by 1.2 to 1.6 points over pretraining on the same Sanskrit without rewriting; rewriting with random edits of the same size gives no gain. We also show that fine-tuning on one Prakrit text lowers quality on the other, while joint fine-tuning does not.
+Prakrit, the Middle Indo-Aryan language of Jain scripture and classical Indian poetry, has fewer than two thousand public sentence pairs with English and no support in current translation models. We first audit the available data: about half of the most used corpus consists of templated sentences, which carried almost all earlier BLEU (44.5 on templates against 0.7 on genuine verses), and we release two clean verse benchmarks, 693 verses of the Maharashtri \emph{G\={a}h\={a}sattasa\={\i}} and 766 of the Ardham\={a}gadh\={\i} \emph{Uttarajjhaya\d{n}a}. We then use one linguistic resource, the Sanskrit source forms that a Prakrit dictionary gives for 9,247 headwords, in three ways. As \emph{data}: sound-change rules learned from the pairs rewrite 75,161 Sanskrit--English verses into Prakrit spelling for pretraining IndicTrans2, which improves \chrf{} by 4 to 5 points over the fine-tuned baseline and by 1.4 to 1.9 over pretraining on the same Sanskrit unchanged, while random edits of the same size give nothing. As \emph{input normalisation}: a character-level phrase-based model trained on the reversed pairs rewrites Prakrit into Sanskrit spelling; this helps a model pretrained on plain Sanskrit but less than rewriting the training data. As \emph{embeddings}: when the source vocabulary is extended with Prakrit pieces, initialising each piece from the Sanskrit it derives from is the only initialisation that adds the pieces at no cost, beating constituent averaging and random rows by 0.5 to 1.6 \chrf{} on both texts, although no extension improves on the unextended model. A constant output already scores 14 \chrf{} on these benchmarks, which we report as the metric's floor.
 \end{abstract}
 
 \section{Introduction}
 
 Prakrit is the name for the Middle Indo-Aryan languages that lie between Sanskrit and the modern languages of North India. Its literary forms include Ardham\={a}gadh\={\i}, the language of the \'{S}vet\={a}mbara Jain canon, and Mah\={a}r\={a}\d{s}\d{t}r\={\i}, the language of court poetry such as H\={a}la's \emph{G\={a}h\={a}sattasa\={\i}} (Sattasai). Machine translation for Prakrit is barely studied: the only recent neural work adapts IndicTrans2 to English$\rightarrow$Prakrit by routing Prakrit through the Hindi language tag and reports 14.30 BLEU on 20 Ardham\={a}gadh\={\i} test sentences \citep{choksi2026}.
 
-Two things make Prakrit harder than its data size alone suggests. Its parallel corpora are small and mixed, and its words are disguised: regular sound changes turn Sanskrit \textit{putra\d{h}} into Prakrit \textit{putto} and \textit{vacana\d{m}} into \textit{vaa\d{n}a\d{m}}, so a model that knows Sanskrit does not recognise the Prakrit form. Prakrit grammarians and lexicographers have documented these correspondences for centuries, and modern Prakrit dictionaries list the Sanskrit source of most headwords. This paper asks whether that knowledge can be turned into training data.
+Two things make Prakrit harder than its data size alone suggests. Its parallel corpora are small and mixed, and its words are disguised: regular sound changes turn Sanskrit \textit{putra\d{h}} into Prakrit \textit{putto} and \textit{vacana\d{m}} into \textit{vaa\d{n}a\d{m}}, so a model that knows Sanskrit does not recognise the Prakrit form. Prakrit grammarians and lexicographers have documented these correspondences for centuries, and modern Prakrit dictionaries list the Sanskrit source of most headwords. This paper asks how that knowledge can help a neural model: by moving the training data towards Prakrit, by moving the input towards Sanskrit, or by giving new Prakrit vocabulary a Sanskrit starting point.
 
 Our contributions are:
 \begin{itemize}
-\item An audit of the public Prakrit--English data showing that templated sentences dominate earlier test scores, and two clean verse-level benchmarks in two Prakrit varieties (Section~\ref{sec:data}).
-\item A sound-change converter learned from dictionary cognate pairs, and a pretraining recipe that uses it to rewrite a large Sanskrit--English corpus into Prakrit spelling (Section~\ref{sec:method}).
-\item Controlled experiments showing that the converter, not the extra data or arbitrary perturbation, accounts for a significant part of the gain, in both varieties; and an analysis of transfer between the two texts (Section~\ref{sec:results}).
+\item An audit of the public Prakrit--English data showing that templated sentences dominate earlier test scores, two clean verse-level benchmarks in two Prakrit varieties, and a constant-output floor for their metrics (Section~\ref{sec:data}).
+\item A sound-change converter learned from dictionary cognate pairs, a character-level model for the reverse direction, and a Sanskrit-grounded initialisation for new subword embeddings, all derived from the same pairs (Section~\ref{sec:method}).
+\item Controlled experiments on both varieties showing that rewriting the training data is the most effective of the three uses and that the converter, not extra data or arbitrary perturbation, accounts for its gain; that the Sanskrit-grounded initialisation is the best way to add Prakrit vocabulary, although adding vocabulary does not help here; and an analysis of transfer between the two texts (Section~\ref{sec:results}).
 \end{itemize}
 
 \section{Related work}
@@ -44,7 +44,10 @@ Our contributions are:
 \citet{choksi2026} fine-tune IndicTrans2 \citep{gala2023} for English$\rightarrow$Prakrit on the Deshika corpus \citep{deshika} with Prakrit routed through the Hindi tag. Their limitations section names the very small test set, the untested choice of tag, and the absence of data augmentation; this paper addresses all three for the Prakrit$\rightarrow$English direction. For Sanskrit, Itih\={a}sa provides 93,000 verse pairs from the two epics \citep{aralikatte2021}, which we use as the source of pretraining data.
 
 \paragraph{Linguistic resources for low-resource MT.}
-Bilingual lexicons can be added to training as code-switched or prompted input \citep{jones2023}. Closest to our approach, DialUp \citep{bafna2025} trains models on synthetic dialectal variation generated by phonological, morphological and lexical noisers over a related high-resource language. Our converter differs in two ways: its rules are learned from attested cognate pairs rather than sampled, and we test the difference directly with a random-edit control of matched size.
+Bilingual lexicons can be added to training as code-switched or prompted input \citep{jones2023}. Closest to our approach, DialUp \citep{bafna2025} trains models on synthetic dialectal variation generated by phonological, morphological and lexical noisers over a related high-resource language. Our converter differs in two ways: its rules are learned from attested cognate pairs rather than sampled, and we test the difference directly with a random-edit control of matched size. Character-level and orthographic-syllable SMT is effective between closely related languages written in the same script \citep{kunchukuttan2016}; we use it for Prakrit$\rightarrow$Sanskrit and test it against English.
+
+\paragraph{Vocabulary extension.}
+New subword embeddings are commonly initialised from semantically similar existing tokens \citep{minixhofer2022,dobler2023} or as the mean of the old pieces a new token is made of. \citet{benki2026} extend the tokenizer of a 30B model for eight Indian languages with continued BPE, initialise new rows by constituent averaging, warm them up alone, and then continue pretraining on about 1.27T tokens. We study the opposite end of the data scale, and an initialisation that uses the related high-resource language directly: each new Prakrit piece starts from the Sanskrit text it was derived from.
 
 \section{Data and benchmark audit}
 \label{sec:data}
@@ -88,8 +91,14 @@ Each pair is converted to phonemes and aligned so that every Sanskrit phoneme em
 \paragraph{Pretraining.}
 We rewrite the Sanskrit side of the 75,161 Itih\={a}sa training pairs \citep{aralikatte2021} with the converter (for example \textit{tasya putra\d{h} priya\d{m} vacana\d{m}} becomes \textit{tassa putto pia\d{m} vaa\d{n}a\d{m}}) and train IndicTrans2 Indic$\rightarrow$English 1B on the result before fine-tuning on Prakrit verses.
 
+\paragraph{Reverse direction.}
+Going from Prakrit to Sanskrit is ambiguous, because Prakrit merged many Sanskrit sounds (medial \textit{t}, \textit{k}, \textit{g} and \textit{y} are lost; dental and retroflex nasals and the three sibilants fall together). We therefore treat it as translation at the phoneme level. Spans of one to four aligned units of the converter's alignment give phrase pairs; a monotone beam search combines their forward and backward scores with Sanskrit phoneme language models trained on the dictionary forms and on the Itih\={a}sa vocabulary, and the 30 best candidates are reranked with weights tuned on a development split, using whether the candidate is an attested Sanskrit word. Because dictionary stems never show inflected endings, we add 20,000 frequent Itih\={a}sa words in their converted, inflected form as extra phrase-extraction pairs. On the same 924 held-out pairs, the model recovers the exact Sanskrit form for 48.9\% of Prakrit words (5.0\% if the word is left unchanged, 9.1\% for a lookup of attested Sanskrit words whose converted form matches), with mean normalised edit distance 0.162 against 0.342; the correct form is among the 30 best for 79.2\%. We rewrite every benchmark verse word by word with it (\textit{ahi\d{m}s\={a} paramo dhammo} becomes \textit{ahi\d{m}s\={a} parama\d{h} dharma\d{h}}).
+
+\paragraph{Vocabulary extension.}
+IndicTrans2 maps no Prakrit token to \textit{unk} (0.02\%), but it fragments Prakrit: 23--29\% of the pieces of benchmark verses are single characters, against 13\% for Sanskrit verses. We learn 8,000 further BPE merges on top of IndicTrans2's own segmentation of the rewritten Itih\={a}sa corpus, so no benchmark verse is involved, and append them to its source vocabulary with scores below every existing merge, which leaves Sanskrit segmentation almost unchanged (96\% of frequent word tokens). The new pieces shorten Prakrit verses by 12--17\% (single-character pieces on the Sattasai fall from 28.6\% to 19.0\%) and Sanskrit verses by 1.7\%. Each new row of the encoder embedding table is initialised in one of three ways: random rows with the mean and standard deviation of the old rows; the mean of the old rows of the pieces it is made of (constituent averaging); or \emph{Sanskrit-grounded}, the frequency-weighted mean of the old embeddings of the Sanskrit substrings the piece was produced from. These are found by aligning every Prakrit-spelled word of the rewritten corpus with its Sanskrit source and mapping the piece's characters through the alignment: \textit{dhamma-} comes from \textit{dharma-}, \textit{savva-} from \textit{sarva-}, the ending \textit{-\={a}\d{n}a\d{m}} from \textit{-\={a}n\={a}\d{m}}. 7,991 of the 8,000 pieces receive a Sanskrit source.
+
 \paragraph{Setup.}
-All systems fully fine-tune IndicTrans2 Indic$\rightarrow$English 1B with the recipe of \citet{choksi2026}: learning rate $10^{-5}$, weight decay 0.01, label smoothing 0.1, at most 20 epochs, keeping the epoch with the lowest validation loss (early stopping after 4 epochs without improvement). Pretraining uses learning rate $3\cdot10^{-5}$ and an effective batch of 32. Decoding uses beam 5. We report BLEU and \chrf{} \citep{popovic2017} with SacreBLEU \citep{post2018}, pooled over all verses, and paired bootstrap intervals \citep{koehn2004} with 1,000 resamples. BLEU is close to its floor on freely translated poetry, so we treat \chrf{} as the main metric.
+All systems fully fine-tune IndicTrans2 Indic$\rightarrow$English 1B with the recipe of \citet{choksi2026}: learning rate $10^{-5}$, weight decay 0.01, label smoothing 0.1, at most 20 epochs, keeping the epoch with the lowest validation loss (early stopping after 4 epochs without improvement). Pretraining uses learning rate $3\cdot10^{-5}$ and an effective batch of 32. Decoding uses beam 5. We report BLEU and \chrf{} \citep{popovic2017} with SacreBLEU \citep{post2018}, pooled over all verses, and paired bootstrap intervals \citep{koehn2004} with 1,000 resamples. BLEU is close to its floor on freely translated poetry, so we treat \chrf{} as the main metric. \chrf{} has a floor too: a constant output, the most frequent English words of the training references in a string of mean reference length, scores 0.04 / 14.03 (BLEU / \chrf{}) on the Sattasai and 0.06 / 14.51 on the Uttarajjhaya, so every score should be read against these values.
 
 \section{Results}
 \label{sec:results}
@@ -179,16 +188,66 @@ Both & 20.53 & 25.50 \\
 \paragraph{Transfer between texts.}
 Table~\ref{tab:transfer} fine-tunes the same pretrained model on one text, the other, or both. Fine-tuning on one text lowers \chrf{} on the other below the pretrained starting point, by 2.87 points from Sattasai to Uttarajjhaya and 1.02 points in the other direction: outputs for Jain didactic verses take on the imagery of love poetry and vice versa. Joint fine-tuning keeps each text at its single-text level. A combined system with three pretraining passes and joint fine-tuning reaches 2.17 / 21.27 on Sattasai and 6.13 / 26.45 on Uttarajjhaya; on 135 verses of a third text, the Mah\={a}r\={a}\d{s}\d{t}r\={\i} \emph{Setubandha}, which it never saw, it scores 1.76 / 21.10 against 1.23 / 22.38 for pretraining alone, so fine-tuning on two texts does not yet carry over to a third.
 
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Sattasai} & \multicolumn{2}{c}{Uttarajjhaya} \\
+Pretraining, input & Before & FT & Before & FT \\
+\midrule
+None, raw & 13.15 & 17.85 & 13.49 & 21.62 \\
+None, Sanskritised & 15.34 & -- & 16.64 & -- \\
+Sanskrit, raw & 17.28 & 19.75 & 19.74 & 24.92 \\
+Sanskrit, Sanskritised & 20.20 & 20.50 & 23.38 & 26.13 \\
+Rewritten, raw & 20.39 & \textbf{21.19} & 23.48 & \textbf{26.83} \\
+Rewritten, both views & 20.37 & 20.88 & 23.48 & 26.44 \\
+\bottomrule
+\end{tabular}
+\caption{\chrf{} before and after fine-tuning (FT) when the input, rather than the training data, is moved towards Sanskrit. Pretraining: three passes over Itih\={a}sa, unchanged (Sanskrit) or rewritten into Prakrit spelling; Sanskrit tag throughout. ``Both views'': every training verse appears raw and Sanskritised; scored on raw verses.}
+\label{tab:direction}
+\end{table}
+
+\paragraph{Moving the input instead of the data.}
+Table~\ref{tab:direction} rewrites the benchmark verses into Sanskrit spelling with the reverse model. The gain is largest before fine-tuning: the untrained model rises from below the constant-output floor to just above it, and a model pretrained on plain Sanskrit gains 2.9 and 3.6 \chrf{}. After fine-tuning the gain over raw input under the same pretraining is +0.74 \chrf{} on the Sattasai (interval +0.39 to +1.12; BLEU +0.18, not significant) and +1.21 on the Uttarajjhaya (+0.76 to +1.63; BLEU +0.78). Rewriting the training data into Prakrit spelling is still better on both texts ($-0.69$ \chrf{} for the Sanskritised input, significant on both). Training on both views of each verse does not add the two effects: it is slightly below the data-side system ($-0.31$ and $-0.39$ \chrf{}, both significant). We attribute the smaller benefit of input rewriting to the reverse model's errors, which get only about half of the words exactly right and propagate into every verse.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Sattasai} & Uttarajjhaya \\
+Source vocabulary & no PT & PT & no PT \\
+\midrule
+Unextended & 17.85 & \textbf{21.19} & \textbf{21.62} \\
++8k, random & 17.27 & 19.77 & 19.85 \\
++8k, constituent mean & 17.36 & 20.46 & 20.45 \\
++8k, Sanskrit-grounded & \textbf{17.86} & 20.94 & 21.45 \\
+\quad rescaled rows & -- & 20.61 & -- \\
++2k, Sanskrit-grounded & -- & 20.88 & -- \\
+\bottomrule
+\end{tabular}
+\caption{\chrf{} after fine-tuning with an extended source vocabulary, without pretraining (no PT) and with three passes of rewritten-Sanskrit pretraining re-run with the extended vocabulary (PT). ``Rescaled'': new rows scaled to the mean length of the old rows.}
+\label{tab:vocab}
+\end{table}
+
+\paragraph{Initialising new Prakrit vocabulary.}
+Table~\ref{tab:vocab} compares the three initialisations. Without pretraining, where the 8,000 new rows are trained only on about 1,200 fold-training rows, the Sanskrit-grounded rows are the only ones that cost nothing: they match the unextended model on the Sattasai (+0.01 \chrf{}, interval $-0.29$ to +0.31) and on the Uttarajjhaya ($-0.17$, $-0.57$ to +0.20), while constituent averaging loses 0.49 and 1.18 and random rows 0.58 and 1.78 (all significant). Directly, Sanskrit-grounded rows beat constituent averaging by 0.50 and 1.00 \chrf{} and random rows by 0.59 and 1.60, with BLEU gains of 0.49 and 0.98 over them on the Uttarajjhaya. With pretraining the ranking is the same (Sanskrit-grounded beats constituent averaging by 0.48 and random rows by 1.17 \chrf{}), but no extended model reaches the unextended one: the closest, Sanskrit-grounded, is $-0.25$ \chrf{} (not significant) and $-0.41$ BLEU (significant). Rescaling the averaged rows, which are shorter than the old ones (mean length 1.33 against 1.88), does not help, and neither does a smaller extension of 2,000 pieces. Extending the vocabulary therefore does not pay off at this data scale, but when it is done, a related high-resource language is the better source of initial embeddings.
+% TODO: add the embedding-only warm-up run (node 7a02443b) when it finishes.
+
+\paragraph{Statistical MT baselines.}
+Phrase-based SMT trained on the same folds does not translate Prakrit into English. With words as units almost every test word is unseen (Sattasai 0.01 / 4.03); with orthographic syllables or characters as source units and English words as targets it reaches 18 to 21 \chrf{} (Sattasai 0.12 / 19.19, Uttarajjhaya 0.23 / 20.94 for characters), but with strings of frequent English words up to 1.7 times longer than the references, and BLEU barely above the constant output (0.07 to 0.25 against 0.04 to 0.06). Character-to-character SMT produces letter strings below the floor (7.09 and 5.62 \chrf{}). Character-level SMT is therefore useful here between Prakrit and Sanskrit, not from Prakrit to English, and \chrf{} alone cannot separate a weak translation from a long string of frequent words.
+
 \paragraph{Comparison with English$\rightarrow$Prakrit work.}
 \citet{choksi2026} translate in the opposite direction on 20 test sentences, so their 14.30 BLEU is not comparable with Table~\ref{tab:main}. Their 20 test pairs come from PrakritNLP but are not listed in the paper. They do not appear to be the 20 English-translated Agama passages of that dataset: on those, the publicly released model of \citet{choksi2026} scores 0.18 BLEU, and 7 of the 20 English sides are glossary markup rather than translations. A direct comparison in the English$\rightarrow$Prakrit direction is left for when their test set is available.
 
 \section{Conclusion}
 
-Templated sentences hid how far Prakrit verse translation still has to go: on genuine verses, a fine-tuned IndicTrans2 reaches 17.20 \chrf{} on the Sattasai. Sound laws learned from a dictionary's Sanskrit equivalents turn a large Sanskrit corpus into useful Prakrit-like training data, raising \chrf{} by about 4 points on the Sattasai and 5 on the Uttarajjhaya, with controls showing that the linguistic content of the rules, not extra data or noise, accounts for a significant part of the gain.
+Templated sentences hid how far Prakrit verse translation still has to go: on genuine verses, a fine-tuned IndicTrans2 reaches 17.20 \chrf{} on the Sattasai. Sound laws learned from a dictionary's Sanskrit equivalents turn a large Sanskrit corpus into useful Prakrit-like training data, raising \chrf{} by about 4 points on the Sattasai and 5 on the Uttarajjhaya, with controls showing that the linguistic content of the rules, not extra data or noise, accounts for a significant part of the gain. The same pairs, used in reverse, move Prakrit input towards Sanskrit and help a model pretrained on plain Sanskrit, but less than moving the training data; used to initialise new Prakrit vocabulary, they give the only initialisation that adds pieces at no cost, although at this data scale the extension does not improve on the original vocabulary. For a low-resource language with a well-resourced ancestor, the correspondences between the two are worth more as training data than as input rewriting or vocabulary, and when vocabulary is added, it should start from the ancestor.
 
 \section*{Limitations}
 
-Absolute scores remain low: the systems often render individual words and images correctly but rarely a whole verse. Each benchmark comes from one text and one translator, and both translations are free in different ways, so scores across the two texts are not comparable. Most results use one or two training seeds. The digital dictionary covers only headwords from \textit{a} to \textit{ta}, which limits both the converter's rules and the dictionary-pair experiment. The Uttarajjhaya alignment was checked by spot-reading rather than by a Prakrit specialist, and the translation it uses dates from 1895. We evaluate with automatic metrics only.
+Absolute scores remain low: the systems often render individual words and images correctly but rarely a whole verse. Each benchmark comes from one text and one translator, and both translations are free in different ways, so scores across the two texts are not comparable. Most results use one or two training seeds. The digital dictionary covers only headwords from \textit{a} to \textit{ta}, which limits both the converter's rules and the dictionary-pair experiment. The Uttarajjhaya alignment was checked by spot-reading rather than by a Prakrit specialist, and the translation it uses dates from 1895. The reverse model is evaluated on dictionary stems, not on verse words, for which no Sanskrit renderings were available to us. The vocabulary experiments use one seed, one extension method and a three-pass pretraining budget; larger corpora may change whether extension pays off. We evaluate with automatic metrics only, and \chrf{} rewards long strings of frequent words, so we report BLEU and a constant-output floor beside it.
 
 \section*{Ethics statement}
 
@@ -207,10 +266,20 @@ Niyati Bafna, Emily Chang, Nathaniel~R. Robinson, David~R. Mortensen, Kenton Mur
 \newblock {DialUp}! Modeling the language continuum by adapting models to dialects and dialects to models.
 \newblock arXiv:2501.16581.
 
+\bibitem[Benki et~al.(2026)]{benki2026}
+Avinash Benki, Prasanjith Pasunuti, Sutanshu~Saksena Raj, Parijat Chatterjee, Nayanjit Sarkar, and Daksh Maan. 2026.
+\newblock In-place {Indic} tokenizer expansion and continual pretraining of {Nemotron-3-Nano-30B-A3B}.
+\newblock arXiv:2610.15373.
+
 \bibitem[Choksi et~al.(2026)]{choksi2026}
 Om Choksi, Smit Kareliya, Shrikant Malviya, and Pruthwik Mishra. 2026.
 \newblock English-to-{Prakrit} machine translation via multilingual transfer learning.
 \newblock arXiv:2606.06038.
+
+\bibitem[Dobler and de~Melo(2023)]{dobler2023}
+Konstantin Dobler and Gerard de~Melo. 2023.
+\newblock {FOCUS}: Effective embedding initialization for monolingual specialization of multilingual models.
+\newblock arXiv:2305.14481.
 
 \bibitem[Gala et~al.(2023)]{gala2023}
 Jay Gala, Pranjal~A. Chitale, Raghavan AK, Varun Gumma, Sumanth Doddapaneni, Aswanth Kumar, Janki Nawale, Anupama Sujatha, Ratish Puduppully, Vivek Raghavan, Pratyush Kumar, Mitesh~M. Khapra, Raj Dabre, and Anoop Kunchukuttan. 2023.
@@ -241,6 +310,16 @@ Peter Khoroche and Herman Tieken, translators. 2009.
 Philipp Koehn. 2004.
 \newblock Statistical significance tests for machine translation evaluation.
 \newblock In \emph{Proceedings of EMNLP 2004}, pages 388--395.
+
+\bibitem[Kunchukuttan and Bhattacharyya(2016)]{kunchukuttan2016}
+Anoop Kunchukuttan and Pushpak Bhattacharyya. 2016.
+\newblock Orthographic syllable as basic unit for {SMT} between related languages.
+\newblock In \emph{Proceedings of EMNLP 2016}.
+
+\bibitem[Minixhofer et~al.(2022)]{minixhofer2022}
+Benjamin Minixhofer, Fabian Paischer, and Navid Rekabsaz. 2022.
+\newblock {WECHSEL}: Effective initialization of subword embeddings for cross-lingual transfer of monolingual language models.
+\newblock arXiv:2112.06598.
 
 \bibitem[Ollett(n.d.)]{ollett}
 Andrew Ollett.
