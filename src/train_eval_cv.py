@@ -222,6 +222,8 @@ def pretrain(cfg, tok, ip, model_path, rows, max_steps=-1):
     model = load_model(model_path)
     model.gradient_checkpointing_enable()
     model.train()
+    if (cfg.get("vocab_ext") or {}).get("warmup"):
+        embed_warmup(cfg, tok, ip, model, rows, cfg["vocab_ext"]["warmup"], max_steps)
     args = Seq2SeqTrainingArguments(
         output_dir="work/trainer_pretrain", per_device_train_batch_size=pc.get("batch", 16),
         gradient_accumulation_steps=pc.get("grad_accum", 2), learning_rate=pc.get("lr", 3e-5),
@@ -237,6 +239,49 @@ def pretrain(cfg, tok, ip, model_path, rows, max_steps=-1):
     model.eval()
     state = {k: v.detach().to("cpu", copy=True) for k, v in model.state_dict().items()}
     return model, state
+
+
+def embed_warmup(cfg, tok, ip, model, rows, warm, max_steps=-1):
+    """Embedding-only warm-up before stage 1 (as in in-place tokenizer expansion, arXiv 2610.15373):
+    only the new source-embedding rows train; the backbone and the inherited rows stay fixed.
+    Weight decay is off, because decoupled decay would shrink inherited rows whose gradients are
+    masked; the inherited rows are also checked and restored bit-exactly afterwards."""
+    pc = cfg["pretrain"]
+    emb = model.model.encoder.embed_tokens.weight
+    old_n = emb.shape[0] - VOCAB["rows"].shape[0]
+    trainable = {n: p.requires_grad for n, p in model.named_parameters()}
+    for p in model.parameters():
+        p.requires_grad_(False)
+    emb.requires_grad_(True)
+    inherited = emb.detach()[:old_n].clone()
+
+    def mask(g):
+        g = g.clone()
+        g[:old_n] = 0
+        return g
+    hook = emb.register_hook(mask)
+    args = Seq2SeqTrainingArguments(
+        output_dir="work/trainer_warmup", per_device_train_batch_size=pc.get("batch", 16),
+        gradient_accumulation_steps=pc.get("grad_accum", 2), learning_rate=warm.get("lr", 1e-4),
+        num_train_epochs=warm.get("epochs", 1), max_steps=max_steps, weight_decay=0.0,
+        seed=cfg["seed"], warmup_ratio=cfg["warmup_ratio"], eval_strategy="no", save_strategy="no",
+        logging_steps=100, bf16=(DEVICE == "cuda"), report_to=[], disable_tqdm=True)
+    trainer = LSTrainer(model=model, args=args, train_dataset=build_dataset(tok, ip, cfg, rows),
+                        data_collator=DataCollatorForSeq2Seq(tok, model=model, label_pad_token_id=-100),
+                        processing_class=tok)
+    trainer.label_smoothing = cfg["label_smoothing"]
+    trainer.train()
+    del trainer
+    hook.remove()
+    with torch.no_grad():
+        drift = (emb[:old_n] - inherited.to(emb.device)).abs().max().item()
+        emb[:old_n] = inherited.to(emb.device)
+        new_norm = emb[old_n:].norm(dim=1).mean().item()
+    for n, p in model.named_parameters():
+        p.requires_grad_(trainable[n])
+    log(f"WARMUP new rows only: {emb.shape[0] - old_n} rows, settings={json.dumps(warm, sort_keys=True)}, "
+        f"inherited-row max drift before restore {drift:.3g}, new-row norm after {new_norm:.3f}")
+    free_gpu()
 
 
 def stage1_cache(cfg):
