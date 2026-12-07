@@ -147,3 +147,19 @@ B - A  chrF++: -1.60  95% interval [-2.01, -1.24]  share of resamples with B > A
 
 ## Summary, no stage 1, Uttarajjhaya (pooled BLEU / chrF++): no extension 3.70/21.62, sanskrit 3.68/21.45, old_pieces 3.19/20.45, random 2.70/19.85.
 Replicates Sattasai: only the Sanskrit-grounded init adds the 8k pieces without a significant loss; old pieces lose 1.0-1.2 chrF++, random 1.6-1.8 (all significant).
+
+# With stage 1: Sanskrit-grounded rows warmed up alone before stage 1 (1 epoch of the rewritten corpus, lr 1e-4, backbone and inherited rows fixed, no weight decay; arXiv 2610.15373), run ced49429
+zero-shot 0.33/13.16, stage-1 only 0.74/19.92, fine-tuned 1.83/20.68 (fold-mean chrF++ 20.67 sd 0.39); warm-up loss 5.68 -> 5.50 (100-step averages), inherited-row drift 0, new-row norm 1.328 -> 1.329; stage 1 incl. warm-up 73.8 min
+=== A = 16528b76 (no extension), B = ced49429 (Sanskrit-grounded + warm-up)
+verses compared: 693
+A: BLEU=2.28 chrF++=21.19
+B: BLEU=1.83 chrF++=20.68
+B - A  BLEU  : -0.46  95% interval [-0.80, -0.11]  share of resamples with B > A: 0.003
+B - A  chrF++: -0.51  95% interval [-0.85, -0.18]  share of resamples with B > A: 0.002
+=== A = 3cfec76d (Sanskrit-grounded, no warm-up), B = ced49429 (with warm-up)
+verses compared: 693
+A: BLEU=1.87 chrF++=20.94
+B: BLEU=1.83 chrF++=20.68
+B - A  BLEU  : -0.05  95% interval [-0.27, +0.18]  share of resamples with B > A: 0.338
+B - A  chrF++: -0.27  95% interval [-0.50, -0.03]  share of resamples with B > A: 0.012
+Warm-up does not help: -0.27 chrF++ against the same rows without it (significant), BLEU -0.05 (not); still -0.51 chrF++ / -0.46 BLEU against no extension (both significant).
