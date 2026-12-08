@@ -18,14 +18,14 @@ export PRAKRIT_OUT="${PRAKRIT_OUT:-$PRAKRIT_HOME/orx_out}"
 export PYTHONUTF8=1 PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1
 # The cluster cancels a job whose GPU memory stays above its shard allowance. Expandable segments
-# keep the memory PyTorch holds close to the memory it actually uses. They need NVML, so a node
-# whose NVML is broken (driver/library mismatch after a driver update) gets the plain allocator
-# with large blocks kept whole instead: same numbers, a little more memory held.
+# keep the memory PyTorch holds close to the memory it actually uses. PyTorch's own caching
+# allocator asserts that NVML starts, so a node whose NVML is broken (driver/library mismatch
+# after a driver update) gets CUDA's stream-ordered allocator instead: same numbers.
 if nvidia-smi -L 2>/dev/null; then
   export PYTORCH_CUDA_ALLOC_CONF="${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}"
 else
-  echo "nvidia-smi not available: NVML unusable on this node, expandable segments off"
-  export PYTORCH_CUDA_ALLOC_CONF="${PYTORCH_CUDA_ALLOC_CONF:-max_split_size_mb:512}"
+  echo "nvidia-smi not available: NVML unusable on this node, using backend:cudaMallocAsync"
+  export PYTORCH_CUDA_ALLOC_CONF="${PYTORCH_CUDA_ALLOC_CONF:-backend:cudaMallocAsync}"
 fi
 
 if [ ! -x "$PY" ]; then

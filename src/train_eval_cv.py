@@ -408,10 +408,13 @@ def gpu_note(phase):
     if DEVICE != "cuda":
         return
     mib = 2 ** 20
-    log(f"GPU {phase}: peak allocated {torch.cuda.max_memory_allocated() / mib:.0f} MiB, "
-        f"peak reserved {torch.cuda.max_memory_reserved() / mib:.0f} MiB, "
-        f"reserved now {torch.cuda.memory_reserved() / mib:.0f} MiB")
-    torch.cuda.reset_peak_memory_stats()
+    try:   # not every allocator backend keeps every statistic
+        log(f"GPU {phase}: peak allocated {torch.cuda.max_memory_allocated() / mib:.0f} MiB, "
+            f"peak reserved {torch.cuda.max_memory_reserved() / mib:.0f} MiB, "
+            f"reserved now {torch.cuda.memory_reserved() / mib:.0f} MiB")
+        torch.cuda.reset_peak_memory_stats()
+    except RuntimeError as e:
+        log(f"GPU {phase}: memory statistics unavailable ({e})")
 
 
 def main():
@@ -568,7 +571,10 @@ def main():
             b, c = score(hs, [v["english"] for v in test])
             fold_scores[d].append((b, c))
             parts.append(f"set={Path(d).name} n={len(test)} BLEU={b:.2f} chrF++={c:.2f}")
-        mem = torch.cuda.max_memory_allocated() / 2 ** 30 if DEVICE == "cuda" else 0.0
+        try:
+            mem = torch.cuda.max_memory_allocated() / 2 ** 30 if DEVICE == "cuda" else 0.0
+        except RuntimeError:   # see gpu_note
+            mem = float("nan")
         gpu_note(f"fold {k}")
         log(f"RESULT fold={k} " + " ".join(parts) + f" best_epoch={keep.epoch:.0f} "
             f"best_val_loss={keep.best:.4f} val_loss_by_epoch={keep.history} minutes={(time.time() - tf) / 60:.1f} "
