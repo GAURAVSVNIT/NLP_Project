@@ -1,0 +1,47 @@
+# Dialect-matched spelling on the Uttarajjhaya (Ardhamagadhi): 3-pass rewritten-Sanskrit stage 1, 5-fold verse-only CV, seed 42
+Parent: run 6838d919 (raw input; stage-1 corpus in the converter's Sattasai spelling): stage-1 only 2.31/23.48, fine-tuned 6.69/26.83 (fold-mean chrF++ 26.82 sd 0.88)
+
+The converter normalises to Sattasai (Maharashtri) spelling: every n as N, no y-glide in vowel hiatus (normalise_prakrit in src/soundchange.py).
+The Uttarajjhaya edition keeps dental n word-initially and writes the ya-sruti glide (ortho_profile_output.txt, per 1,000 words):
+  Uttarajjhaya       initial n:N 61.3:1.0   y-glide 150.4
+  converter output   initial n:N  0.0:54.0  y-glide   0.0
+  Sattasai           initial n:N  0.1:64.8  y-glide   7.2
+2,376 of the Uttarajjhaya's 9,370 words (25%) change when respelled in the converter's convention (build_output_cv_utt.txt);
+on the Sattasai the same respelling changes 71 of 7,897 words and on the Setubandha none (build_output_other_texts.txt).
+
+## Input respelled like the corpus (data/cv_utt_mah, build_normalised.py; references unchanged), cached stage 1, run bcce8ded
+stage-1 only 2.46/23.58, fine-tuned 6.68/27.08 (fold-mean chrF++ 27.07 sd 0.89)
+=== A = 6838d919 (raw input), B = bcce8ded (input respelled)
+verses compared: 766
+A: BLEU=6.69 chrF++=26.83
+B: BLEU=6.68 chrF++=27.08
+B - A  BLEU  : -0.01  95% interval [-0.34, +0.35]  share of resamples with B > A: 0.467
+B - A  chrF++: +0.25  95% interval [-0.07, +0.58]  share of resamples with B > A: 0.935
+Fold chrF++ A -> B: 27.36->27.82, 26.42->26.72, 27.54->27.67, 25.45->25.68, 27.35->27.48 (five of five higher)
+
+## Corpus respelled like the text, run c1ce60c0
+Stage-1 sources after the converter: word-initial N -> n, y-glide inserted before a/A in vowel hiatus (convert "sa2pra_amg").
+The code is on branch orx/ardhamagadhi-corpus-respelled-like-the-text-init (commit 16875ad: ardhamagadhi_spelling in src/soundchange.py,
+check_amg_corpus.py). It is not merged here because src/soundchange.py is part of the stage-1 cache key: merging it would
+invalidate every cached rewritten-Sanskrit stage 1. Respelled corpus, per 1,000 words: initial n:N 54.0:0.0, y-glide 272.5.
+Stage 1 re-run (about 1.5 h), raw input: stage-1 only 2.21/23.77, fine-tuned 6.68/27.15 (fold-mean chrF++ 27.15 sd 0.74)
+=== A = 6838d919 (raw input), B = c1ce60c0 (corpus respelled)
+verses compared: 766
+A: BLEU=6.69 chrF++=26.83
+B: BLEU=6.68 chrF++=27.15
+B - A  BLEU  : -0.01  95% interval [-0.50, +0.40]  share of resamples with B > A: 0.470
+B - A  chrF++: +0.33  95% interval [-0.03, +0.66]  share of resamples with B > A: 0.968
+Fold chrF++ A -> B: 27.36->27.77, 26.42->27.01, 27.54->27.89, 25.45->26.05, 27.35->27.03 (four of five higher)
+=== A = bcce8ded (input respelled), B = c1ce60c0 (corpus respelled)
+verses compared: 766
+A: BLEU=6.68 chrF++=27.08
+B: BLEU=6.68 chrF++=27.15
+B - A  BLEU  : -0.01  95% interval [-0.43, +0.39]  share of resamples with B > A: 0.463
+B - A  chrF++: +0.08  95% interval [-0.30, +0.40]  share of resamples with B > A: 0.676
+
+## Summary
+Matching the spelling, in either direction, gives a small chrF++ gain (+0.25 input side, +0.33 corpus side) that is not significant
+on its own, leaves BLEU unchanged, and is the same in both directions (+0.08 between them). For scale, the parent configuration
+with a second seed scored 6.77/27.01, 0.18 chrF++ above seed 42 (paper, "Seed stability"). Spelling conventions account for
+little of what separates the two varieties; the best Uttarajjhaya system stays the parent (6838d919).
+Both runs ran on node2 with the cudaMallocAsync allocator (node1 NVML driver/library mismatch, 9 Dec).

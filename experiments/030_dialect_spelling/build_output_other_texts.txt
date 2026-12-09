@@ -1,0 +1,2 @@
+data\cv019\verses.tsv -> C:\Users\Gaurav\AppData\Local\Temp\claude\b43e9300952589b7\d316554e-13c8-478a-8f8d-10267f9c7529\scratchpad\norm_test\cv019\verses.tsv: rows=693 changed=71, n->N=18, skipped_lossy=1, words=7897, y-glide dropped=53
+data\cv_setu\verses.tsv -> C:\Users\Gaurav\AppData\Local\Temp\claude\b43e9300952589b7\d316554e-13c8-478a-8f8d-10267f9c7529\scratchpad\norm_test\cv_setu\verses.tsv: rows=135 words=1423

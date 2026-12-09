@@ -1,0 +1,5 @@
+Sattasai (Maharashtri)       words=  7897 | initial न:ण =   0.1: 64.8 | medial न:ण =   2.2:307.6 | final -o:-e =  84.0: 49.6 | hiatus 473.2 | ya   7.2  (per 1000 words)
+Setubandha (Maharashtri)     words=  1423 | initial न:ण =   0.0: 76.6 | medial न:ण =   0.0:406.2 | final -o:-e =  56.9: 59.7 | hiatus 649.3 | ya   0.0  (per 1000 words)
+Uttarajjhaya (Ardhamagadhi)  words=  9370 | initial न:ण =  61.3:  1.0 | medial न:ण =  84.4:167.7 | final -o:-e =  70.8:116.9 | hiatus 200.3 | ya 150.4  (per 1000 words)
+Itihasa, Sanskrit            words= 33858 | initial न:ण =  54.0:  0.0 | medial न:ण = 285.7: 80.8 | final -o:-e =  50.9: 76.2 | hiatus   0.2 | ya 101.5  (per 1000 words)
+Itihasa, converter output    words= 33858 | initial न:ण =   0.0: 54.0 | medial न:ण =   0.0:324.6 | final -o:-e =  87.1: 61.9 | hiatus 412.0 | ya   0.0  (per 1000 words)
