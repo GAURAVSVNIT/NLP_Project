@@ -48,3 +48,29 @@ Pure-Python phrase-based SMT (IBM Model 1 alignment, phrase extraction, lexical 
 
 **[010 — narrative_test_set](010_narrative_test_set/report.md)**
 47 hand-checked Prakrit-Hindi sentence pairs from the two prose stories in the Vajjalagga document, aligned with a length-based DP and with 9 misaligned blocks dropped (56 automatic, 47 kept). Used as a narrative test set. No model generalizes to it: zero-shot 0.75 BLEU / 13.69 chrF++, domain mix 0.66 / 14.92, drill-only 0.69 / 12.73.
+
+## Experiments 011-030 (2026-11 to 2026-12)
+
+Current numbers and verdicts are in `STATUS.md` (sections 0 and 9) and in `paper.tex`. Scores from 011-018 use
+the old test sets and are inflated by templated rows (see 019).
+
+| # | Folder | What it is |
+|---|---|---|
+| 011 | `011_back_translation_pilot` | Hindi->Prakrit back-translation pilot on the drill folds |
+| 012 | `012_decode_sweep` | Decoding-parameter sweep |
+| 014 | `014_full_ft` | IndicTrans2 full fine-tune on the HPC (paper recipe) |
+| 015 | `015_full_split` | New random split; Maharashtri-only vs all-dialect training |
+| 016 / 017 | `016_nllb_paper`, `017_nllb_full` | NLLB-200 3.3B, LoRA and full fine-tune |
+| 018 | `018_bigpool` | Leakage-cleaned training pool |
+| 019 | `019_benchmark_audit` | Audit (templated rows carry the old scores) and the verse-only 5-fold data |
+| 020 | `020_lexicon` | Prakrit dictionary headwords with their Sanskrit source forms |
+| 021 | `021_sound_change` | Learned Sanskrit->Prakrit sound-change converter; rewritten-Itihasa pretraining |
+| 022 | `022_uttarajjhaya` | Uttarajjhaya (Ardhamagadhi) verse benchmark, 766 verses |
+| 023 | `023_setubandha` | Setubandha test-only set, 135 verses |
+| 024 | `024_en2pra` | English->Prakrit on a fixed split (comparison with Choksi et al. 2026) |
+| 025 | `025_significance` | Paired bootstrap tests for the 3-pass results |
+| 026 | `026_tokenizer_fertility` | Pieces per word for Prakrit, Sanskrit and Hindi |
+| 027 | `027_char_smt` | Char-level Prakrit->Sanskrit SMT; Sanskritised benchmark copies |
+| 028 | `028_vocab_ext` | Source-vocabulary extension and three embedding initialisations |
+| 029 | `029_smt_units` | Phrase SMT with word/syllable/char units; constant-output chrF++ floor |
+| 030 | `030_dialect_spelling` | Dialect-matched spelling, input side and corpus side |

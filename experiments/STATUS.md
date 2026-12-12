@@ -1,9 +1,29 @@
 # Prakrit MT: consolidated status
 
-Last updated: 2026-10-11. This file is the single entry point. Each experiment's
-`report.md` has the detail; the index is `README.md`.
+Last updated: 2026-12-12. This file is the single entry point. Each experiment's
+`report.md` or `results.txt` has the detail; the index is `README.md`; the paper draft
+(`paper.tex`, LInDA @ EACL 2027, deadline 15 Dec 2026) has every number with its significance test.
 
-## 1. Where the project stands
+Sections 1-8 are the history up to the benchmark audit of 14 Nov. **Every score before
+section 8 is inflated by templated test rows: use sections 0 and 9 for current numbers.**
+
+## 0. Where the project stands (2026-12-12)
+
+- **Protocol:** genuine verses only, 5-fold cross-validation, pooled BLEU / chrF++, paired bootstrap
+  (1,000 resamples, `tools/compare_runs.py`). Benchmarks: Sattasai, 693 Maharashtri verses (`data/cv019`);
+  Uttarajjhaya, 766 Ardhamagadhi verses (`data/cv_utt`); Setubandha, 135 verses, test only (`data/cv_setu`).
+- **Best system:** IndicTrans2 indic-en-1B, full fine-tune, `san_Deva` source tag, stage 1 = three passes
+  over 75,161 Itihasa Sanskrit-English verses rewritten into Prakrit spelling by the learned sound-change
+  converter (`src/soundchange.py`), then the 5-fold fine-tune.
+  - Sattasai: **2.28 / 21.19** (seed 2: 2.08 / 21.09).
+  - Uttarajjhaya: **6.69 / 26.83** (seed 2: 6.77 / 27.01).
+- **Floor:** a constant string of frequent English words scores 14.0 (Sattasai) and 14.5 (Uttarajjhaya)
+  chrF++ (`experiments/029_smt_units/floor.txt`).
+- **What did not beat the best system:** input Sanskritisation, both views, vocabulary extension (any
+  initialisation, with or without warm-up), dictionary pairs, 6 pretraining passes, dialect-matched spelling,
+  phrase-based SMT. Details in section 9.
+
+## 1. Where the project stood (2026-10-11)
 
 - **Best Prakrit→English:** Exp 004, LoRA on IndicTrans2 indic-en-1B: 9.81 BLEU / 25.30 chrF++ on the 100-line test.
 - **Best Prakrit→Hindi on the drill domain, by cross-validation:** Exp 008, drill-only LoRA: 4.57 BLEU / 20.96 chrF++, pooled over all 267 drill pairs.
@@ -86,3 +106,48 @@ Re-scoring the saved outputs by subset shows the headline scores are carried by 
 - **Near-duplicates.** 21 of the 145 split015 test rows have a training row at 0.8 or higher similarity; all 21 are templated rows.
 
 Consequence: real Sattasai verse translation is at about 0.8 BLEU / 17 chrF++ for every system so far. New experiments use a verse-only, cross-validated protocol (see the experiment tree).
+
+## 9. Rounds 3-5 on the verse-only protocol (2026-11-14 to 2026-12-09)
+
+BLEU / chrF++, 5-fold CV, seed 42 unless stated. "Sig." = 95% paired-bootstrap interval excludes 0.
+
+| Exp | Question | Sattasai | Uttarajjhaya | Verdict |
+|---|---|---|---|---|
+| 019 | Baseline, no pretraining, Hindi tag / Sanskrit tag | 1.26 / 17.20; 1.11 / 17.85 | - ; 3.70 / 21.62 | Sanskrit tag better (+0.65, sig.) |
+| 020 | Dictionary entries as training pairs | 1.28 / 17.93 | - | No gain |
+| 021 | Stage 1 on Sanskrit, 1 pass / 3 passes | 1.39 / 19.27; 1.50 / 19.75 | 4.84 / 23.93; 5.52 / 24.92 | Helps |
+| 021 | Stage 1 on randomly edited Sanskrit (control) | 1.38 / 19.19 | - | Same as plain Sanskrit |
+| 021 | Stage 1 on converter-rewritten Sanskrit, 1 / 3 / 6 passes | 1.83 / 20.43; **2.28 / 21.19**; 1.95 / 21.17 | 5.89 / 25.56; **6.69 / 26.83**; - | Best; 3 passes, sig. over plain Sanskrit |
+| 022 | Uttarajjhaya benchmark (Jacobi, SBE 45) | | 766 verses | Data |
+| 023 | Setubandha test set (Handique) | | | 135 verses, test only |
+| 024 | English->Prakrit on Choksi et al.'s setting | | | Not comparable (their test set unpublished) |
+| 025 | Significance of the 3-pass results | | | `experiments/025_significance/results.txt` |
+| 026 | Tokenizer fertility | 2.82 pieces/word | 2.44 | Prakrit splits more than Sanskrit (2.55) |
+| 027 | Input Sanskritised by a char-level Prakrit->Sanskrit SMT | 20.50 (Sanskrit PT) | 26.13 (Sanskrit PT) | Helps plain-Sanskrit PT, below rewritten-data PT (-0.69, sig.) |
+| 027 | Both views (raw + Sanskritised) | 20.88 | 26.44 | Below best (-0.31, -0.39, sig.) |
+| 028 | Vocabulary +8k Prakrit pieces, no PT: random / mean / Sanskrit-grounded | 17.27 / 17.36 / 17.86 | 19.85 / 20.45 / 21.45 | Only Sanskrit-grounded is free; none beats unextended |
+| 028 | +8k with 3-pass PT: random / mean / Sanskrit-grounded / rescaled / warmed up | 19.77 / 20.46 / 20.94 / 20.61 / 20.68 | - | All below unextended 21.19 |
+| 029 | Phrase-based SMT, word / syllable / char units | 0.01 / 4.03 ... 0.12 / 19.19 (char) | 0.23 / 20.94 (char) | Long frequent-word strings, BLEU near the floor |
+| 030 | Dialect-matched spelling: input respelled like the corpus / corpus respelled like the text | - | 6.68 / 27.08; 6.68 / 27.15 | +0.25, +0.33 chrF++, not sig.; size of the seed spread (0.18) |
+
+Ideas checked and dropped on 9 Dec: Pali-English pretraining data (the translator asked that their work
+not be used for AI); consensus decoding over runs (changes the metric, not the translation).
+
+Code for 030's corpus respelling stays on branch `orx/ardhamagadhi-corpus-respelled-like-the-text-init`:
+merging it would change `src/soundchange.py`, which is part of the stage-1 cache key, and force every later
+experiment to redo the 1.5-hour stage 1.
+
+## 10. HPC layout (SVNIT, `pruthwikmishra@172.21.0.10`)
+
+- Partition `gpu`, two nodes, one H100 each split into 94 shards (~1019 MiB each); jobs ask `--gres=shard:24`.
+  A root watchdog cancels a job whose GPU memory stays above its shards ("CANCELLED by 0"). Two jobs per account.
+- **Since 2026-12-09 data and models live on `/data`**, which is NFS-exported to the nodes like `/home`:
+  `~/prakrit_pp/models`, `~/prakrit_pp/data` and `~/prakrit_pp/data_ext` are symlinks to
+  `/data/test-code/pruthwikmishra/prakrit_pp/` (49 GB moved; `/home` is a shared 14 TB disk at 100%).
+  Code, job scripts, `.venv` (7 GB) and `orx_out` stay in `~/prakrit_pp`. Paths in `scripts/run.sh`
+  (`PRAKRIT_HOME`, default `$HOME/prakrit_pp`) are unchanged. Put new model folders under `/data`, not `/home`.
+- `models/stage1_cache/` holds seven 4 GB stage-1 checkpoints keyed by setup; `316431f2f5577429.pt` is the
+  3-pass rewritten-Sanskrit stage 1 of the best system. `models/release/` holds the 2 GB demo model.
+- Since 2026-12-09 both nodes report an NVML driver/library mismatch. `scripts/run.sh` falls back to
+  `PYTORCH_CUDA_ALLOC_CONF=backend:cudaMallocAsync`, which works on node2; node1's GPU has no free memory,
+  so jobs are launched with `--exclude node1` until the admin reloads the driver.
