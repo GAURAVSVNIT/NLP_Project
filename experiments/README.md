@@ -74,3 +74,4 @@ the old test sets and are inflated by templated rows (see 019).
 | 028 | `028_vocab_ext` | Source-vocabulary extension and three embedding initialisations |
 | 029 | `029_smt_units` | Phrase SMT with word/syllable/char units; constant-output chrF++ floor |
 | 030 | `030_dialect_spelling` | Dialect-matched spelling, input side and corpus side |
+| 031 | `031_mono_corpus` | Clean Devanagari monolingual Prakrit: 49,194 lines / 433k words, plus 14,958 Apabhramsha lines; test verses removed |

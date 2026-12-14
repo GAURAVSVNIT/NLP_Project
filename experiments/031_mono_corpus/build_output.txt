@@ -1,0 +1,66 @@
+== per text: role, raw lines, header, short, sanskrit-only, duplicate, test overlap, kept
+Chapp                                      prakrit     raw=   342 hdr=   0 short=   10 skt=    0 dup=     0 overlap=   4 kept=   328
+PāiLaNā                                    prakrit     raw=   559 hdr=   0 short=    6 skt=    0 dup=     0 overlap=   0 kept=   553
+SurSuCa                                    prakrit     raw=  8981 hdr=   0 short= 1439 skt=    2 dup=    27 overlap=   0 kept=  7513
+Dhutt                                      prakrit     raw=   985 hdr=   0 short=   48 skt=   17 dup=     2 overlap=   0 kept=   918
+GāSa                                       benchmark   raw=  1998 hdr=   0 short=  108 skt=    0 dup=     0 overlap=   0 kept=     0
+DēNāMā                                     excluded    raw=    17 hdr=   0 short=    3 skt=    0 dup=     0 overlap=   0 kept=     0
+VajLag                                     prakrit     raw=  2479 hdr=   0 short=  560 skt=    4 dup=     5 overlap=  65 kept=  1845
+GāRaKō                                     prakrit     raw=  1906 hdr=   0 short=  333 skt=    4 dup=    48 overlap=  63 kept=  1458
+SubhāGāSaṁ                                 prakrit     raw=   267 hdr=   0 short=   17 skt=    0 dup=    11 overlap=   3 kept=   236
+SubhāPajjSaṁ                               prakrit     raw=   190 hdr=   0 short=   13 skt=    0 dup=     0 overlap=   0 kept=   177
+Līlā                                       prakrit     raw=  2733 hdr=   0 short=  410 skt=    0 dup=    10 overlap=   0 kept=  2313
+Sētu                                       benchmark   raw=  2829 hdr=   0 short= 1031 skt=    0 dup=     0 overlap=   0 kept=     0
+prakrtapaingalam                           apabhramsha raw=  1321 hdr=   0 short=  489 skt=    5 dup=     4 overlap=   2 kept=   821
+VaraBhā                                    excluded    raw=  2836 hdr=   0 short= 2067 skt=    0 dup=     0 overlap=   0 kept=     0
+prakrtaprakasa                             excluded    raw=    39 hdr=   0 short=   23 skt=    0 dup=     0 overlap=   0 kept=     0
+PaumaCa                                    prakrit     raw= 18407 hdr=   0 short= 1557 skt=  425 dup=    27 overlap=   1 kept= 16397
+GaüḍVa                                     prakrit     raw=  2721 hdr=   0 short=  982 skt=    1 dup=     9 overlap=   1 kept=  1728
+Agam_01_Angsuttam_01_Moolam_Aayaro_00370   prakrit     raw=  1047 hdr=   0 short=   35 skt=    1 dup=     7 overlap=   2 kept=  1002
+Agam_02_Angsuttam_02_Moolam_Suyagado_003   prakrit     raw=  1782 hdr=   0 short=   62 skt=    1 dup=    26 overlap=   5 kept=  1688
+Agam_03_Angsuttam_03_Moolam_Thanam_00370   prakrit     raw=  1786 hdr=   0 short=   44 skt=    1 dup=     2 overlap=   1 kept=  1738
+Agam_06_Angsuttam_06_Moolam_Nayadhammaka   prakrit     raw=  1100 hdr=   0 short=   13 skt=    1 dup=    10 overlap=   0 kept=  1076
+Agam_34_Cheyasuttam_01_Moolam_Nisiham_00   prakrit     raw=  1452 hdr=   0 short=   19 skt=    1 dup=    24 overlap=   1 kept=  1407
+Agam_35_Cheyasuttam_02_Moolam_Bruhatkapp   prakrit     raw=   245 hdr=   0 short=   10 skt=    0 dup=     5 overlap=   0 kept=   230
+Agam_41_Mulsuttam_02_Moolam_Pindnijutti_   prakrit     raw=  2138 hdr=   0 short=  718 skt=    0 dup=     7 overlap=   0 kept=  1413
+Agam_42_Mulsuttam_03_Moolam_Dasaveyaliya   prakrit     raw=  1097 hdr=   0 short=   44 skt=    2 dup=    49 overlap=  17 kept=   985
+Agam_43_Mulsuttam_04_Moolam_Uttarjjhayan   benchmark   raw=  3492 hdr=   0 short=  130 skt=    0 dup=     0 overlap=   0 kept=     0
+Agam_44_Chuliyaa_01_Moolam_Nandisuyam_00   prakrit     raw=   478 hdr=   0 short=  191 skt=    0 dup=     0 overlap=   0 kept=   287
+Agam_45_Chuliyaa_02_Moolam_Anuogdaaraaim   prakrit     raw=  1042 hdr=   0 short=  353 skt=    6 dup=    24 overlap=   0 kept=   659
+Acharanga Sutra (Ayaranga)                 prakrit     raw=  1335 hdr=   5 short=  151 skt=    0 dup=    70 overlap=   8 kept=  1101
+Dashavaikalika Sutra (Dasaveyaliya)        prakrit     raw=  1313 hdr=   5 short=   58 skt=    6 dup=   162 overlap=  15 kept=  1067
+Dhurtakhyana                               prakrit     raw=  1055 hdr=   5 short=  111 skt=   17 dup=   477 overlap=   0 kept=   445
+Gathasaptashati (Hala)                     benchmark   raw=  2045 hdr=   7 short=  113 skt=    0 dup=     0 overlap=   0 kept=     0
+Isibhasiyaim (Rishivachanani)              prakrit     raw=  1535 hdr=   5 short=   57 skt=    0 dup=    80 overlap=   5 kept=  1388
+Pauma Chariya (Vimala Suri)                apabhramsha raw= 20484 hdr=   7 short= 4960 skt=   26 dup=  1354 overlap=   0 kept= 14137
+Sutrakritanga (Suyagadanga)                prakrit     raw=  1340 hdr=   5 short=   32 skt=    0 dup=    60 overlap=   1 kept=  1242
+Uttaradhyayana Sutra (Uttarajjhayana)      benchmark   raw=  3763 hdr=   5 short=  109 skt=    0 dup=     0 overlap=   0 kept=     0
+== prakrit: 49194 lines, 433494 words, by variety {'maharashtri': 33911, 'ardhamagadhi': 15283}
+== apabhramsha: 14958 lines, 103066 words, by variety {'apabhramsha': 14958}
+== removed for benchmark overlap: 194 lines; by benchmark {'sattasai': 138, 'uttarajjhaya': 56}
+== transliteration check: romanised benchmark text, transliterated, vs our Devanagari verse
+sattasai: 691 verses matched; character error rate median 0.000, mean 0.047; exact 595 (86%); under 5% 90%
+   edition: ओ हिअअ मडहसरिआजलरअहीरंतदीहदारु व्व,ठाणे ठाणे च्चिअ लग्गमाण केणा ऽवि डज्झिहिसि
+   ours:    ओ हिअअ मडहसरिआजलरअहीरंतदीहदारु व्व ठाणे ठाणे च्चिअ लग्गमाण केणा वि डज्झिहिसि
+   edition: णा ऽहं दूई ण तुमं पिओ त्ति को अम्ह एत्थ वावारो,सा मरइ तुज्झ अअसो एअं धम्मक्खरं भणिमो
+   ours:    णा हं दूई ण तुमं पिओ त्ति को अम्ह एत्थ वावारो सा मरइ तुज्झ अअसो एअं धम्मक्खरं भणिमो
+   edition: अण्णुअ णा ऽहं कुविआ उवऊहसु किं मुहा पसाएसि,तुह मण्णुसमुप्पाएण मज्झ माणेण वि ण कज्जं
+   ours:    अण्णुअ णा हं कुविआ उवऊहसु किं मुहा पसाएसि तुह मण्णुसमुप्पाएण मज्झ माणेण वि ण कज्जं
+   edition: तुज्झ ऽंगराअसेसेण सामली तह खरेण सोमारा,सा किर गोलातूहे ण्हाआ जंवूकसाएण
+   ours:    तुज्झ ंगराअसेसेण सामली तह खरेण सोमारा सा किर गोलातूहे ण्हाआ जंवूकसाएण
+setubandha: 124 verses matched; character error rate median 0.000, mean 0.187; exact 69 (56%); under 5% 58%
+   edition: अब्भत्थणं ण गेण्हइ तीरइ तिहुअणसिरीअ वि ण लोहेउं,ण गणेइ सरीरवहं कह मण्णे हेज्ज जाणई साणुणआ
+   ours:    अब्भत्थणं ण गेण्हइतीरइ तिहुअणसिरीअ वि ण लोहेउं ण गणेइ सरीरवहंकह मण्णे होज्ज जाणई साणुणआ
+   edition: सव्वस्स अ एस गई ण उणो माणुण्णआण इममवसाणं,अणुसरिसं ति भणंती आहंतूण पडिआ थिरं थणअलसं
+   ours:    सव्वस्स अ एस गईण उणो माणुण्णआण इमम् अवसाणं अणुसरिसं ति भणंतीआहंतूण पडिआ थिरं थणअलसं
+   edition: किमु जीअंतीअ तुमे जइ अलिअं सहि ण होज्ज राहवमरणं,अणहे उण रहुणाहे तुह मे मरणविहुरं किलम्मइ हिअअं
+   ours:    किम् उ जीअंतीअ तुमेजइ अलिअं सहि ण होज्ज राहवमरणं अणहे उण रहुणाहेतुह मे मरणविहुरं किलम्मइ हिअअं
+uttarajjhaya: 765 verses matched; character error rate median 0.000, mean 0.025; exact 722 (94%); under 5% 95%
+   edition: आणानिद्देसकरे, गुरुणमुववायकारए इंगियागारसंपन्ने, से विनीए त्ति वुच्चई
+   ours:    आणानिद्देसकरे गुरूणम् उववायकारए इंगियागारसंपन्ने से विणीए त्ति वुच्चई
+   edition: सुवण्णरुप्पस्स उ पव्वया भवे सिया हु केलासमा असंखया नरस्स लुद्धस्स न तेहिं किंचि इच्छा हु आगाससमा अनंतया
+   ours:    सुवण्णरुप्पस्स उ पव्वया भवे सिया हु केलाससमा असंखया नरस्स लुद्धस्स न तेहिं किंचि इच्छा उ आगाससमा अणंतिया
+   edition: समुद्दगंभीरसमा दुरासया अचक्किया केणइ दुप्पहंसया सुयस्स पुण्णा विउलस्स ताइणो खवित्तु कम्मं गइमुत्तमं गया
+   ours:    समुद्दगंभीरसमा दुरासया अचक्किया केणइ दुप्पहंसया सुयस्स पुण्णा विउलस्स ताइणो खवित्तु कम्मं गइम् उत्तमं गया
+   edition: आसीमो भायरा दोवि, अन्नमन्नवसानुगा अन्नमन्नमनुरत्ता, अन्नमन्नहिएसिणो
+   ours:    आसीमु भायरो दो वि अन्नम् अन्नवसाणुगा अन्नमन्नम् अणूरत्ता अन्नमन्नहिएसिणो

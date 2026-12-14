@@ -1,6 +1,6 @@
 # Prakrit MT: consolidated status
 
-Last updated: 2026-12-12. This file is the single entry point. Each experiment's
+Last updated: 2026-12-14. This file is the single entry point. Each experiment's
 `report.md` or `results.txt` has the detail; the index is `README.md`; the paper draft
 (`paper.tex`, LInDA @ EACL 2027, deadline 15 Dec 2026) has every number with its significance test.
 
@@ -22,6 +22,10 @@ section 8 is inflated by templated test rows: use sections 0 and 9 for current n
 - **What did not beat the best system:** input Sanskritisation, both views, vocabulary extension (any
   initialisation, with or without warm-up), dictionary pairs, 6 pretraining passes, dialect-matched spelling,
   phrase-based SMT. Details in section 9.
+
+- **Plan since 14 Dec:** no LInDA submission; research continues. Next lever: the monolingual corpus of Exp 031
+  (49,194 lines of real Prakrit in benchmark spelling, test verses removed), for denoising, back-translation
+  and self-training.
 
 ## 1. Where the project stood (2026-10-11)
 
