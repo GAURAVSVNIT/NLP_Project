@@ -56,6 +56,7 @@ DEFAULTS = {
     "train_sets": None,         # data dirs whose other-fold verses are trained on; default [data_dir]
     "test_sets": None,          # data dirs whose held-out fold is scored; default [data_dir]
     "vocab_ext": None,          # {"dir": "data/vocab_ext/k8000", "init": "sanskrit"}: see src/vocab_ext.py
+    "mono": None,               # stage 1b after stage 1: {"mask_prob": 0.15, "mix": 1, ...}, see mono_stage()
 }
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 VOCAB = {}                      # set by main() when the config extends the source vocabulary
@@ -239,6 +240,113 @@ def pretrain(cfg, tok, ip, model_path, rows, max_steps=-1):
     model.eval()
     state = {k: v.detach().to("cpu", copy=True) for k, v in model.state_dict().items()}
     return model, state
+
+
+def mono_rows(cfg, n=None):
+    """Monolingual Prakrit lines (Exp 031; benchmark verses already removed) for the masked stage."""
+    mc = cfg["mono"]
+    with open(mc.get("file", "data/mono/prakrit_mono.tsv"), encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f, delimiter="\t")
+                if not mc.get("varieties") or r["variety"] in mc["varieties"]]
+    random.Random(cfg["seed"]).shuffle(rows)
+    return [{"prakrit": r["devanagari"], "subset": "pretrain"} for r in rows[:n or len(rows)]]
+
+
+def mask_tokens(ids, tok, prob, gen):
+    """BERT-style masking of one tokenised line: of the chosen pieces 80% become <unk> (the source
+    vocabulary has no mask piece), 10% a random piece, 10% stay. The two language tags and </s> are
+    never chosen. Returns masked ids and labels (-100 where nothing is predicted)."""
+    ids = torch.tensor(ids)
+    labels = torch.full_like(ids, -100)
+    cand = torch.arange(2, len(ids) - 1)
+    if len(cand) == 0:
+        return ids, labels
+    pick = cand[torch.rand(len(cand), generator=gen) < prob]
+    if len(pick) == 0:
+        pick = cand[torch.randint(len(cand), (1,), generator=gen)]
+    labels[pick] = ids[pick]
+    r = torch.rand(len(pick), generator=gen)
+    ids[pick[r < 0.8]] = tok.unk_token_id
+    rnd = pick[(r >= 0.8) & (r < 0.9)]
+    ids[rnd] = torch.randint(4, tok.src_vocab_size, (len(rnd),), generator=gen)
+    return ids, labels
+
+
+def mono_stage(cfg, tok, ip, model, mono, trans, max_steps=-1):
+    """Stage 1b: masked-piece prediction on real Prakrit with the encoder alone. The decoder's
+    vocabulary is English only, so Prakrit cannot be generated; the encoder's output at a masked
+    position is scored against the (tied) source embedding matrix instead. After every `mix`
+    masked batches one translation batch from the stage-1 corpus keeps encoder and decoder aligned."""
+    mc = cfg["mono"]
+    gen = torch.Generator().manual_seed(cfg["seed"])
+    src = prep_sources(ip, cfg, mono)
+    enc_ids = tok(src, truncation=True, max_length=cfg["max_len"])["input_ids"]
+    tds = build_dataset(tok, ip, cfg, trans) if trans else None
+    coll = DataCollatorForSeq2Seq(tok, model=model, label_pad_token_id=-100)
+    bs, accum, mix = mc.get("batch", 16), mc.get("grad_accum", 2), mc.get("mix", 1)
+    n_mlm = (len(enc_ids) // bs) * mc.get("epochs", 1)
+    steps = n_mlm // accum if max_steps < 0 else max_steps
+    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=mc.get("lr", 3e-5),
+                            weight_decay=cfg["weight_decay"])
+    sched = transformers.get_linear_schedule_with_warmup(opt, int(cfg["warmup_ratio"] * steps), steps)
+    emb = model.model.encoder.embed_tokens.weight
+    model.gradient_checkpointing_enable()
+    model.train()
+    order = [i for _ in range(mc.get("epochs", 1)) for i in torch.randperm(len(enc_ids), generator=gen).tolist()]
+    t_order = torch.randperm(len(tds), generator=gen).tolist() if tds else []
+    pos = tpos = 0
+    acc = {"mlm": [], "tr": [], "hit": []}
+    log(f"MONO lines={len(enc_ids)} optimizer steps={steps} settings={json.dumps(mc, sort_keys=True)}")
+    for step in range(1, steps + 1):
+        for micro in range(accum):
+            batch_ix = [order[(pos + j) % len(order)] for j in range(bs)]
+            pos += bs
+            pairs = [mask_tokens(enc_ids[i], tok, mc.get("mask_prob", 0.15), gen) for i in batch_ix]
+            L = max(len(x) for x, _ in pairs)
+            ids = torch.full((bs, L), tok.pad_token_id)
+            lab = torch.full((bs, L), -100)
+            att = torch.zeros((bs, L), dtype=torch.long)
+            for j, (x, y) in enumerate(pairs):
+                ids[j, :len(x)], lab[j, :len(y)], att[j, :len(x)] = x, y, 1
+            ids, lab, att = ids.to(DEVICE), lab.to(DEVICE), att.to(DEVICE)
+            with torch.autocast(DEVICE, dtype=torch.bfloat16, enabled=(DEVICE == "cuda")):
+                h = model.model.encoder(input_ids=ids, attention_mask=att).last_hidden_state
+                sel = lab != -100
+                logits = torch.nn.functional.linear(h[sel], emb).float()
+            loss = torch.nn.functional.cross_entropy(logits, lab[sel])
+            (loss / accum).backward()
+            acc["mlm"].append(loss.item())
+            acc["hit"].append((logits.argmax(-1) == lab[sel]).float().mean().item())
+            if tds and (pos // bs) % mix == 0:
+                tb = coll([tds[t_order[(tpos + j) % len(t_order)]] for j in range(mc.get("trans_batch", 8))])
+                tpos += mc.get("trans_batch", 8)
+                tb = {k: v.to(DEVICE) for k, v in tb.items()}
+                with torch.autocast(DEVICE, dtype=torch.bfloat16, enabled=(DEVICE == "cuda")):
+                    out = model(**tb)
+                tl = torch.nn.functional.cross_entropy(out.logits.float().view(-1, out.logits.size(-1)),
+                                                       tb["labels"].view(-1), ignore_index=-100,
+                                                       label_smoothing=cfg["label_smoothing"])
+                (tl / accum).backward()
+                acc["tr"].append(tl.item())
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        opt.step()
+        sched.step()
+        opt.zero_grad(set_to_none=True)
+        if step % 100 == 0 or step == steps:
+            mean = lambda v: sum(v) / len(v) if v else float("nan")
+            log(f"MONO step {step}/{steps} masked_loss={mean(acc['mlm']):.4f} masked_acc={mean(acc['hit']):.3f} "
+                f"translation_loss={mean(acc['tr']):.4f}")
+            acc = {"mlm": [], "tr": [], "hit": []}
+    del opt, sched
+    model.eval()
+    return {k: v.detach().to("cpu", copy=True) for k, v in model.state_dict().items()}
+
+
+def mono_cache(cfg):
+    """Stage-1b weights: keyed by the stage-1 file and everything the masked stage uses."""
+    h = hashlib.sha1((stage1_cache(cfg).name + json.dumps(cfg["mono"], sort_keys=True)).encode("utf-8"))
+    h.update(Path(cfg["mono"].get("file", "data/mono/prakrit_mono.tsv")).read_bytes())
+    return Path(os.environ.get("PRAKRIT_MODELS", "models")) / "stage1_cache" / f"mono_{h.hexdigest()[:16]}.pt"
 
 
 def embed_warmup(cfg, tok, ip, model, rows, warm, max_steps=-1):
@@ -482,6 +590,8 @@ def main():
         st = None
         if cfg["pretrain"]:
             m, st = pretrain(cfg, tok, ip, model_path, pretrain_rows(cfg, n=64), max_steps=2)
+            if cfg["mono"]:
+                st = mono_stage(cfg, tok, ip, m, mono_rows(cfg, n=64), pretrain_rows(cfg, n=16), max_steps=2)
             del m
             free_gpu()
             if os.environ.get("PREFLIGHT_ONLY") == "1":   # functional test of the weight cache round trip
@@ -540,6 +650,22 @@ def main():
                 log(f"PRETRAIN saved stage-1 weights to {cache}")
         score_all(m, "stage1-only", stage1)   # stage 1 alone: no verse has been seen yet
         log(f"PRETRAIN minutes={(time.time() - tp) / 60:.1f}")
+        if cfg["mono"]:   # stage 1b: masked pieces of real Prakrit, starting from the stage-1 weights
+            tp, cache = time.time(), mono_cache(cfg)
+            if cache.exists():
+                init_state = torch.load(cache, map_location="cpu")
+                m.load_state_dict(init_state)
+                log(f"MONO loaded stage-1b weights from {cache}")
+            else:
+                n_tr = cfg["mono"].get("trans_rows", 20000)
+                init_state = mono_stage(cfg, tok, ip, m, mono_rows(cfg), pretrain_rows(cfg, n=n_tr) if n_tr else [])
+                if cfg["mono"].get("cache", True):
+                    tmp = cache.with_suffix(f".{os.getpid()}.tmp")
+                    torch.save(init_state, tmp)
+                    os.replace(tmp, cache)
+                    log(f"MONO saved stage-1b weights to {cache}")
+            score_all(m, "stage1b-only", {})   # the hypotheses file keeps the stage-1 column
+            log(f"MONO minutes={(time.time() - tp) / 60:.1f}")
         del m
         free_gpu()
         gpu_note("stage 1")
