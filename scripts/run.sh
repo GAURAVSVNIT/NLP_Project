@@ -15,6 +15,14 @@ PRAKRIT_HOME="${PRAKRIT_HOME:-$HOME/prakrit_pp}"
 PY="${PRAKRIT_PYTHON:-$PRAKRIT_HOME/.venv/bin/python}"
 export PRAKRIT_MODELS="${PRAKRIT_MODELS:-$PRAKRIT_HOME/models}"
 export PRAKRIT_OUT="${PRAKRIT_OUT:-$PRAKRIT_HOME/orx_out}"
+# models/ (and data_ext/ beside it) are links from $PRAKRIT_HOME into the login node's /data.
+# The compute nodes see that disk one level down (autofs: /data -> /nfsroot/data, whose key
+# `data` mounts server:/data), so a link that resolves on the login node dangles here.
+if [ ! -e "$PRAKRIT_MODELS/" ] && [ -L "$PRAKRIT_MODELS" ]; then
+  t="$(readlink "$PRAKRIT_MODELS")"
+  case "$t" in /data/*) [ -d "/data/data${t#/data}" ] && PRAKRIT_MODELS="/data/data${t#/data}" ;; esac
+  echo "models link does not resolve on this node; using $PRAKRIT_MODELS"
+fi
 export PYTHONUTF8=1 PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1
 # The cluster cancels a job whose GPU memory stays above its shard allowance. Expandable segments
