@@ -29,6 +29,27 @@ from IndicTransToolkit.processor import IndicProcessor
 from transformers import (AutoModelForSeq2SeqLM, AutoTokenizer, DataCollatorForSeq2Seq,
                           Seq2SeqTrainer, Seq2SeqTrainingArguments, TrainerCallback)
 
+try:   # advisory run signals for the dashboard; a missing or broken helper never stops a run
+    import orx_run as orx
+except Exception:
+    sys.stderr.write("orx_run.py is missing, so this run reports no progress\n")
+
+    class _Off:
+        def __getattr__(self, name):
+            return self
+
+        def __call__(self, *args, **kwargs):
+            return self
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+    sys.modules["orx_run"] = _Off()
+    import orx_run as orx
+
 DEFAULTS = {
     "name": "unnamed",
     "model": "indictrans2-indic-en-1B",
@@ -60,6 +81,7 @@ DEFAULTS = {
 }
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 VOCAB = {}                      # set by main() when the config extends the source vocabulary
+RUN = None                      # the run reporter, set by main() once the stage plan is declared
 
 
 def log(msg):
@@ -272,7 +294,7 @@ def mask_tokens(ids, tok, prob, gen):
     return ids, labels
 
 
-def mono_stage(cfg, tok, ip, model, mono, trans, max_steps=-1):
+def mono_stage(cfg, tok, ip, model, mono, trans, max_steps=-1, run=None):
     """Stage 1b: masked-piece prediction on real Prakrit with the encoder alone. The decoder's
     vocabulary is English only, so Prakrit cannot be generated; the encoder's output at a masked
     position is scored against the (tied) source embedding matrix instead. After every `mix`
@@ -297,6 +319,8 @@ def mono_stage(cfg, tok, ip, model, mono, trans, max_steps=-1):
     pos = tpos = 0
     acc = {"mlm": [], "tr": [], "hit": []}
     log(f"MONO lines={len(enc_ids)} optimizer steps={steps} settings={json.dumps(mc, sort_keys=True)}")
+    if run is not None:   # the only stage whose length the run itself decides
+        run.phase("mono", total=steps, unit="steps")
     for step in range(1, steps + 1):
         for micro in range(accum):
             batch_ix = [order[(pos + j) % len(order)] for j in range(bs)]
@@ -336,6 +360,8 @@ def mono_stage(cfg, tok, ip, model, mono, trans, max_steps=-1):
             mean = lambda v: sum(v) / len(v) if v else float("nan")
             log(f"MONO step {step}/{steps} masked_loss={mean(acc['mlm']):.4f} masked_acc={mean(acc['hit']):.3f} "
                 f"translation_loss={mean(acc['tr']):.4f}")
+            if run is not None:
+                run.step(step, masked_loss=mean(acc["mlm"]), masked_acc=mean(acc["hit"]))
             acc = {"mlm": [], "tr": [], "hit": []}
     del opt, sched
     model.eval()
@@ -460,6 +486,8 @@ def release(cfg, tok, ip, ip_inf, model_path, sets, train_dirs, aux, init_state)
     stopping) instead of the folds, saved in bf16 with the base model's tokenizer and code files.
     Its validation scores are no benchmark: the folds' pooled scores remain the results."""
     import shutil
+    if RUN is not None:
+        RUN.phase("release")
     train, val = [], []
     for d in train_dirs:
         idx = list(range(len(sets[d])))
@@ -586,6 +614,20 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
 
+    # What the run dashboard draws (see src/orx_run.py): every stage this config goes through, then one
+    # `::orx::` line per stage boundary and per measure. A total the run only learns as it goes is
+    # announced at the stage itself, such as the masked stage's optimizer steps.
+    stages = ["preflight"] if cfg["preflight"] else []
+    if cfg["pretrain"]:
+        stages += ["stage1", "mono"] if cfg["mono"] else ["stage1"]
+    if cfg.get("release"):
+        stages.append("release")
+    else:
+        stages.append({"phase": "folds", "of": len(cfg["folds"]), "unit": "folds"})
+    orx.plan(stages)
+    global RUN
+    RUN = orx.progress(phase=stages[0] if isinstance(stages[0], str) else stages[0]["phase"])
+
     if cfg["preflight"]:  # exercises every code path on a few rows so a bug fails in the first minute
         st = None
         if cfg["pretrain"]:
@@ -620,6 +662,8 @@ def main():
             store.update({(v["set"], v["id"]): h for v, h in zip(sets[d], out)})
             b, c = score(out, [v["english"] for v in sets[d]])
             log(f"RESULT {label} pooled set={Path(d).name} n={len(sets[d])} BLEU={b:.2f} chrF++={c:.2f}")
+            if RUN is not None and label != "zero-shot" and d == test_dirs[0]:
+                RUN.step(0, chrf=c, bleu=b)   # the untrained model is a reference, not a stage of its own
 
     zero = {}
     if cfg["zero_shot"]:
@@ -631,6 +675,8 @@ def main():
 
     init_state, stage1 = None, {}
     if cfg["pretrain"]:
+        if RUN is not None:
+            RUN.phase("stage1")
         tp = time.time()
         cache = stage1_cache(cfg)
         if cache.exists():
@@ -658,7 +704,8 @@ def main():
                 log(f"MONO loaded stage-1b weights from {cache}")
             else:
                 n_tr = cfg["mono"].get("trans_rows", 20000)
-                init_state = mono_stage(cfg, tok, ip, m, mono_rows(cfg), pretrain_rows(cfg, n=n_tr) if n_tr else [])
+                init_state = mono_stage(cfg, tok, ip, m, mono_rows(cfg), pretrain_rows(cfg, n=n_tr) if n_tr else [],
+                                        run=RUN)
                 if cfg["mono"].get("cache", True):
                     tmp = cache.with_suffix(f".{os.getpid()}.tmp")
                     torch.save(init_state, tmp)
@@ -674,7 +721,9 @@ def main():
         return release(cfg, tok, ip, ip_inf, model_path, sets, train_dirs, aux, init_state)
 
     hyp, fold_scores = {}, {d: [] for d in test_dirs}
-    for k in cfg["folds"]:
+    if RUN is not None:
+        RUN.phase("folds", total=len(cfg["folds"]), unit="folds")
+    for i, k in enumerate(cfg["folds"], 1):
         tf = time.time()
         train, val = [], []
         for d in train_dirs:   # every training set gives a tenth of its other-fold verses to validation
@@ -697,6 +746,8 @@ def main():
             b, c = score(hs, [v["english"] for v in test])
             fold_scores[d].append((b, c))
             parts.append(f"set={Path(d).name} n={len(test)} BLEU={b:.2f} chrF++={c:.2f}")
+        if RUN is not None:   # the first test set is this run's headline; other sets become rows below
+            RUN.step(i, chrf=fold_scores[test_dirs[0]][-1][1], bleu=fold_scores[test_dirs[0]][-1][0])
         try:
             mem = torch.cuda.max_memory_allocated() / 2 ** 30 if DEVICE == "cuda" else 0.0
         except RuntimeError:   # see gpu_note
@@ -723,6 +774,8 @@ def main():
             f"chrF++={statistics.mean(cs):.2f} sd={sd(cs):.2f} folds={len(bs)}")
         metrics["sets"][name] = {"n": len(rows), "pooled_bleu": b, "pooled_chrfpp": c, "fold_bleu": bs,
                                  "fold_chrfpp": cs, "trained_on": d in train_dirs}
+        if RUN is not None:   # a table's rows are the same numbers for every test set, not just the first
+            RUN.row("results", set=name, chrf=round(c, 2), bleu=round(b, 2))
     log(f"TOTAL minutes={(time.time() - t0) / 60:.1f}")
 
     (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=1, ensure_ascii=False), encoding="utf-8")

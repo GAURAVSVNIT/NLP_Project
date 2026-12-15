@@ -1,6 +1,6 @@
 # Prakrit MT: consolidated status
 
-Last updated: 2026-12-14. This file is the single entry point. Each experiment's
+Last updated: 2026-12-15. This file is the single entry point. Each experiment's
 `report.md` or `results.txt` has the detail; the index is `README.md`; the paper draft
 (`paper.tex`, LInDA @ EACL 2027, deadline 15 Dec 2026) has every number with its significance test.
 
@@ -26,6 +26,17 @@ section 8 is inflated by templated test rows: use sections 0 and 9 for current n
 - **Plan since 14 Dec:** no LInDA submission; research continues. Next lever: the monolingual corpus of Exp 031
   (49,194 lines of real Prakrit in benchmark spelling, test verses removed), for denoising, back-translation
   and self-training.
+
+- **Round 6, in flight (15 Dec):** the first use of that corpus is a masked-piece stage (stage 1b) between
+  stage 1 and the folds: the encoder fills in masked pieces of real Prakrit lines, and one translation batch
+  after each masked batch keeps the reading half in step with the English-writing half. Denoising in the usual
+  sense is impossible, because IndicTrans2's decoder vocabulary is English and holds 69 Devanagari pieces, so
+  the model cannot write Prakrit at all. Two experiments, each a child of its dialect's best system: Sattasai
+  (`masked-prakrit-stage-on-49k-real-lines`) and Uttarajjhaya (`ardhamagadhi-masked-prakrit-stage-on-49k-real-li`).
+  Uttarajjhaya started on node1 at 03:55 UTC and Sattasai is still queued behind it; results pending. Their stages
+  are read from their logs by patterns saved on both experiments. From the next launch, `src/train_eval_cv.py`
+  itself reports stage, step and score to the dashboard with `::orx::` lines through the vendored
+  `src/orx_run.py`, so the masked stage's 1,537 steps and each fold's chrF++ are drawn live.
 
 ## 1. Where the project stood (2026-10-11)
 
@@ -152,6 +163,9 @@ experiment to redo the 1.5-hour stage 1.
   (`PRAKRIT_HOME`, default `$HOME/prakrit_pp`) are unchanged. Put new model folders under `/data`, not `/home`.
 - `models/stage1_cache/` holds seven 4 GB stage-1 checkpoints keyed by setup; `316431f2f5577429.pt` is the
   3-pass rewritten-Sanskrit stage 1 of the best system. `models/release/` holds the 2 GB demo model.
-- Since 2026-12-09 both nodes report an NVML driver/library mismatch. `scripts/run.sh` falls back to
-  `PYTORCH_CUDA_ALLOC_CONF=backend:cudaMallocAsync`, which works on node2; node1's GPU has no free memory,
-  so jobs are launched with `--exclude node1` until the admin reloads the driver.
+- Since 2026-12-09 both nodes reported an NVML driver/library mismatch. `scripts/run.sh` falls back to
+  `PYTORCH_CUDA_ALLOC_CONF=backend:cudaMallocAsync` on such a node. **node1 is usable again (15 Dec):** two other
+  users' jobs were running there and our own masked-stage run trained on it normally, so runs no longer pass
+  `--exclude node1`. node2 was blocked for nine hours on 15 Dec by a cancelled job stuck in `COMPLETING`; only an
+  operator can clear that (`scontrol update nodename=node2 state=resume`), a normal user gets "Invalid user id".
+  A queued job's node constraint can be changed by its owner with `scontrol update jobid=… excnodelist=`.
