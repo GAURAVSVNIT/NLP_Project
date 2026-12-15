@@ -2,7 +2,9 @@
 
 Last updated: 2026-12-15. This file is the single entry point. Each experiment's
 `report.md` or `results.txt` has the detail; the index is `README.md`; the paper draft
-(`paper.tex`, LInDA @ EACL 2027, deadline 15 Dec 2026) has every number with its significance test.
+(`paper.tex`) has every number with its significance test. **LInDA @ EACL 2027 (deadline 15 Dec 2026) is
+off:** the masked-corpus line of work (round 6) is unfinished, and the draft becomes a submission for a later
+venue once it settles.
 
 Sections 1-8 are the history up to the benchmark audit of 14 Nov. **Every score before
 section 8 is inflated by templated test rows: use sections 0 and 9 for current numbers.**
@@ -33,10 +35,17 @@ section 8 is inflated by templated test rows: use sections 0 and 9 for current n
   sense is impossible, because IndicTrans2's decoder vocabulary is English and holds 69 Devanagari pieces, so
   the model cannot write Prakrit at all. Two experiments, each a child of its dialect's best system: Sattasai
   (`masked-prakrit-stage-on-49k-real-lines`) and Uttarajjhaya (`ardhamagadhi-masked-prakrit-stage-on-49k-real-li`).
-  Uttarajjhaya started on node1 at 03:55 UTC and Sattasai is still queued behind it; results pending. Their stages
-  are read from their logs by patterns saved on both experiments. From the next launch, `src/train_eval_cv.py`
-  itself reports stage, step and score to the dashboard with `::orx::` lines through the vendored
-  `src/orx_run.py`, so the masked stage's 1,537 steps and each fold's chrF++ are drawn live.
+  The masked stage itself works: on the 49,194 lines it ran all 1,537 optimizer steps in 31 min and filled
+  masked pieces better and better, masked loss 9.66 -> 5.33 and masked accuracy 0.052 -> 0.216, while the
+  translation half held (loss 3.27 -> 3.05). Its weights are cached as `mono_d3268af0fc51a49e.pt`, so a
+  relaunch skips training and goes straight to scoring and folds. The first run died on its 3-hour limit in the
+  middle of the folds (a running job's limit cannot be raised), and node1 turned out to be 7.8x slower than the
+  reference node (one full-test-set scoring pass 38.2 min against 4.9), so both experiments were relaunched on
+  15 Dec with 8-hour limits: Uttarajjhaya at 10:50 IST, Sattasai queued behind it. **Results pending; the first
+  read is `RESULT stage1b-only pooled set=cv_utt chrF++` against the 23.48 that stage 1 alone gives.**
+  `src/train_eval_cv.py` now reports stage, step and score itself with `::orx::` lines through the vendored
+  `src/orx_run.py` (every stage carries a total: four preflight checks, one stage-1 pass, the masked stage's
+  1,537 steps, five folds), so the relaunch's progress is drawn live rather than read out of its log by patterns.
 
 ## 1. Where the project stood (2026-10-11)
 
@@ -169,3 +178,10 @@ experiment to redo the 1.5-hour stage 1.
   `--exclude node1`. node2 was blocked for nine hours on 15 Dec by a cancelled job stuck in `COMPLETING`; only an
   operator can clear that (`scontrol update nodename=node2 state=resume`), a normal user gets "Invalid user id".
   A queued job's node constraint can be changed by its owner with `scontrol update jobid=… excnodelist=`.
+- **node1 is slow while other users share it (15 Dec):** the same scoring pass took 38.2 min there against 4.9 min
+  on an idle node, about 7.8x, with four other jobs on the GPU. Plan HPC timings from the node that will run them,
+  not from an earlier benchmark's minutes.
+- **Log in with a key (15 Dec):** this machine's `id_ed25519.pub` is now in the account's `authorized_keys`, so
+  `ssh` needs no password. `orx` still refuses to open an SSH session without a terminal (`connect requires a
+  terminal`), so `orx compute connect ssh --host 172.21.0.10` must be run once in the user's own terminal after a
+  session lapses; nothing else can restore it (`--credentials-file` accepts only token/key/Modal shapes).
