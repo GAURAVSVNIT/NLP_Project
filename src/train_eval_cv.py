@@ -615,11 +615,15 @@ def main():
     t0 = time.time()
 
     # What the run dashboard draws (see src/orx_run.py): every stage this config goes through, then one
-    # `::orx::` line per stage boundary and per measure. A total the run only learns as it goes is
-    # announced at the stage itself, such as the masked stage's optimizer steps.
-    stages = ["preflight"] if cfg["preflight"] else []
+    # `::orx::` line per stage boundary and per measure. A stage whose length only the run knows announces
+    # its own total at the stage itself (the masked stage's optimizer steps); the fixed ones get it here.
+    # The preflight runs a shortened pass over each stage it exercises: stage 1, stage 1b, a fold, decoding.
+    checks = 2 + (2 if cfg["pretrain"] and cfg["mono"] else 1 if cfg["pretrain"] else 0)
+    stages = [{"phase": "preflight", "of": checks, "unit": "checks"}] if cfg["preflight"] else []
     if cfg["pretrain"]:
-        stages += ["stage1", "mono"] if cfg["mono"] else ["stage1"]
+        stages.append({"phase": "stage1", "of": 1, "unit": "pass"})   # three epochs, or one cached load
+        if cfg["mono"]:
+            stages.append("mono")
     if cfg.get("release"):
         stages.append("release")
     else:
@@ -629,11 +633,15 @@ def main():
     RUN = orx.progress(phase=stages[0] if isinstance(stages[0], str) else stages[0]["phase"])
 
     if cfg["preflight"]:  # exercises every code path on a few rows so a bug fails in the first minute
-        st = None
+        checked, st = 0, None
         if cfg["pretrain"]:
             m, st = pretrain(cfg, tok, ip, model_path, pretrain_rows(cfg, n=64), max_steps=2)
+            checked += 1
+            RUN.step(checked)   # the preflight's four shortened passes, as the plan counts them
             if cfg["mono"]:
                 st = mono_stage(cfg, tok, ip, m, mono_rows(cfg, n=64), pretrain_rows(cfg, n=16), max_steps=2)
+                checked += 1
+                RUN.step(checked)
             del m
             free_gpu()
             if os.environ.get("PREFLIGHT_ONLY") == "1":   # functional test of the weight cache round trip
@@ -645,17 +653,21 @@ def main():
         extra = [v for d in train_dirs[1:] for v in sets[d][:8]]
         m, _ = fine_tune(cfg, tok, ip, model_path, main_train[:16] + extra + aux[:8] + aux[-8:], main_train[16:24],
                          "preflight", max_steps=2, init_state=st)
+        checked += 1
+        RUN.step(checked)
         del st
         h = translate(m, tok, ip_inf, cfg, main_test[24:28])
         b, c = score(h, [v["english"] for v in main_test[24:28]])
         log(f"PREFLIGHT ok ({time.time() - t0:.0f}s) BLEU={b:.2f} chrF++={c:.2f} sample={h[0]!r}")
+        checked += 1
+        RUN.step(checked, chrf=c, bleu=b)
         del m
         free_gpu()
         gpu_note("preflight")
         if os.environ.get("PREFLIGHT_ONLY") == "1":  # functional test only
             return
 
-    def score_all(model, label, store):
+    def score_all(model, label, store, step=0):
         """Translate every test set with one model (used before any fold is trained)."""
         for d in test_dirs:
             out = translate(model, tok, ip_inf, cfg, sets[d])
@@ -663,7 +675,7 @@ def main():
             b, c = score(out, [v["english"] for v in sets[d]])
             log(f"RESULT {label} pooled set={Path(d).name} n={len(sets[d])} BLEU={b:.2f} chrF++={c:.2f}")
             if RUN is not None and label != "zero-shot" and d == test_dirs[0]:
-                RUN.step(0, chrf=c, bleu=b)   # the untrained model is a reference, not a stage of its own
+                RUN.step(step, chrf=c, bleu=b)   # the untrained model is a reference, not a stage of its own
 
     zero = {}
     if cfg["zero_shot"]:
@@ -694,7 +706,7 @@ def main():
                 torch.save(init_state, tmp)
                 os.replace(tmp, cache)
                 log(f"PRETRAIN saved stage-1 weights to {cache}")
-        score_all(m, "stage1-only", stage1)   # stage 1 alone: no verse has been seen yet
+        score_all(m, "stage1-only", stage1, step=1)   # stage 1 alone: no verse has been seen yet
         log(f"PRETRAIN minutes={(time.time() - tp) / 60:.1f}")
         if cfg["mono"]:   # stage 1b: masked pieces of real Prakrit, starting from the stage-1 weights
             tp, cache = time.time(), mono_cache(cfg)
