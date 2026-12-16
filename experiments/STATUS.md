@@ -37,8 +37,10 @@ section 8 is inflated by templated test rows: use sections 0 and 9 for current n
   (`masked-prakrit-stage-on-49k-real-lines`) and Uttarajjhaya (`ardhamagadhi-masked-prakrit-stage-on-49k-real-li`).
   **The stage trains and the first result is a null: Uttarajjhaya one epoch gives 26.63 chrF++ against the
   parent's 26.83, four of five folds down, and the masked model before fine-tuning falls from 23.48 to 19.15**
-  (Exp 032). The loss is inside the benchmark's seed spread (0.18 chrF++), so it is no gain rather than harm, but
-  it is not the improvement the corpus was built hoping for. The dose is the suspect: one epoch is 1,537 steps
+  (Exp 032). The paired bootstrap over the 766 verses gives -0.19 chrF++ [-0.51, +0.15], with 86% of
+  resamples favouring the parent, so it is no gain rather than harm, but it is not the improvement the corpus
+  was built hoping for. Sattasai shows the same shape so far: its stage 1 alone is 20.37 chrF++ and the masked
+  model before fine-tuning is 17.66. The dose is the suspect: one epoch is 1,537 steps
   and half of every step is still translation, so `masked-stage-3-epochs` runs the same objective for three
   epochs and nothing else different, queued behind Sattasai on node1 (Sattasai itself restarted 16 Dec).
   `src/train_eval_cv.py` now reports stage, step and score itself with `::orx::` lines through the vendored
