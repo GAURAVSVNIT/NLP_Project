@@ -55,6 +55,14 @@ section 8 is inflated by templated test rows: use sections 0 and 9 for current n
   `src/orx_run.py`, and keeps each stage's per-verse output, so the comparison to the parent is a saved table
   rather than a log line.
 
+- **Round 7 (16 Dec): back-translation (Exp 033).** The stage-1 model translates 40,000 corpus lines into
+  English; 15,289 pairs survive the screen (short output, loops, English/Prakrit length ratio outside
+  0.3-3.0) and the model pretrains on them for one epoch before the folds. **Uttarajjhaya: 26.95 chrF++
+  against 26.83, +0.12 [-0.17, +0.40], 80% of resamples favouring it.** Unlike the masked stage it does not
+  hurt direct translation before fine-tuning (23.48 -> 23.22), but the gain is inside noise. Sattasai
+  reuses the cached pairs and is running. Next cheap levers: ratio ceiling ~4.0 (the kept pairs' median is
+  2.38, so 3.0 drops ordinary long lines) and a second round with the fine-tuned model as teacher.
+
 ## 1. Where the project stood (2026-10-11)
 
 - **Best Prakrit→English:** Exp 004, LoRA on IndicTrans2 indic-en-1B: 9.81 BLEU / 25.30 chrF++ on the 100-line test.
@@ -103,7 +111,7 @@ GPU use: one training run at a time. A training run takes about 2 minutes per fo
 1. Clean the DevLys-damaged references and rerun Exp 008 and 009 on the cleaned set.
 2. Paired bootstrap significance tests on the saved per-sentence outputs (LoRA vs SMT vs mix).
 3. Align the Vajjalagga prose stories (Exp 006) to get more pairs.
-4. Back-translation (the plan in `Iterative-Back-Translation-...docx`), which has no code yet.
+4. Back-translation: built and first measured in Exp 033 (round 7).
 
 ## 6. Housekeeping
 
