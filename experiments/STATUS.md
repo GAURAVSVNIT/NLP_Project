@@ -29,23 +29,21 @@ section 8 is inflated by templated test rows: use sections 0 and 9 for current n
   (49,194 lines of real Prakrit in benchmark spelling, test verses removed), for denoising, back-translation
   and self-training.
 
-- **Round 6, in flight (15 Dec):** the first use of that corpus is a masked-piece stage (stage 1b) between
+- **Round 6 (15-16 Dec):** the first use of that corpus is a masked-piece stage (stage 1b) between
   stage 1 and the folds: the encoder fills in masked pieces of real Prakrit lines, and one translation batch
   after each masked batch keeps the reading half in step with the English-writing half. Denoising in the usual
   sense is impossible, because IndicTrans2's decoder vocabulary is English and holds 69 Devanagari pieces, so
   the model cannot write Prakrit at all. Two experiments, each a child of its dialect's best system: Sattasai
   (`masked-prakrit-stage-on-49k-real-lines`) and Uttarajjhaya (`ardhamagadhi-masked-prakrit-stage-on-49k-real-li`).
-  The masked stage itself works: on the 49,194 lines it ran all 1,537 optimizer steps in 31 min and filled
-  masked pieces better and better, masked loss 9.66 -> 5.33 and masked accuracy 0.052 -> 0.216, while the
-  translation half held (loss 3.27 -> 3.05). Its weights are cached as `mono_d3268af0fc51a49e.pt`, so a
-  relaunch skips training and goes straight to scoring and folds. The first run died on its 3-hour limit in the
-  middle of the folds (a running job's limit cannot be raised), and node1 turned out to be 7.8x slower than the
-  reference node (one full-test-set scoring pass 38.2 min against 4.9), so both experiments were relaunched on
-  15 Dec with 8-hour limits: Uttarajjhaya at 10:50 IST, Sattasai queued behind it. **Results pending; the first
-  read is `RESULT stage1b-only pooled set=cv_utt chrF++` against the 23.48 that stage 1 alone gives.**
+  **The stage trains and the first result is a null: Uttarajjhaya one epoch gives 26.63 chrF++ against the
+  parent's 26.83, four of five folds down, and the masked model before fine-tuning falls from 23.48 to 19.15**
+  (Exp 032). The loss is inside the benchmark's seed spread (0.18 chrF++), so it is no gain rather than harm, but
+  it is not the improvement the corpus was built hoping for. The dose is the suspect: one epoch is 1,537 steps
+  and half of every step is still translation, so `masked-stage-3-epochs` runs the same objective for three
+  epochs and nothing else different, queued behind Sattasai on node1 (Sattasai itself restarted 16 Dec).
   `src/train_eval_cv.py` now reports stage, step and score itself with `::orx::` lines through the vendored
-  `src/orx_run.py` (every stage carries a total: four preflight checks, one stage-1 pass, the masked stage's
-  1,537 steps, five folds), so the relaunch's progress is drawn live rather than read out of its log by patterns.
+  `src/orx_run.py`, and keeps each stage's per-verse output, so the comparison to the parent is a saved table
+  rather than a log line.
 
 ## 1. Where the project stood (2026-10-11)
 

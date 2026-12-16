@@ -713,6 +713,8 @@ def main():
         log(f"PRETRAIN minutes={(time.time() - tp) / 60:.1f}")
         if cfg["mono"]:   # stage 1b: masked pieces of real Prakrit, starting from the stage-1 weights
             tp, cache = time.time(), mono_cache(cfg)
+            if RUN is not None:   # a cached stage skips training, but its scoring pass is still this stage's work
+                RUN.phase("mono")
             if cache.exists():
                 init_state = torch.load(cache, map_location="cpu")
                 m.load_state_dict(init_state)
