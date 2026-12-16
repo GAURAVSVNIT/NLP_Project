@@ -41,4 +41,24 @@ iterate once by using the fine-tuned model as the teacher.
 
 ## Sattasai (run 8ec54ac6, parent 16528b76)
 
-Launched 16 Dec, reusing the cached pairs and stage-1c weights. Pending.
+Same cached pairs and stage-1c weights; only the folds differ (58.5 min in all).
+
+| | BLEU | chrF++ |
+|---|---|---|
+| stage 1 alone | 0.83 | 20.37 |
+| after stage 1c, before fine-tuning | 1.05 | 20.31 |
+| fine-tuned, pooled over 693 verses | 2.27 | **21.32** |
+| parent fine-tuned | 2.28 | 21.19 |
+
+Per fold, chrF++ against the parent: +0.15, +0.25, -0.36, +0.19, +0.44.
+
+**Paired bootstrap** over the 693 verses (1,000 resamples): chrF++ **+0.13, 95% interval [-0.13, +0.39]**;
+83% of resamples favour back-translation. BLEU -0.04 [-0.36, +0.28].
+
+## Both dialects
+
+The two texts agree: +0.12 and +0.13 chrF++, each interval crossing zero, each with 80-83% of resamples on
+the side of back-translation, and neither stage costs direct translation before fine-tuning. That is the
+first use of the 49k corpus pointing the right way on both texts, but it is not yet a demonstrated gain.
+The cheap next steps are the two above: a looser ratio ceiling (about 4.0) for more pairs, and a second
+round with a fine-tuned model as the teacher.

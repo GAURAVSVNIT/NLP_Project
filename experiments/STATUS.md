@@ -59,8 +59,9 @@ section 8 is inflated by templated test rows: use sections 0 and 9 for current n
   English; 15,289 pairs survive the screen (short output, loops, English/Prakrit length ratio outside
   0.3-3.0) and the model pretrains on them for one epoch before the folds. **Uttarajjhaya: 26.95 chrF++
   against 26.83, +0.12 [-0.17, +0.40], 80% of resamples favouring it.** Unlike the masked stage it does not
-  hurt direct translation before fine-tuning (23.48 -> 23.22), but the gain is inside noise. Sattasai
-  reuses the cached pairs and is running. Next cheap levers: ratio ceiling ~4.0 (the kept pairs' median is
+  hurt direct translation before fine-tuning (23.48 -> 23.22), but the gain is inside noise. **Sattasai:
+  21.32 against 21.19, +0.13 [-0.13, +0.39], 83% favouring it, four of five folds up.** Same direction and
+  size on both texts, neither significant. Next cheap levers: ratio ceiling ~4.0 (the kept pairs' median is
   2.38, so 3.0 drops ordinary long lines) and a second round with the fine-tuned model as teacher.
 
 ## 1. Where the project stood (2026-10-11)
