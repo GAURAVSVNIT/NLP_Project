@@ -75,4 +75,4 @@ the old test sets and are inflated by templated rows (see 019).
 | 029 | `029_smt_units` | Phrase SMT with word/syllable/char units; constant-output chrF++ floor |
 | 030 | `030_dialect_spelling` | Dialect-matched spelling, input side and corpus side |
 | 031 | `031_mono_corpus` | Clean Devanagari monolingual Prakrit: 49,194 lines / 433k words, plus 14,958 Apabhramsha lines; test verses removed |
-| 032 | `032_masked_stage` | First use of that corpus: a masked-piece stage before the folds. One epoch is a null result (−0.20 chrF++ on Uttarajjhaya, 4 of 5 folds down) |
+| 032 | `032_masked_stage` | First use of that corpus: a masked-piece stage before the folds. Closed: three epochs read Prakrit better than one (19.15 -> 19.92 chrF++ on the masked stage itself) and translation still does not move (Uttarajjhaya +0.04 [-0.32, +0.42], Sattasai -0.26 [-0.56, +0.04]) |

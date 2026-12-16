@@ -1,6 +1,6 @@
 # Prakrit MT: consolidated status
 
-Last updated: 2026-12-15. This file is the single entry point. Each experiment's
+Last updated: 2026-12-16. This file is the single entry point. Each experiment's
 `report.md` or `results.txt` has the detail; the index is `README.md`; the paper draft
 (`paper.tex`) has every number with its significance test. **LInDA @ EACL 2027 (deadline 15 Dec 2026) is
 off:** the masked-corpus line of work (round 6) is unfinished, and the draft becomes a submission for a later
@@ -40,9 +40,17 @@ section 8 is inflated by templated test rows: use sections 0 and 9 for current n
   (Exp 032). The paired bootstrap over the 766 verses gives -0.19 chrF++ [-0.51, +0.15], with 86% of
   resamples favouring the parent, so it is no gain rather than harm, but it is not the improvement the corpus
   was built hoping for. Sattasai shows the same shape so far: its stage 1 alone is 20.37 chrF++ and the masked
-  model before fine-tuning is 17.66. The dose is the suspect: one epoch is 1,537 steps
-  and half of every step is still translation, so `masked-stage-3-epochs` runs the same objective for three
-  epochs and nothing else different, queued behind Sattasai on node1 (Sattasai itself restarted 16 Dec).
+  model before fine-tuning is 17.66. The dose was the suspect: one epoch is 1,537 steps and half of every step
+  is still translation, so `masked-stage-3-epochs` ran the same objective for three epochs and nothing else
+  different. **It changes nothing either: 26.86 chrF++ against 26.83, +0.04 [-0.32, +0.42] over 2,000
+  resamples with 59% favouring it.** The stage itself does improve with the dose — masked accuracy
+  21.6% → 28.1%, masked loss 9.66 → 4.66, and the masked model before fine-tuning 19.15 → 19.92 chrF++ — so
+  it is not a stage that failed to train: the reading does not survive the 9-12 fine-tune epochs that follow.
+  Sattasai closes the same way, 20.93 against 21.19, -0.26 [-0.56, +0.04], four of five folds down; over
+  1,459 held-out verses the stage costs a little at worst and buys nothing at best.
+  **The corpus in this form is not the lever.** A stage that reads Prakrit without writing it cannot pass the
+  reading on, so the corpus has to enter where the gradient reaches the output side — back-translation into
+  it, or self-training on translated verses.
   `src/train_eval_cv.py` now reports stage, step and score itself with `::orx::` lines through the vendored
   `src/orx_run.py`, and keeps each stage's per-verse output, so the comparison to the parent is a saved table
   rather than a log line.
