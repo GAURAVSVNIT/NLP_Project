@@ -667,6 +667,8 @@ def main():
         if os.environ.get("PREFLIGHT_ONLY") == "1":  # functional test only
             return
 
+    stage_scores = {}
+
     def score_all(model, label, store, step=0):
         """Translate every test set with one model (used before any fold is trained)."""
         for d in test_dirs:
@@ -674,6 +676,7 @@ def main():
             store.update({(v["set"], v["id"]): h for v, h in zip(sets[d], out)})
             b, c = score(out, [v["english"] for v in sets[d]])
             log(f"RESULT {label} pooled set={Path(d).name} n={len(sets[d])} BLEU={b:.2f} chrF++={c:.2f}")
+            stage_scores.setdefault(label, {})[Path(d).name] = {"n": len(sets[d]), "bleu": b, "chrfpp": c}
             if RUN is not None and label != "zero-shot" and d == test_dirs[0]:
                 RUN.step(step, chrf=c, bleu=b)   # the untrained model is a reference, not a stage of its own
 
@@ -685,7 +688,7 @@ def main():
         free_gpu()
         gpu_note("zero-shot")
 
-    init_state, stage1 = None, {}
+    init_state, stage1, mono = None, {}, {}
     if cfg["pretrain"]:
         if RUN is not None:
             RUN.phase("stage1")
@@ -723,7 +726,7 @@ def main():
                     torch.save(init_state, tmp)
                     os.replace(tmp, cache)
                     log(f"MONO saved stage-1b weights to {cache}")
-            score_all(m, "stage1b-only", {})   # the hypotheses file keeps the stage-1 column
+            score_all(m, "stage1b-only", mono)   # kept per verse: the hypotheses file gets its own column
             log(f"MONO minutes={(time.time() - tp) / 60:.1f}")
         del m
         free_gpu()
@@ -772,7 +775,8 @@ def main():
         free_gpu()
 
     sd = (lambda x: statistics.stdev(x) if len(x) > 1 else 0.0)
-    metrics = {"config": cfg, "commit": os.environ.get("ORX_COMMIT"), "run": os.environ.get("ORX_RUN_ID"), "sets": {}}
+    metrics = {"config": cfg, "commit": os.environ.get("ORX_COMMIT"), "run": os.environ.get("ORX_RUN_ID"),
+               "stages": stage_scores, "sets": {}}
     done = []
     for d in test_dirs:
         name = Path(d).name
@@ -793,10 +797,11 @@ def main():
     (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=1, ensure_ascii=False), encoding="utf-8")
     with open(out_dir / "hyps.tsv", "w", encoding="utf-8", newline="\n") as f:
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
-        w.writerow(["id", "set", "fold", "reference", "zero_shot", "stage1_only", "hypothesis"])
+        w.writerow(["id", "set", "fold", "reference", "zero_shot", "stage1_only", "stage1b_only", "hypothesis"])
         for v in done:
             key = (v["set"], v["id"])
-            w.writerow([v["id"], v["set"], v["fold"], v["english"], zero.get(key, ""), stage1.get(key, ""), hyp[key]])
+            w.writerow([v["id"], v["set"], v["fold"], v["english"], zero.get(key, ""), stage1.get(key, ""),
+                        mono.get(key, ""), hyp[key]])
     log(f"OUTPUT {out_dir}")
     log("=== HYPS BEGIN (id<TAB>fold<TAB>hypothesis) ===")
     printed = set()
