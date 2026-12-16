@@ -46,13 +46,19 @@ Per fold, chrF++ against the parent's same fold:
 
 - **No gain.** Pooled −0.20 chrF++ and −0.33 BLEU, and four of five folds are down; the one that is up is
   up by less than the run-to-run spread of this benchmark (seed sd 0.18 on chrF++). This is a null result, not
-  a demonstrated harm.
+  a demonstrated harm. Paired bootstrap over the 766 verses (2,000 resamples, seed 0, sacrebleu's own segment
+  statistics): **−0.19 chrF++, 95% interval [−0.51, +0.15]**, and 86% of resamples favour the parent.
 - **The masked stage costs the model its direct translation ability** — 23.48 → 19.15 chrF++ before any
   fine-tuning — and fine-tuning recovers all of it and no more. That is the expected shape when an auxiliary
   objective moves the encoder somewhere translation does not need, and it means the stage has to pay for
   itself in the folds, where it did not.
 - The dose is small: one epoch, half of every step still spent on translation. So this says "this dose does
   not help", not "masked reading cannot help". `masked-stage-3-epochs` changes the dose and nothing else.
+
+## Sattasai, the same stage so far
+
+`579f4b43` reuses the same cached stage-1 and stage-1b weights: stage 1 alone 20.37 chrF++ on its 693 verses,
+after the masked stage 17.66 — a −2.71 drop, the same shape as Uttarajjhaya's −4.33. Folds are running.
 
 ## Cost on a shared node
 
